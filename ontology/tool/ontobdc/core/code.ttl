@@ -7,6 +7,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix uml: <https://meta.linked.archi/uml/onto#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl>
     rdf:type owl:Ontology ;
@@ -37,3 +38,33 @@
     skos:scopeNote
         "A step can start when each of its required input variables holds at least one value, and it completes when each of its required output variables does. Running a step replaces the values of its output variables. When a step completes, the transitions that leave it are evaluated: a transition without requirements always fires, and one with requirements fires when all of them hold. A requirement refers only to a variable the step that the transition leaves produces. The requirements of the transitions that leave a step must exclude each other and cover every outcome of the step, so exactly one transition fires. A step that no transition leaves is a final step."@en ,
         "Uma etapa pode começar quando cada uma de suas variáveis de entrada obrigatórias tem pelo menos um valor, e termina quando cada uma de suas variáveis de saída obrigatórias tem. Executar uma etapa substitui os valores de suas variáveis de saída. Quando uma etapa termina, as transições que saem dela são avaliadas: uma transição sem requisitos sempre dispara, e uma com requisitos dispara quando todos são satisfeitos. Um requisito se refere apenas a uma variável produzida pela etapa de onde a transição sai. Os requisitos das transições que saem de uma etapa devem se excluir mutuamente e cobrir todos os resultados da etapa, de modo que exatamente uma transição dispare. Uma etapa de que nenhuma transição sai é uma etapa final."@pt-br .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#CliCommand
+:CliCommand rdf:type owl:Class ;
+    rdfs:subClassOf fno:Function ;
+    rdfs:label "CLI command"@en ,
+        "Comando do CLI"@pt-br ;
+    skos:definition
+        "A command the command line interface of OntoBDC runs. Its dcterms:identifier is the id the catalog of the CLI gives it. The individuals are in commands.ttl, which is generated from the code and written again every time, so nothing in it is edited by hand."@en ,
+        "Um comando que a interface de linha de comando do OntoBDC executa. Seu dcterms:identifier é o id que o catálogo do CLI lhe dá. Os indivíduos estão em commands.ttl, que é gerado a partir do código e escrito de novo a cada vez, então nada nele é editado à mão."@pt-br .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#logicalComponent
+:logicalComponent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CliCommand ;
+    rdfs:range xsd:string ;
+    rdfs:label "logical component"@en ,
+        "componente lógico"@pt-br ;
+    skos:definition
+        "The logical component of OntoBDC the command belongs to."@en ,
+        "O componente lógico do OntoBDC a que o comando pertence."@pt-br .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#implementedBy
+:implementedBy rdf:type owl:DatatypeProperty ;
+    rdfs:domain :CliCommand ;
+    rdfs:range xsd:string ;
+    rdfs:label "implemented by"@en ,
+        "implementado por"@pt-br ;
+    skos:definition
+        "The class that implements the command, by its dotted path: the module and then the name of the class."@en ,
+        "A classe que implementa o comando, pelo caminho com pontos: o módulo e depois o nome da classe."@pt-br .

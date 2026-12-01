@@ -1,0 +1,346 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#> .
+@prefix cmd: <http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+@base <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#> .
+
+# The ways a person asks for the commands of the CLI, in Portuguese for now. Each interpretation is one way of using a command: it
+# points, by usage:forCommand, to the command registered in core/commands.ttl, and says by usage:commandLine the line that runs it,
+# with {name} where the person has to say a value. The vocabulary is in ns.ttl.
+
+<http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl> rdf:type owl:Ontology ;
+                                                                   owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl/0.3.0> .
+
+#################################################################
+#    Interpretations
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateList
+:AnnotateList rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateList ;
+    usage:commandLine "ontobdc annotate --list" ;
+    rdfs:label "List annotations"@en ,
+               "Listar anotações"@pt-BR ;
+    usage:utterance "ver todas as anotações {of_the_kind}"@pt-BR ,
+                    "mostrar as anotações por tipo"@pt-BR ,
+                    "que anotações já foram feitas"@pt-BR ,
+                    "listar anotações"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateCreate
+:AnnotateCreate rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateCreate ;
+    usage:commandLine "ontobdc annotate --title {title}" ;
+    rdfs:label "Create an annotation"@en ,
+               "Criar uma anotação"@pt-BR ;
+    usage:utterance "fazer uma anotação"@pt-BR ,
+                    "registrar uma anotação com um título"@pt-BR ,
+                    "nova anotação de um tipo"@pt-BR ,
+                    "adicionar anotação {to_the_kind}"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateUpdate
+:AnnotateUpdate rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateUpdate ;
+    usage:commandLine "ontobdc annotate --guid {guid} --text {text}" ;
+    rdfs:label "Update an annotation"@en ,
+               "Atualizar uma anotação"@pt-BR ;
+    usage:utterance "alterar os dados de uma anotação"@pt-BR ,
+                    "editar uma anotação existente"@pt-BR ,
+                    "corrigir a anotação"@pt-BR ,
+                    "atualizar anotação pelo identificador"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateExport
+:AnnotateExport rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateExport ;
+    usage:commandLine "ontobdc annotate --export excel --type {entityType}" ;
+    rdfs:label "Export annotations"@en ,
+               "Exportar anotações"@pt-BR ;
+    usage:utterance "gerar uma planilha com as anotações"@pt-BR ,
+                    "baixar as anotações em excel"@pt-BR ,
+                    "exportar anotações de um tipo"@pt-BR ,
+                    "levar as anotações para o excel"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentCreate
+:CommentCreate rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CommentCreate ;
+    usage:commandLine "ontobdc comment --guid {guid} --create {text}" ;
+    rdfs:label "Create a comment"@en ,
+               "Criar um comentário"@pt-BR ;
+    usage:utterance "deixar um comentário"@pt-BR ,
+                    "comentar sobre uma entidade"@pt-BR ,
+                    "escrever um comentário numa foto ou documento"@pt-BR ,
+                    "adicionar comentário"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentList
+:CommentList rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CommentList ;
+    usage:commandLine "ontobdc comment --guid {guid} --list" ;
+    rdfs:label "List comments"@en ,
+               "Listar comentários"@pt-BR ;
+    usage:utterance "ler os comentários"@pt-BR ,
+                    "ver o que comentaram"@pt-BR ,
+                    "listar os comentários de uma entidade"@pt-BR ,
+                    "quais comentários existem"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentUpdate
+:CommentUpdate rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CommentUpdate ;
+    usage:commandLine "ontobdc comment --update {commentId} --text {text}" ;
+    rdfs:label "Update a comment"@en ,
+               "Atualizar um comentário"@pt-BR ;
+    usage:utterance "mudar o texto de um comentário"@pt-BR ,
+                    "editar um comentário"@pt-BR ,
+                    "trocar o autor do comentário"@pt-BR ,
+                    "corrigir comentário"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentDelete
+:CommentDelete rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CommentDelete ;
+    usage:commandLine "ontobdc comment --delete {commentId}" ;
+    rdfs:label "Delete a comment"@en ,
+               "Excluir um comentário"@pt-BR ;
+    usage:utterance "excluir um comentário"@pt-BR ,
+                    "tirar um comentário e as respostas dele"@pt-BR ,
+                    "remover comentário"@pt-BR ,
+                    "apagar comentário com as respostas"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtList
+:CtList rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtList ;
+    usage:commandLine "ontobdc container --list" ;
+    rdfs:label "List {kinds}"@en ,
+               "Listar {kinds}"@pt-BR ;
+    usage:utterance "ver {the_kinds}"@pt-BR ,
+                    "quais {kinds} estão registrad{o}s"@pt-BR ,
+                    "listar {the_kinds} registrad{o}s"@pt-BR ,
+                    "mostrar os containers existentes"@pt-BR .
+
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtHealth
+:CtHealth rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtHealth ;
+    usage:commandLine "ontobdc container --health" ;
+    rdfs:label "Check the health of {a_kind}"@en ,
+               "Verificar a saúde de {a_kind}"@pt-BR ;
+    usage:utterance "{the_kind} está saudável"@pt-BR ,
+                    "verificar a saúde {of_the_kind}"@pt-BR ,
+                    "checar se {the_kind} tem problemas"@pt-BR ,
+                    "diagnóstico {of_the_kind}"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtUsage
+:CtUsage rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtUsage ;
+    usage:commandLine "ontobdc container --usage" ;
+    rdfs:label "Show the space {the_kind} uses"@en ,
+               "Mostrar o espaço utilizado {by_the_kind}"@pt-BR ;
+    usage:utterance "quanto espaço {the_kind} está usando"@pt-BR ,
+                    "espaço utilizado"@pt-BR ,
+                    "qual o tamanho {of_the_kind}"@pt-BR ,
+                    "ver o espaço ocupado pelos arquivos"@pt-BR ,
+                    "quanto pesa {the_kind}"@pt-BR .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtRefresh
+:CtRefresh rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtRefresh ;
+    usage:commandLine "ontobdc container --refresh" ;
+    rdfs:label "Refresh {a_kind}"@en ,
+               "Atualizar {a_kind}"@pt-BR ;
+    usage:utterance "atualizar {the_kind} com o que tem nos arquivos"@pt-BR ,
+                    "reler os arquivos {of_the_kind}"@pt-BR ,
+                    "sincronizar {the_kind} com o que há no disco"@pt-BR ,
+                    "recarregar {the_kind}"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtInspect
+:CtInspect rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtInspect ;
+    usage:commandLine "ontobdc container --inspect" ;
+    rdfs:label "Inspect {a_kind}"@en ,
+               "Inspecionar {a_kind}"@pt-BR ;
+    usage:utterance "ver os detalhes {of_the_kind}"@pt-BR ,
+                    "inspecionar {the_kind}"@pt-BR ,
+                    "o que tem dentro {of_the_kind}"@pt-BR ,
+                    "mostrar informações {of_the_kind}"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityList
+:CtEntityList rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtEntityList ;
+    usage:commandLine "ontobdc container --entity {entityType} --list" ;
+    rdfs:label "List entities"@en ,
+               "Listar entidades"@pt-BR ;
+    usage:utterance "listar as entidades de um tipo"@pt-BR ,
+                    "mostrar todas as instâncias de um tipo"@pt-BR ,
+                    "quais elementos existem de um tipo"@pt-BR ,
+                    "ver os itens de um tipo em lista"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityTree
+:CtEntityTree rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtEntityTree ;
+    usage:commandLine "ontobdc container --entity {entityType} --tree" ;
+    rdfs:label "List entities as a tree"@en ,
+               "Listar entidades em árvore"@pt-BR ;
+    usage:utterance "ver as entidades em árvore"@pt-BR ,
+                    "mostrar a hierarquia das entidades"@pt-BR ,
+                    "entidades de um tipo organizadas em níveis"@pt-BR ,
+                    "listar em forma de árvore"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityInspect
+:CtEntityInspect rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtEntityInspect ;
+    usage:commandLine "ontobdc container --entity {entity} --inspect" ;
+    rdfs:label "Inspect an entity"@en ,
+               "Inspecionar uma entidade"@pt-BR ;
+    usage:utterance "ver uma entidade específica"@pt-BR ,
+                    "detalhes de uma entidade"@pt-BR ,
+                    "inspecionar uma entidade {of_the_kind}"@pt-BR ,
+                    "como está esta entidade agora"@pt-BR .
+
+
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityDelete
+:CtEntityDelete rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtEntityDelete ;
+    usage:commandLine "ontobdc container --entity {entity} --delete" ;
+    rdfs:label "Delete an entity"@en ,
+               "Excluir uma entidade"@pt-BR ;
+    usage:utterance "remover uma entidade"@pt-BR ,
+                    "excluir uma entidade {of_the_kind}"@pt-BR ,
+                    "apagar a entidade"@pt-BR ,
+                    "tirar um elemento {of_the_kind}"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobListActive
+:JobListActive rdf:type usage:Interpretation ;
+    usage:forCommand cmd:JobList ;
+    usage:commandLine "ontobdc job --list" ;
+    rdfs:label "List the jobs that are running"@en ,
+               "Listar os jobs em andamento"@pt-BR ;
+    usage:utterance "ver as tarefas em andamento"@pt-BR ,
+                    "quais jobs estão rodando"@pt-BR ,
+                    "listar os jobs"@pt-BR ,
+                    "o que está em execução agora"@pt-BR ,
+                    "jobs que ainda não terminaram"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobListFinished
+:JobListFinished rdf:type usage:Interpretation ;
+    usage:forCommand cmd:JobList ;
+    usage:commandLine "ontobdc job --list --finished" ;
+    rdfs:label "List the jobs that have finished"@en ,
+               "Listar os jobs terminados"@pt-BR ;
+    usage:utterance "mostrar os jobs terminados"@pt-BR ,
+                    "ver os jobs que já acabaram"@pt-BR ,
+                    "listar jobs finalizados"@pt-BR ,
+                    "quais jobs já concluíram"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobListAll
+:JobListAll rdf:type usage:Interpretation ;
+    usage:forCommand cmd:JobList ;
+    usage:commandLine "ontobdc job --list --all" ;
+    rdfs:label "List all the jobs"@en ,
+               "Listar todos os jobs"@pt-BR ;
+    usage:utterance "listar todos os jobs"@pt-BR ,
+                    "ver todos os jobs, ativos e terminados"@pt-BR ,
+                    "todos os jobs existentes em {kinds}"@pt-BR ,
+                    "mostrar todos os jobs"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobClear
+:JobClear rdf:type usage:Interpretation ;
+    usage:forCommand cmd:JobClear ;
+    usage:commandLine "ontobdc job --clear" ;
+    rdfs:label "Clear finished jobs"@en ,
+               "Limpar jobs concluídos"@pt-BR ;
+    usage:utterance "limpar os jobs que terminaram bem"@pt-BR ,
+                    "apagar os jobs concluídos sem erro"@pt-BR ,
+                    "remover jobs finalizados com sucesso"@pt-BR ,
+                    "faxina dos jobs prontos"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobPurge
+:JobPurge rdf:type usage:Interpretation ;
+    usage:forCommand cmd:JobPurge ;
+    usage:commandLine "ontobdc job --purge" ;
+    rdfs:label "Purge the jobs that are not running"@en ,
+               "Eliminar os jobs que não estão em execução"@pt-BR ;
+    usage:utterance "apagar todos os jobs que não estão rodando"@pt-BR ,
+                    "eliminar jobs parados ou com erro"@pt-BR ,
+                    "limpar tudo que não está em execução"@pt-BR ,
+                    "esvaziar os jobs"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#Version
+:Version rdf:type usage:Interpretation ;
+    usage:forCommand cmd:Version ;
+    usage:commandLine "ontobdc --version" ;
+    rdfs:label "Show the version"@en ,
+               "Mostrar a versão"@pt-BR ;
+    usage:utterance "que versão é essa"@pt-BR ,
+                    "qual a versão do ontobdc"@pt-BR ,
+                    "mostrar a versão instalada"@pt-BR ,
+                    "versão"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#Help
+:Help rdf:type usage:Interpretation ;
+    usage:forCommand cmd:Help ;
+    usage:commandLine "ontobdc --help" ;
+    rdfs:label "Help"@en ,
+               "Ajuda"@pt-BR ;
+    usage:utterance "preciso de ajuda"@pt-BR ,
+                    "o que eu posso pedir"@pt-BR ,
+                    "quais comandos existem"@pt-BR ,
+                    "como eu uso isso"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#StorageInspect
+:StorageInspect rdf:type usage:Interpretation ;
+    usage:forCommand cmd:StorageInspect ;
+    usage:commandLine "ontobdc storage --inspect" ;
+    rdfs:label "Inspect the storage"@en ,
+               "Inspecionar o armazenamento"@pt-BR ;
+    usage:utterance "onde {the_kinds} ficam guardad{o}s"@pt-BR ,
+                    "mostrar a pasta raiz do armazenamento"@pt-BR ,
+                    "qual o diretório de armazenamento"@pt-BR ,
+                    "ver o storage"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ContainerRemote
+:ContainerRemote rdf:type usage:Interpretation ;
+    usage:forCommand cmd:ContainerRemote ;
+    usage:commandLine "ontobdc container --remote {url}" ;
+    rdfs:label "Connect to a remote {kind}"@en ,
+               "Conectar a {a_kind} remot{o}"@pt-BR ;
+    usage:utterance "abrir {a_kind} de outro servidor"@pt-BR ,
+                    "conectar a {a_kind} remot{o} pelo endereço"@pt-BR ,
+                    "ligar a um container pela url"@pt-BR ,
+                    "acessar {a_kind} que está na internet"@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ContextSuggestion
+:ContextSuggestion rdf:type usage:Interpretation ;
+    usage:forCommand cmd:ContextSuggestion ;
+    usage:commandLine "ontobdc context --suggestion" ;
+    rdfs:label "Suggest the meaning of the files"@en ,
+               "Sugerir o significado dos arquivos"@pt-BR ;
+    usage:utterance "sugerir o que cada arquivo significa"@pt-BR ,
+                    "adivinhar o significado dos arquivos {of_the_kind}"@pt-BR ,
+                    "o que são esses arquivos"@pt-BR ,
+                    "interpretar os arquivos pelos caminhos"@pt-BR .
+

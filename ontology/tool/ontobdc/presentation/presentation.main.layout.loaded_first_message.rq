@@ -7,16 +7,18 @@
 # and returns the message with its text in that language. A language without
 # subtag (e.g. "pt") also matches its regional variants (e.g. "pt-BR").
 #
-# Parameters are the single row of the VALUES block below.
+# Parameters are the single row of the VALUES block below. The placeholders the message declares come back in
+# ?parameters, which the caller has to fill.
 
 PREFIX :        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/event.ttl#>
+PREFIX feat:    <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX ewe:     <http://gsi.upm.es/ontologies/ewe/ns#>
 PREFIX dul:     <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 PREFIX co:      <http://purl.org/co/>
 PREFIX convo:   <https://ontology.inferal.com/modules/conversation/>
 
-SELECT ?message ?text
+SELECT ?message ?text (GROUP_CONCAT(?paramName; separator=",") AS ?parameters)
 WHERE {
   VALUES (?identifier ?device ?environment ?language) {
     ("presentation.main.layout.loaded" :Desktop :Browser "pt-BR")
@@ -36,5 +38,12 @@ WHERE {
   ?conversation a convo:Conversation ;
                 co:firstItem ?message .
   ?message      convo:text   ?text .
+
+  # Optional declared placeholders for this message
+  OPTIONAL {
+    ?message dul:hasParameter ?param .
+    ?param   feat:parameterName ?paramName .
+  }
   FILTER(LANGMATCHES(LANG(?text), ?language))
 }
+GROUP BY ?message ?text

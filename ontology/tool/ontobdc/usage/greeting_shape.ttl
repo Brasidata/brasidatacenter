@@ -1,0 +1,41 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting_shape.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+
+<http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting_shape.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl> ;
+    rdfs:label "OntoBDC Greeting Shape"@en ,
+        "Shape de saudação do OntoBDC"@pt-br ;
+    rdfs:comment "The shape a greeting of the usage ontology must conform to. It has no target of its own: whoever validates a greeting names the node it validates."@en .
+
+:GreetingShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "Greeting shape"@en ,
+        "Shape de saudação"@pt-br ;
+    sh:property
+        [
+            sh:path rdf:type ;
+            sh:hasValue usage:Greeting ;
+            sh:message "The node is not a usage:Greeting."@en
+        ] ,
+        [
+            sh:path rdfs:label ;
+            sh:minCount 1 ;
+            sh:message "A greeting has at least one rdfs:label."@en
+        ] ,
+        [
+            sh:path usage:utterance ;
+            sh:minCount 1 ;
+            sh:datatype rdf:langString ;
+            sh:message "A greeting has at least one usage:utterance, a text with the tag of its language."@en
+        ] ,
+        [
+            sh:path usage:offers ;
+            sh:minCount 1 ;
+            sh:class usage:Interpretation ;
+            sh:message "A greeting offers at least one usage:Interpretation."@en
+        ] .

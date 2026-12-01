@@ -110,6 +110,23 @@ ontouml:name rdf:type owl:AnnotationProperty .
                ontouml:name "Related entity"@en ;
                rdfs:comment "Relates a data entity to another data entity."@en .
 
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#alternativeOf
+:alternativeOf rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf dcterms:isFormatOf ;
+               rdfs:domain :AlternativeFile ;
+               ontouml:name "Alternative of"@en ;
+               rdfs:comment "The alternative file is a copy of the document, in another format, that can be used in its place: the lighter one to show, or the small image that stands for it."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#alternativeMode
+:alternativeMode rdf:type owl:ObjectProperty ;
+                 rdfs:domain :AlternativeFile ;
+                 rdfs:range :AlternativeMode ;
+                 ontouml:name "Alternative mode"@en ;
+                 rdfs:comment "What the alternative file is used for in place of the document."@en .
+
+###  http://purl.org/dc/terms/isFormatOf
+dcterms:isFormatOf rdf:type owl:ObjectProperty .
+
 ###  http://purl.org/dc/terms/hasPart
 dcterms:hasPart rdf:type owl:ObjectProperty .
 
@@ -128,6 +145,13 @@ prov:hadMember rdf:type owl:ObjectProperty .
 #################################################################
 #    Data properties
 #################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#weight
+:weight rdf:type owl:DatatypeProperty ;
+        rdfs:domain :AlternativeFile ;
+        rdfs:range xsd:integer ;
+        ontouml:name "Weight"@en ;
+        rdfs:comment "How much the alternative file weighs: its size, in bytes. Whoever opens the document takes the alternative of the lightest weight, the document itself among them."@en .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#documentTypeVectorValue
 :documentTypeVectorValue rdf:type owl:DatatypeProperty ;
@@ -164,6 +188,26 @@ skos:altLabel rdf:type owl:AnnotationProperty .
             rdfs:subClassOf prov:Entity ;
             ontouml:name "Data entity"@en ;
             rdfs:comment "An individual data entity or resource."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#AlternativeFile
+:AlternativeFile rdf:type owl:Class ;
+                 ontouml:name "Alternative file"@en ;
+                 rdfs:comment "A file kept in the dataset .__alternative_files__ of a container in the place of a document of the container: a conversion of it into another format to open, or a thumbnail. Its name is the SHA-256 of the content of the document, with its own extension, and with .thumb before it for a thumbnail."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#AlternativeMode
+:AlternativeMode rdf:type owl:Class ;
+                 ontouml:name "Alternative mode"@en ;
+                 rdfs:comment "What an alternative file is used for in place of a document."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#View
+:View rdf:type owl:NamedIndividual , :AlternativeMode ;
+      ontouml:name "View"@en ;
+      rdfs:comment "The alternative is opened in place of the document, because it is lighter."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#Thumbnail
+:Thumbnail rdf:type owl:NamedIndividual , :AlternativeMode ;
+           ontouml:name "Thumbnail"@en ;
+           rdfs:comment "The alternative is a small image that stands for the document in the lists of thumbnails."@en .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#EntityDataset
 :EntityDataset rdf:type owl:Class ;

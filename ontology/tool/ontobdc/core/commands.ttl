@@ -1,0 +1,472 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#> .
+@prefix code: <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#> .
+
+# The commands of the system 'ontobdc', written by `ontobdc_dev ontology --create commands`.
+# Do not edit: the file is deleted and written again every time it is generated.
+
+<http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl> rdf:type owl:Ontology ;
+                                                                   owl:imports <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl> .
+
+#################################################################
+#    Commands
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#A3
+:A3 rdf:type code:CliCommand ;
+    dcterms:identifier "a3" ;
+    dcterms:description "Delegate a3 commands to the ontobdc-a3 workspace CLI."@en ;
+    code:logicalComponent "a3" ;
+    code:implementedBy "ontobdc.a3.plugin.command.proxy.A3ProxyCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateBase
+:AnnotateBase rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_base" ;
+    dcterms:description "Base annotation component command handler."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.base.AnnotationBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateClear
+:AnnotateClear rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_clear" ;
+    dcterms:description "Empty optional fields of an annotation, by its global id."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.clear.AnnotationClearCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateCreate
+:AnnotateCreate rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_create" ;
+    dcterms:description "Create an annotation of a given type, with a title."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.create.AnnotationCreateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateCreationFromPoint
+:AnnotateCreationFromPoint rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_creation_from_point" ;
+    dcterms:description "Create an annotation of a given type at points picked on a drawing."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.point.AnnotationCreationFromPointCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateDeleteGeometry
+:AnnotateDeleteGeometry rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_delete_geometry" ;
+    dcterms:description "Take a geometry off an annotation, by its global id and the identifier of the geometry."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.delete.AnnotationDeleteGeometryCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateExport
+:AnnotateExport rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_export" ;
+    dcterms:description "Export the annotations of one type, as an Excel workbook."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.export.AnnotationExportCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateList
+:AnnotateList rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_list" ;
+    dcterms:description "List the annotations of a container, grouped by type."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.list.AnnotationListCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateMoveGeometry
+:AnnotateMoveGeometry rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_move_geometry" ;
+    dcterms:description "Move a geometry of an annotation, by its global id and the identifier of the geometry."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.move.AnnotationMoveGeometryCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateRestoreGeometry
+:AnnotateRestoreGeometry rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_restore_geometry" ;
+    dcterms:description "Put back a geometry of an annotation, by its global id, with its identifier, its text and its place in the list."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.restore.AnnotationRestoreGeometryCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateShape
+:AnnotateShape rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_shape" ;
+    dcterms:description "Put a shape on an annotation, by its global id."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.shape.AnnotationShapeCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateStyleGeometry
+:AnnotateStyleGeometry rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_style_geometry" ;
+    dcterms:description "Change how a geometry of an annotation is drawn, by its global id and the identifier of the geometry."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.style.AnnotationStyleGeometryCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateUpdate
+:AnnotateUpdate rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_update" ;
+    dcterms:description "Change the data of an annotation, by its global id."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.update.AnnotationUpdateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#AnnotateView
+:AnnotateView rdf:type code:CliCommand ;
+    dcterms:identifier "annotate_view" ;
+    dcterms:description "Keep the picture of the document of an annotation as the person left it, by its global id and the base64 text of the PNG."@en ;
+    code:logicalComponent "annotate" ;
+    code:implementedBy "ontobdc.annotate.plugin.command.view.AnnotationViewCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Base
+:Base rdf:type code:CliCommand ;
+    dcterms:identifier "base" ;
+    dcterms:description "Print the tree of every command registered in the active executable, with aliases, optionality markers and descriptions for each argument."@en ;
+    code:logicalComponent "cli" ;
+    code:implementedBy "ontobdc.cli.plugin.command.base.CliBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Capability
+:Capability rdf:type code:CliCommand ;
+    dcterms:identifier "capability" ;
+    dcterms:description "Execute a capability by its identifier."@en ;
+    code:logicalComponent "run" ;
+    code:implementedBy "ontobdc.run.plugin.command.capability.RunCapabilityCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CommentBase
+:CommentBase rdf:type code:CliCommand ;
+    dcterms:identifier "comment_base" ;
+    dcterms:description "Base comment component command handler."@en ;
+    code:logicalComponent "comment" ;
+    code:implementedBy "ontobdc.comment.plugin.command.base.CommentBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CommentCreate
+:CommentCreate rdf:type code:CliCommand ;
+    dcterms:identifier "comment_create" ;
+    dcterms:description "Comment on an entity of a container."@en ;
+    code:logicalComponent "comment" ;
+    code:implementedBy "ontobdc.comment.plugin.command.create.CommentCreateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CommentDelete
+:CommentDelete rdf:type code:CliCommand ;
+    dcterms:identifier "comment_delete" ;
+    dcterms:description "Remove a comment of a container, with its replies."@en ;
+    code:logicalComponent "comment" ;
+    code:implementedBy "ontobdc.comment.plugin.command.delete.CommentDeleteCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CommentList
+:CommentList rdf:type code:CliCommand ;
+    dcterms:identifier "comment_list" ;
+    dcterms:description "List the comments of an entity of a container."@en ;
+    code:logicalComponent "comment" ;
+    code:implementedBy "ontobdc.comment.plugin.command.list.CommentListCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CommentUpdate
+:CommentUpdate rdf:type code:CliCommand ;
+    dcterms:identifier "comment_update" ;
+    dcterms:description "Change the text or the author of a comment of a container."@en ;
+    code:logicalComponent "comment" ;
+    code:implementedBy "ontobdc.comment.plugin.command.update.CommentUpdateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContainerBase
+:ContainerBase rdf:type code:CliCommand ;
+    dcterms:identifier "container_base" ;
+    dcterms:description "Base container component command handler."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.base.ContainerBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContainerRemote
+:ContainerRemote rdf:type code:CliCommand ;
+    dcterms:identifier "container_remote" ;
+    dcterms:description "Connect to a remote OntoBDC Container by the URL of its file."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.remote.RemoteContainerCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContextBase
+:ContextBase rdf:type code:CliCommand ;
+    dcterms:identifier "context_base" ;
+    dcterms:description "Base context command handler."@en ;
+    code:logicalComponent "context" ;
+    code:implementedBy "ontobdc.context.plugin.command.context.ContextBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContextDictionaryInspect
+:ContextDictionaryInspect rdf:type code:CliCommand ;
+    dcterms:identifier "context_dictionary_inspect" ;
+    dcterms:description "Inspect a value in the context dictionary."@en ;
+    code:logicalComponent "context" ;
+    code:implementedBy "ontobdc.context.plugin.command.dictionary.ContextDictionaryInspectCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContextEntityInspect
+:ContextEntityInspect rdf:type code:CliCommand ;
+    dcterms:identifier "context_entity_inspect" ;
+    dcterms:description "Inspect the facade published for an entity, or list every entity."@en ;
+    code:logicalComponent "context" ;
+    code:implementedBy "ontobdc.context.plugin.command.entity.ContextEntityInspectCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContextSuggestion
+:ContextSuggestion rdf:type code:CliCommand ;
+    dcterms:identifier "context_suggestion" ;
+    dcterms:description "Suggest the meaning of every file a container holds, from the paths its RO-Crate states."@en ;
+    code:logicalComponent "context" ;
+    code:implementedBy "ontobdc.context.plugin.command.suggestion.ContextSuggestionCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtAttach
+:CtAttach rdf:type code:CliCommand ;
+    dcterms:identifier "ct_attach" ;
+    dcterms:description "Attach an existing imported container onto the current storage root."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.attach.ContainerAttachCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtCreate
+:CtCreate rdf:type code:CliCommand ;
+    dcterms:identifier "ct_create" ;
+    dcterms:description "Create a new local container at the given path."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.create.ContainerCreateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtCreateDataset
+:CtCreateDataset rdf:type code:CliCommand ;
+    dcterms:identifier "ct_create_dataset" ;
+    dcterms:description "Create a new dataset inside a selected container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.dataset.ContainerCreateDatasetCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtDelete
+:CtDelete rdf:type code:CliCommand ;
+    dcterms:identifier "ct_delete" ;
+    dcterms:description "Delete a storage container from the index."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.delete.ContainerDeleteCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtDeleteDataset
+:CtDeleteDataset rdf:type code:CliCommand ;
+    dcterms:identifier "ct_delete_dataset" ;
+    dcterms:description "Delete a dataset of a selected container: unregister it, and with --purge delete its folder too."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.dataset_delete.ContainerDeleteDatasetCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntity
+:CtEntity rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity" ;
+    dcterms:description "List the entities of a registered container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity.ContainerEntityCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityCreate
+:CtEntityCreate rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_create" ;
+    dcterms:description "Create an instance of an entity in a container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_create.ContainerEntityCreateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityDataset
+:CtEntityDataset rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_dataset" ;
+    dcterms:description "Make sure a container has a dataset for an entity type."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_dataset.ContainerEntityDatasetCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityDelete
+:CtEntityDelete rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_delete" ;
+    dcterms:description "Remove an entity of a container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_delete.ContainerEntityDeleteCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityInspect
+:CtEntityInspect rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_inspect" ;
+    dcterms:description "Inspect one entity of a container, as it is kept now."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_inspect.ContainerEntityInspectCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityList
+:CtEntityList rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_list" ;
+    dcterms:description "List the instances of an entity type in a registered container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_list.ContainerEntityListCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityTree
+:CtEntityTree rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_tree" ;
+    dcterms:description "List the instances of an entity type in a registered container as a tree, as its facade declares."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_tree.ContainerEntityTreeCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtEntityUpdate
+:CtEntityUpdate rdf:type code:CliCommand ;
+    dcterms:identifier "ct_entity_update" ;
+    dcterms:description "Change the fields of an entity of a container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.entity_update.ContainerEntityUpdateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtHealth
+:CtHealth rdf:type code:CliCommand ;
+    dcterms:identifier "ct_health" ;
+    dcterms:description "Report the health of a registered container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.health.ContainerHealthCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtInspect
+:CtInspect rdf:type code:CliCommand ;
+    dcterms:identifier "ct_inspect" ;
+    dcterms:description "Inspect a registered container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.inspect.StorageContainerInspectCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtInteractiveInspect
+:CtInteractiveInspect rdf:type code:CliCommand ;
+    dcterms:identifier "ct_interactive_inspect" ;
+    dcterms:description "Inspect a registered container in an interactive viewer."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.interactive_inspect.StorageContainerInteractiveInspectCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtList
+:CtList rdf:type code:CliCommand ;
+    dcterms:identifier "ct_list" ;
+    dcterms:description "List every storage container currently registered in the root storage index."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.list.ContainerListCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtReconcile
+:CtReconcile rdf:type code:CliCommand ;
+    dcterms:identifier "ct_reconcile" ;
+    dcterms:description "Find the files the RO-Crate states that are not on disk and the files of the same name elsewhere, and record their current state in the history of the crate."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.reconcile.ContainerReconcileCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtRefresh
+:CtRefresh rdf:type code:CliCommand ;
+    dcterms:identifier "ct_refresh" ;
+    dcterms:description "Refresh a registered container from the files it holds."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.refresh.ContainerRefreshCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtTriple
+:CtTriple rdf:type code:CliCommand ;
+    dcterms:identifier "ct_triple" ;
+    dcterms:description "Write a triple of an ontology in the container.ttl of a container."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.triple.ContainerTripleCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtTripleFind
+:CtTripleFind rdf:type code:CliCommand ;
+    dcterms:identifier "ct_triple_find" ;
+    dcterms:description "List what the container.ttl of a container says of a subject."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.triple_find.ContainerTripleFindCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtUpdate
+:CtUpdate rdf:type code:CliCommand ;
+    dcterms:identifier "ct_update" ;
+    dcterms:description "Update a registered container from a declared source."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.update.ContainerUpdateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#CtUsage
+:CtUsage rdf:type code:CliCommand ;
+    dcterms:identifier "ct_usage" ;
+    dcterms:description "Report the space a container uses, in total and by type of file."@en ;
+    code:logicalComponent "container" ;
+    code:implementedBy "ontobdc.container.plugin.command.usage.ContainerUsageCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Dev
+:Dev rdf:type code:CliCommand ;
+    dcterms:identifier "dev" ;
+    dcterms:description "Delegate dev commands to the ontobdc-dev workspace CLI."@en ;
+    code:logicalComponent "dev" ;
+    code:implementedBy "ontobdc.dev.plugin.command.proxy.DevProxyCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Fsm
+:Fsm rdf:type code:CliCommand ;
+    dcterms:identifier "fsm" ;
+    dcterms:description "Run a finite state machine from the YAML of its statechart."@en ;
+    code:logicalComponent "run" ;
+    code:implementedBy "ontobdc.run.plugin.command.fsm.RunFsmCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Help
+:Help rdf:type code:CliCommand ;
+    dcterms:identifier "help" ;
+    dcterms:description "Display a one-line summary of each top-level command."@en ;
+    code:logicalComponent "cli" ;
+    code:implementedBy "ontobdc.cli.plugin.command.help.CliHelpCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Init
+:Init rdf:type code:CliCommand ;
+    dcterms:identifier "init" ;
+    dcterms:description "Initialize ontobdc in the current directory."@en ;
+    code:logicalComponent "cli" ;
+    code:implementedBy "ontobdc.cli.plugin.command.init.CliInitCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#InitAddon
+:InitAddon rdf:type code:CliCommand ;
+    dcterms:identifier "init_addon" ;
+    dcterms:description "Add an addon, from its folder or from the address of its folder in a repository of GitHub."@en ;
+    code:logicalComponent "cli" ;
+    code:implementedBy "ontobdc.cli.plugin.command.init_addon.CliInitAddonCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#JobBase
+:JobBase rdf:type code:CliCommand ;
+    dcterms:identifier "job_base" ;
+    dcterms:description "Base job component command handler."@en ;
+    code:logicalComponent "job" ;
+    code:implementedBy "ontobdc.job.plugin.command.base.JobBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#JobClear
+:JobClear rdf:type code:CliCommand ;
+    dcterms:identifier "job_clear" ;
+    dcterms:description "Delete the jobs that completed with no error, in every container or in one."@en ;
+    code:logicalComponent "job" ;
+    code:implementedBy "ontobdc.job.plugin.command.clear.JobClearCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#JobCreate
+:JobCreate rdf:type code:CliCommand ;
+    dcterms:identifier "job_create" ;
+    dcterms:description "Create a job that executes a procedure of a graph, and start it."@en ;
+    code:logicalComponent "job" ;
+    code:implementedBy "ontobdc.job.plugin.command.create.JobCreateCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#JobList
+:JobList rdf:type code:CliCommand ;
+    dcterms:identifier "job_list" ;
+    dcterms:description "List the jobs of every container, or of one container: the active ones, the finished ones or all."@en ;
+    code:logicalComponent "job" ;
+    code:implementedBy "ontobdc.job.plugin.command.list.JobListCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#JobPurge
+:JobPurge rdf:type code:CliCommand ;
+    dcterms:identifier "job_purge" ;
+    dcterms:description "Delete every job that is not executing, in every container or in one."@en ;
+    code:logicalComponent "job" ;
+    code:implementedBy "ontobdc.job.plugin.command.purge.JobPurgeCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#RunBase
+:RunBase rdf:type code:CliCommand ;
+    dcterms:identifier "run_base" ;
+    dcterms:description "Base run component command handler."@en ;
+    code:logicalComponent "run" ;
+    code:implementedBy "ontobdc.run.plugin.command.base.RunBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#StorageBase
+:StorageBase rdf:type code:CliCommand ;
+    dcterms:identifier "storage_base" ;
+    dcterms:description "Base storage component command handler."@en ;
+    code:logicalComponent "storage" ;
+    code:implementedBy "ontobdc.storage.plugin.command.base.StorageBaseCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#StorageInspect
+:StorageInspect rdf:type code:CliCommand ;
+    dcterms:identifier "storage_inspect" ;
+    dcterms:description "Report the storage root of the current execution."@en ;
+    code:logicalComponent "storage" ;
+    code:implementedBy "ontobdc.storage.plugin.command.inspect.StorageInspectCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#Version
+:Version rdf:type code:CliCommand ;
+    dcterms:identifier "version" ;
+    dcterms:description "Display the version of ontobdc."@en ;
+    code:logicalComponent "cli" ;
+    code:implementedBy "ontobdc.cli.plugin.command.version.CliVersionCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#View
+:View rdf:type code:CliCommand ;
+    dcterms:identifier "view" ;
+    dcterms:description "Delegate view commands to the ontobdc-view workspace CLI."@en ;
+    code:logicalComponent "view" ;
+    code:implementedBy "ontobdc.view.plugin.command.proxy.ViewProxyCommand" .

@@ -49,10 +49,35 @@
 
 
 #################################################################
+#    Object Properties
+#################################################################
+
+:enabledAfter a owl:ObjectProperty ;
+    rdfs:domain ewe:Action ;
+    rdfs:range :PresentationEvent ;
+    rdfs:comment "The action is enabled when one of these events occurs. Between the events that enable and the ones that disable it, the one that occurred last decides."@en ,
+                 "A ação é habilitada quando um destes eventos ocorre. Entre os eventos que a habilitam e os que a desabilitam, vale o que ocorreu por último."@pt-BR .
+
+:disabledAfter a owl:ObjectProperty ;
+    rdfs:domain ewe:Action ;
+    rdfs:range :PresentationEvent ;
+    rdfs:comment "The action is disabled when one of these events occurs. Between the events that enable and the ones that disable it, the one that occurred last decides."@en ,
+                 "A ação é desabilitada quando um destes eventos ocorre. Entre os eventos que a habilitam e os que a desabilitam, vale o que ocorreu por último."@pt-BR .
+
+:dispatchesEvent a owl:ObjectProperty ;
+    rdfs:domain ewe:Action ;
+    rdfs:range :PresentationEvent .
+
+#################################################################
 #    Datatype Properties
 #################################################################
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#parameterName
+:initiallyEnabled a owl:DatatypeProperty ;
+    rdfs:domain ewe:Action ;
+    rdfs:range xsd:boolean .
+
+
 :parameterName rdf:type owl:DatatypeProperty ;
                rdfs:domain :MessageParameter ;
                rdfs:range xsd:string .
@@ -64,6 +89,9 @@ ewe:Channel rdf:type owl:Class .
 
 ###  http://gsi.upm.es/ontologies/ewe/ns#Event
 ewe:Event rdf:type owl:Class .
+
+
+ewe:Action rdf:type owl:Class .
 
 
 ###  http://rdfs.org/sioc/ns#Container

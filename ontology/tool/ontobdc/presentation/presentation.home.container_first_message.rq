@@ -1,4 +1,4 @@
-# First messages of a project-opened conversation.
+# First messages of a container-opened conversation.
 #
 # Given the identifier of an event, the device (:Desktop or :Mobile), the
 # runtime environment (:Browser or :NativeApp), a language tag (e.g. "pt-BR",
@@ -20,10 +20,10 @@ PREFIX dul:     <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#>
 PREFIX co:      <http://purl.org/co/>
 PREFIX convo:   <https://ontology.inferal.com/modules/conversation/>
 
-SELECT ?index ?text (GROUP_CONCAT(?paramName; separator=",") AS ?parameters)
+SELECT ?message ?index ?text (GROUP_CONCAT(?paramName; separator=",") AS ?parameters)
 WHERE {
   VALUES (?identifier ?device ?environment ?language ?hasDescription) {
-    ("presentation.project.opened" :Desktop :Browser "pt-BR" true)
+    ("presentation.home.container" :Desktop :Browser "pt-BR" true)
   }
 
   # Event -> rule it triggers -> associated situation
@@ -52,5 +52,5 @@ WHERE {
   }
   FILTER(LANGMATCHES(LANG(?text), ?language))
 }
-GROUP BY ?index ?text
+GROUP BY ?message ?index ?text
 ORDER BY ?index

@@ -1,0 +1,55 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation_shape.ttl#> .
+@prefix code: <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation_shape.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl> ;
+    rdfs:label "OntoBDC Interpretation Shape"@en ,
+        "Shape de interpretação do OntoBDC"@pt-br ;
+    dcterms:description
+        "The shape that an interpretation of the usage ontology must conform to for a message to be placed among them. It has no target of its own: whoever validates an interpretation names the node it validates."@en ,
+        "O shape a que uma interpretação da ontologia de uso deve estar conforme para que uma mensagem seja colocada entre elas. Não tem alvo próprio: quem valida uma interpretação indica o nó que valida."@pt-br .
+
+:InterpretationShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "Interpretation shape"@en ,
+        "Shape de interpretação"@pt-br ;
+    sh:property
+        [
+            sh:path rdf:type ;
+            sh:hasValue usage:Interpretation ;
+            sh:message "The node is not a usage:Interpretation."@en
+        ] ,
+        [
+            sh:path usage:forCommand ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class code:CliCommand ;
+            sh:message "An interpretation has exactly one usage:forCommand, a code:CliCommand that the code ontology registers."@en
+        ] ,
+        [
+            sh:path usage:commandLine ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:pattern "^ontobdc( [^\\s{}]+| \\{[A-Za-z_]+\\})+$" ;
+            sh:message "An interpretation has exactly one usage:commandLine: ontobdc and words, with the values to say between braces."@en
+        ] ,
+        [
+            sh:path rdfs:label ;
+            sh:minCount 1 ;
+            sh:message "An interpretation has at least one rdfs:label."@en
+        ] ,
+        [
+            sh:path usage:utterance ;
+            sh:minCount 1 ;
+            sh:datatype rdf:langString ;
+            sh:message "An interpretation has at least one usage:utterance, a text with the tag of its language."@en
+        ] .

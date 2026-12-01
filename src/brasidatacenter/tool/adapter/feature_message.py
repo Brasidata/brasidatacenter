@@ -6,7 +6,7 @@ import re
 from collections.abc import Iterator, Mapping
 from typing import Any
 
-from rdflib import Graph
+from rdflib import Graph, Literal, URIRef
 
 from brasidatacenter.resources import ontology_path
 
@@ -26,20 +26,28 @@ def first_message(
     environment: str,
     language: str,
     parameters: Mapping[str, str] | None = None,
-) -> str | None:
+) -> list[dict[str, Any]] | None:
     """
     Return the messages of the conversation ``identifier`` triggers for
     ``device``/``environment``, in ``language``, with placeholders filled from
-    ``parameters``.
+    ``parameters``, in the order of the conversation. Each one is
+    ``{"text": str, "options": [...]}``, and an option is the action the message
+    offers: ``label``, ``icon``, ``event`` (the identifier of the event it
+    dispatches), ``initially_enabled``, ``enabled_after`` and ``disabled_after``
+    (lists of identifiers of events), in the order of their ``co:index``. A message
+    that offers no action has no options.
 
     Runs ``<identifier>_first_message.rq`` from the feature ontology directory,
     substituting its single-row ``VALUES`` block with the arguments given. When
     the query declares ``?hasDescription``, it is set to whether ``parameters``
     contains a non-empty ``description``.
 
-    Returns all messages of the matched conversation joined by a blank line,
-    with every declared placeholder replaced by its value in ``parameters``.
+    Every declared placeholder is replaced by its value in ``parameters``.
     Returns ``None`` when there is no such query, or it matches nothing.
+
+    Raises:
+        KeyError: a message declares a placeholder ``parameters`` does not fill.
+        ValueError: an action a message offers lacks what an option needs.
     """
     if device not in _KNOWN_DEVICES:
         raise ValueError(f"Unknown device: {device!r}. Expected one of {sorted(_KNOWN_DEVICES)}.")
@@ -70,7 +78,7 @@ def first_message(
             with resource.open("rb") as stream:
                 graph.parse(file=stream, format="turtle")
 
-    messages: list[tuple[int, str, list[str]]] = []
+    messages: list[tuple[int, str, list[str], URIRef]] = []
     for row in graph.query(parameterized_query):
         text = row["text"] if "text" in row.labels else None
         if text is None:
@@ -79,14 +87,54 @@ def first_message(
         index = int(index_value) if index_value is not None else 0
         parameters_value = row["parameters"] if "parameters" in row.labels else None
         required = _parse_parameters(parameters_value)
-        messages.append((index, str(text), required))
+        messages.append((index, str(text), required, row["message"]))
 
     if not messages:
         return None
 
     messages.sort(key=lambda item: item[0])
-    rendered = [_fill_template(text, required, parameters) for _, text, required in messages]
-    return "\n\n".join(rendered)
+    options_query = ontology_path(*_FEATURE_PATH, "message_options.rq").read_text(encoding="utf-8")
+    return [
+        {
+            "text": _fill_template(text, required, parameters),
+            "options": _options(graph, options_query, message, language),
+        }
+        for _, text, required, message in messages
+    ]
+
+
+def _options(graph: Graph, query: str, message: URIRef, language: str) -> list[dict[str, Any]]:
+    """The actions the message offers, in the order of their ``co:index``."""
+    options: list[dict[str, Any]] = []
+    for row in graph.query(query, initBindings={"message": message, "language": Literal(language)}):
+        wanted = {
+            "co:index": row["index"],
+            "rdfs:label": row["label"],
+            "schema:image": row["icon"],
+            "feat:dispatchesEvent": row["event"],
+            "feat:initiallyEnabled": row["initiallyEnabled"],
+        }
+        missing = [name for name, value in wanted.items() if value is None]
+        if missing:
+            raise ValueError(
+                f"The action {row['action']} of the message {message} lacks {missing} "
+                f"(the label is looked up in {language!r})."
+            )
+        options.append(
+            {
+                "label": str(row["label"]),
+                "icon": str(row["icon"]),
+                "event": str(row["event"]),
+                "initially_enabled": bool(row["initiallyEnabled"].toPython()),
+                "enabled_after": _identifiers(row["enabledAfter"]),
+                "disabled_after": _identifiers(row["disabledAfter"]),
+            }
+        )
+    return options
+
+
+def _identifiers(raw: Any) -> list[str]:
+    return [name for name in str(raw).split(",") if name] if raw is not None else []
 
 
 def _build_values_row(

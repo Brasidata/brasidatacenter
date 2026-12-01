@@ -27,3 +27,4 @@ ontology:
   day: http://datacenter.app.br/ontology/domain/calendar/taxonomy/type.ttl#Day
   dia: http://datacenter.app.br/ontology/domain/calendar/taxonomy/type.ttl#Day
   ifcelement: https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#IfcElement
+  ifcproject: https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#IfcProject

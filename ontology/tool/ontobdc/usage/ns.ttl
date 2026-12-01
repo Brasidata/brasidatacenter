@@ -1,0 +1,125 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+@prefix code: <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ontouml: <http://w3id.org/ontouml#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+
+# How a person asks for the commands of the CLI.
+#
+
+# A :utterance is a way of asking for it, written in the words of the person and not in the ones of the CLI, with the tag of
+# its language. The individuals are in command.ttl. A message that is none of the utterances is placed among the commands by
+# how close its meaning is to them, so the more ways of asking for each command, the better.
+
+<http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl> rdf:type owl:Ontology ;
+                                                              owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl/0.1.0> .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/identifier
+dcterms:identifier rdf:type owl:AnnotationProperty .
+
+
+###  http://w3id.org/ontouml#name
+ontouml:name rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#altLabel
+skos:altLabel rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object properties
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#source
+:source rdf:type owl:ObjectProperty ;
+        rdfs:domain :Parameter ;
+        rdfs:range :ParameterSource ;
+        ontouml:name "Source"@en ;
+        rdfs:comment "Where the value of the parameter comes from, so that the person is never asked for what the application knows or can list."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#forCommand
+:forCommand rdf:type owl:ObjectProperty ;
+            rdfs:domain :Interpretation ;
+            rdfs:range code:CliCommand ;
+            ontouml:name "For command"@en ;
+            rdfs:comment "The command of the CLI that the person asks for, as the code ontology registers it."@en .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#offers
+:offers rdf:type owl:ObjectProperty ;
+        rdfs:domain :Greeting ;
+        rdfs:range :Interpretation ;
+        ontouml:name "Offers"@en ;
+        rdfs:comment "What the assistant offers, as buttons, when it answers the greeting: an interpretation whose values the application can fill in or list."@en .
+
+
+#################################################################
+#    Datatype properties
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#commandLine
+:commandLine rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Interpretation ;
+             rdfs:range xsd:string ;
+             ontouml:name "Command line"@en ;
+             rdfs:comment "The line of the CLI that runs the interpretation, such as `ontobdc job --list --finished`. A value the person has to say is written between braces, such as `{text}`; a line with none runs as it is."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#utterance
+:utterance rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf skos:altLabel ,
+                              schema:alternateName ;
+           rdfs:domain [ rdf:type owl:Class ;
+                         owl:unionOf ( :Interpretation :Greeting ) ] ;
+           rdfs:range rdf:langString ;
+           ontouml:name "Utterance"@en ;
+           rdfs:comment "A way of saying it, in the words of the person, in the language its tag says: how the person asks for the interpretation, or greets. There are several of them for each language."@en .
+
+
+###  http://schema.org/alternateName
+schema:alternateName rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#Command
+:Interpretation rdf:type owl:Class ;
+         rdfs:subClassOf schema:Action ;
+         ontouml:name "Command"@en ;
+         rdfs:comment "The way a person asks for a command of the CLI: the command, by :forCommand, and the utterances."@en .
+
+
+###  http://schema.org/Action
+schema:Action rdf:type owl:Class .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#CliCommand
+code:CliCommand rdf:type owl:Class .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#Parameter
+:Parameter rdf:type owl:Class ;
+           ontouml:name "Parameter"@en ;
+           rdfs:comment "A value a command line asks for, written between braces in :commandLine. Its dcterms:identifier is the name between the braces, and its :source says where the value comes from."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#ParameterSource
+:ParameterSource rdf:type owl:Class ;
+                 ontouml:name "Parameter source"@en ;
+                 rdfs:comment "Where the value of a parameter comes from. Its dcterms:identifier is what the application recognizes: typed (the person says it), active_entity (the entity whose tab is open), choice_of_comments (a comment of the open entity, chosen among them) and choice_of_entity_types (a type of entity of the open container, chosen among them)."@en .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#Greeting
+:Greeting rdf:type owl:Class ;
+          ontouml:name "Greeting"@en ;
+          rdfs:comment "A way of greeting the assistant. It is answered with the welcome of the time of the day, and the interpretations it :offers."@en .

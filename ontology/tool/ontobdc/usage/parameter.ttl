@@ -1,0 +1,94 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+@base <http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#> .
+
+# The values the command lines of interpretation.ttl ask for, and where each comes from. A person is asked only for what is typed:
+# the rest the application fills from what is open, or offers to be chosen. The vocabulary is in ns.ttl.
+
+<http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl> rdf:type owl:Ontology ;
+                                                                    owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl/0.1.0> .
+
+#################################################################
+#    Sources
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Typed
+:Typed rdf:type usage:ParameterSource ;
+    dcterms:identifier "typed" ;
+    rdfs:label "Typed by the person"@en ,
+               "Digitado pela pessoa"@pt-BR .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ActiveEntity
+:ActiveEntity rdf:type usage:ParameterSource ;
+    dcterms:identifier "active_entity" ;
+    rdfs:label "The entity whose tab is open"@en ,
+               "A entidade cuja aba está aberta"@pt-BR .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ChoiceOfComments
+:ChoiceOfComments rdf:type usage:ParameterSource ;
+    dcterms:identifier "choice_of_comments" ;
+    rdfs:label "A comment of the open entity, chosen among them"@en ,
+               "Um comentário da entidade aberta, escolhido entre eles"@pt-BR .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ChoiceOfEntityTypes
+:ChoiceOfEntityTypes rdf:type usage:ParameterSource ;
+    dcterms:identifier "choice_of_entity_types" ;
+    rdfs:label "A type of entity of the open container, chosen among them"@en ,
+               "Um tipo de entidade {of_the_kind} abert{o}, escolhido entre eles"@pt-BR .
+
+#################################################################
+#    Parameters
+#################################################################
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Title
+:Title rdf:type usage:Parameter ;
+    dcterms:identifier "title" ;
+    rdfs:label "Title"@en ,
+               "Título"@pt-BR ;
+    usage:source :Typed .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Text
+:Text rdf:type usage:Parameter ;
+    dcterms:identifier "text" ;
+    rdfs:label "Text"@en ,
+               "Texto"@pt-BR ;
+    usage:source :Typed .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Url
+:Url rdf:type usage:Parameter ;
+    dcterms:identifier "url" ;
+    rdfs:label "Address"@en ,
+               "Endereço"@pt-BR ;
+    usage:source :Typed .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Guid
+:Guid rdf:type usage:Parameter ;
+    dcterms:identifier "guid" ;
+    rdfs:label "Global id of the entity"@en ,
+               "Id global da entidade"@pt-BR ;
+    usage:source :ActiveEntity .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Entity
+:Entity rdf:type usage:Parameter ;
+    dcterms:identifier "entity" ;
+    rdfs:label "Entity"@en ,
+               "Entidade"@pt-BR ;
+    usage:source :ActiveEntity .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#CommentId
+:CommentId rdf:type usage:Parameter ;
+    dcterms:identifier "commentId" ;
+    rdfs:label "Comment"@en ,
+               "Comentário"@pt-BR ;
+    usage:source :ChoiceOfComments .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#EntityType
+:EntityType rdf:type usage:Parameter ;
+    dcterms:identifier "entityType" ;
+    rdfs:label "Type of entity"@en ,
+               "Tipo de entidade"@pt-BR ;
+    usage:source :ChoiceOfEntityTypes .

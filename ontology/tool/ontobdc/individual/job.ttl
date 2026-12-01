@@ -36,3 +36,21 @@
         "Criar um dia para cada data distinta dos timestamps que o RO-Crate do container registra para seus arquivos, e relacionar cada arquivo ao dia de sua data."@pt-br ;
     pko:hasProcedureType code:FiniteStateMachine ;
     pko:hasProcedureTarget "org.ontobdc.context.plugin.machine.action_dates_catalog" .
+
+#################################################################
+# Procedure: catalog the alternative files of the container
+#################################################################
+#
+# It executes a finite-state machine that exists as code in ontobdc-wip, as the one before it.
+#
+
+:CatalogAlternativeFiles
+    rdf:type obdc:Procedure ;
+    dcterms:identifier "catalog_alternative_files" ;
+    rdfs:label "Catalog the alternative files of the container"@en ,
+        "Catalogar os arquivos alternativos do container"@pt-br ;
+    dcterms:description
+        "Convert each HEIC file of the container into a PNG and into a thumbnail, a state for each conversion, kept in the hidden dataset .__alternative_files__ with the hash of the HEIC as the name, and describe each copy with triples: of which file it is an alternative, in which mode and how much it weighs."@en ,
+        "Converter cada arquivo HEIC do container em um PNG e em uma miniatura, um estado para cada conversão, guardados no dataset oculto .__alternative_files__ com o hash do HEIC como nome, e descrever cada cópia com triplas: de qual arquivo é alternativa, em qual modo e quanto pesa."@pt-br ;
+    pko:hasProcedureType code:FiniteStateMachine ;
+    pko:hasProcedureTarget "org.ontobdc.context.plugin.machine.alternative_files_catalog" .

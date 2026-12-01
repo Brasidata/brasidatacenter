@@ -1,0 +1,30 @@
+# The options of a message: the actions of the choice the message offers, in the order of their co:index, each with
+# its label in the language, the identifier of its icon, the identifier of the event it dispatches, whether it starts
+# enabled, and the identifiers of the events that enable it and disable it.
+#
+# ?message and ?language are given when the query runs. What an action lacks is left out of its row, and who reads the
+# rows says what is missing.
+
+PREFIX feat:    <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX co:      <http://purl.org/co/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema:  <http://schema.org/>
+
+SELECT ?action ?index ?label ?icon ?event ?initiallyEnabled
+       (GROUP_CONCAT(DISTINCT ?enabledEvent; separator=",") AS ?enabledAfter)
+       (GROUP_CONCAT(DISTINCT ?disabledEvent; separator=",") AS ?disabledAfter)
+WHERE {
+  ?message schema:potentialAction ?choice .
+  ?choice  schema:actionOption    ?action .
+
+  OPTIONAL { ?action co:index ?index }
+  OPTIONAL { ?action feat:initiallyEnabled ?initiallyEnabled }
+  OPTIONAL { ?action rdfs:label ?label . FILTER(LANGMATCHES(LANG(?label), ?language)) }
+  OPTIONAL { ?action schema:image ?image . ?image dcterms:identifier ?icon }
+  OPTIONAL { ?action feat:dispatchesEvent ?dispatched . ?dispatched dcterms:identifier ?event }
+  OPTIONAL { ?action feat:enabledAfter ?enabling . ?enabling dcterms:identifier ?enabledEvent }
+  OPTIONAL { ?action feat:disabledAfter ?disabling . ?disabling dcterms:identifier ?disabledEvent }
+}
+GROUP BY ?action ?index ?label ?icon ?event ?initiallyEnabled
+ORDER BY ?index

@@ -11,6 +11,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix convo: <https://ontology.inferal.com/modules/conversation/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix schema: <http://schema.org/> .
 @prefix co: <http://purl.org/co/> .
 @base <http://datacenter.app.br/ontology/tool/ontobdc/presentation/event.ttl#> .
 
@@ -146,21 +147,32 @@ sioc:UserAccount rdf:type owl:Class .
 :MobileWelcomeConversation a convo:Conversation, co:List ;
    co:firstItem :MobileWelcomeMessage; dul:hasSetting :InitialMobileBrowserPresentationContext .
 
+:ApplicationWelcomeParam a feat:MessageParameter ;
+    feat:parameterName "applicationWelcome" .
+
 :DesktopWelcomeMessage a co:ListItem, convo:Message ;
     convo:inThread :OnLayoutLoaded ;
     convo:contributionOf :DesktopWelcomeConversation ;
     convo:authoredBy :AssistantTab ;
-    convo:text "Seja bem-vindo ao InfoBIM! Você ainda não tem um projeto aberto. Selecione uma das opções ao lado para começar."@pt-BR ,
-               "Welcome to InfoBIM! You don't have a project open yet. Select one of the options to the side to get started."@en ,
-               "¡Bienvenido a InfoBIM! Todavía no tienes ningún proyecto abierto. Selecciona una de las opciones al lado para comenzar."@es .
+    dul:hasParameter :ApplicationWelcomeParam ,
+                     :ContainerKindParam ,
+                     :AKindParam ,
+                     :GenderVowelParam ;
+    convo:text "Seja bem-vindo {applicationWelcome}! Você ainda não tem {a_kind} abert{o}. Selecione uma das opções ao lado para começar."@pt-BR ,
+               "Welcome {applicationWelcome}! You don't have an open {kind} yet. Select one of the options to the side to get started."@en ,
+               "¡Bienvenido {applicationWelcome}! Todavía no tienes {a_kind} abiert{o}. Selecciona una de las opciones al lado para comenzar."@es .
 
 :MobileWelcomeMessage a co:ListItem, convo:Message ;
     convo:inThread :OnLayoutLoaded ;
     convo:contributionOf :MobileWelcomeConversation ;
     convo:authoredBy :AssistantTab ;
-    convo:text "Seja bem-vindo ao InfoBIM! Você ainda não tem um projeto aberto. Conecte-se a um projeto remoto para começar."@pt-BR ,
-               "Welcome to InfoBIM! You don't have a project open yet. Connect to a remote project to get started."@en ,
-               "¡Bienvenido a InfoBIM! Todavía no tienes ningún proyecto abierto. Conéctate a un proyecto remoto para comenzar."@es .
+    dul:hasParameter :ApplicationWelcomeParam ,
+                     :ContainerKindParam ,
+                     :AKindParam ,
+                     :GenderVowelParam ;
+    convo:text "Seja bem-vindo {applicationWelcome}! Você ainda não tem {a_kind} abert{o}. Conecte-se a {a_kind} remot{o} para começar."@pt-BR ,
+               "Welcome {applicationWelcome}! You don't have an open {kind} yet. Connect to a remote {kind} to get started."@en ,
+               "¡Bienvenido {applicationWelcome}! Todavía no tienes {a_kind} abiert{o}. Conéctate a {a_kind} remot{o} para comenzar."@es .
 
 :OnLayoutLoaded a ewe:Rule, convo:Thread;
     ewe:triggeredBy :LayoutLoadedEvent ;
@@ -169,12 +181,855 @@ sioc:UserAccount rdf:type owl:Class .
                        :InitialMobileBrowserPresentationContext .
 
 
+# Welcome message actions --------------------------------------------------
+
+:UserLoginSucceededEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.user.login.succeeded" .
+
+:UserLoginRequestedEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.user.login.requested" .
+
+:UserLogoutSucceededEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.user.logout.succeeded" .
+
+:RemoteContainerPickerRequestedEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.container.remote.picker.requested" .
+
+:LoginAction a ewe:Action, schema:Action ;
+    rdfs:label "Login"@pt-BR ,
+               "Log in"@en ,
+               "Iniciar sesión"@es ;
+    co:index 1 ;
+    feat:initiallyEnabled true ;
+    feat:dispatchesEvent :UserLoginRequestedEvent ;
+    feat:enabledAfter :UserLogoutSucceededEvent ;
+    feat:disabledAfter :UserLoginSucceededEvent ;
+    schema:image :LoginIcon .
+
+:ConnectRemoteContainerAction a ewe:Action, schema:Action ;
+    rdfs:label "Conectar remotamente"@pt-BR ,
+               "Connect remotely"@en ,
+               "Conectar remotamente"@es ;
+    co:index 2 ;
+    feat:initiallyEnabled false ;
+    feat:dispatchesEvent :RemoteContainerPickerRequestedEvent ;
+    feat:enabledAfter :UserLoginSucceededEvent ;
+    feat:disabledAfter :UserLogoutSucceededEvent ;
+    schema:image :RemoteConnectionIcon .
+
+:LoginIcon a schema:ImageObject ;
+    dcterms:identifier "log-in" .
+
+:RemoteConnectionIcon a schema:ImageObject ;
+    dcterms:identifier "link" .
+
+:InitialActionChoice a schema:ChooseAction ;
+    schema:actionOption :LoginAction ,
+                        :ConnectRemoteContainerAction .
+
+:MobileWelcomeMessage
+    schema:potentialAction :InitialActionChoice .
+
+# Entity saved events -------------------------------------------------------
+# What the assistant says when the changes of an entity were saved, or could not be, in the two layouts.
+
+:EntitySavedEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.entity.saved" ;
+    sioc:has_subscriber :AssistantTab .
+
+:EntitySaveFailedEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.entity.save.failed" ;
+    sioc:has_subscriber :AssistantTab .
+
+:EntityNameParam a feat:MessageParameter ;
+    feat:parameterName "entity" .
+
+:SaveFailureParam a feat:MessageParameter ;
+    feat:parameterName "message" .
+
+:OnEntitySaved a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :EntitySavedEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :EntitySavedDesktopBrowserContext ,
+                       :EntitySavedMobileBrowserContext .
+
+:EntitySavedDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :EntitySavedConversation .
+
+:EntitySavedMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :EntitySavedConversation .
+
+:EntitySavedConversation a convo:Conversation, co:List ;
+    co:firstItem :EntitySavedMessage ;
+    dul:hasSetting :EntitySavedDesktopBrowserContext ,
+                   :EntitySavedMobileBrowserContext .
+
+:EntitySavedMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnEntitySaved ;
+    convo:contributionOf :EntitySavedConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :EntityNameParam ;
+    convo:text "As alterações de {entity} foram salvas."@pt-BR ,
+               "The changes to {entity} were saved."@en ,
+               "Se guardaron los cambios de {entity}."@es .
+
+:OnEntitySaveFailed a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :EntitySaveFailedEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :EntitySaveFailedDesktopBrowserContext ,
+                       :EntitySaveFailedMobileBrowserContext .
+
+:EntitySaveFailedDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :EntitySaveFailedConversation .
+
+:EntitySaveFailedMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :EntitySaveFailedConversation .
+
+:EntitySaveFailedConversation a convo:Conversation, co:List ;
+    co:firstItem :EntitySaveFailedMessage ;
+    dul:hasSetting :EntitySaveFailedDesktopBrowserContext ,
+                   :EntitySaveFailedMobileBrowserContext .
+
+:EntitySaveFailedMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnEntitySaveFailed ;
+    convo:contributionOf :EntitySaveFailedConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :EntityNameParam , :SaveFailureParam ;
+    convo:text "Não foi possível salvar {entity}: {message}"@pt-BR ,
+               "{entity} could not be saved: {message}"@en ,
+               "No se pudo guardar {entity}: {message}"@es .
+
+
+# Today in the Home tab -------------------------------------------------------
+# What the Home tab says once a project is open: the day it is, by words. The Home tab is only on the desktop.
+
+:WeekdayParam a feat:MessageParameter ;
+    feat:parameterName "weekday" .
+
+:DayParam a feat:MessageParameter ;
+    feat:parameterName "day" .
+
+:MonthParam a feat:MessageParameter ;
+    feat:parameterName "month" .
+
+:YearParam a feat:MessageParameter ;
+    feat:parameterName "year" .
+
+:HomeTodayEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.home.today" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnHomeToday a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :HomeTodayEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :HomeTodayDesktopBrowserContext .
+
+:HomeTodayDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :HomeTodayConversation .
+
+:HomeTodayConversation a convo:Conversation, co:List ;
+    co:firstItem :HomeTodayMessage ;
+    dul:hasSetting :HomeTodayDesktopBrowserContext .
+
+:HomeTodayMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnHomeToday ;
+    convo:contributionOf :HomeTodayConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :WeekdayParam , :DayParam , :MonthParam , :YearParam ;
+    convo:text "Hoje é {weekday}, {day} de {month} de {year}."@pt-BR ,
+               "Today is {weekday}, {month} {day}, {year}."@en ,
+               "Hoy es {weekday}, {day} de {month} de {year}."@es .
+
+
+# The container in the Home tab -----------------------------------------------
+# What is said about the container that is open: which it is, and its description or that it has none. The Home tab says it on the
+# desktop, and a server says it, to the assistant, on the desktop and on the mobile.
+
+:ContainerKindParam a feat:MessageParameter ;
+    feat:parameterName "kind" .
+
+# The word the application calls a container by, with the article it takes: the brand gives each form in its config, and every message may
+# write them. `o` is the vowel that ends the words that agree with the gender of the word.
+:TheKindParam a feat:MessageParameter ;
+    feat:parameterName "the_kind" .
+
+:CapitalTheKindParam a feat:MessageParameter ;
+    feat:parameterName "The_kind" .
+
+:AKindParam a feat:MessageParameter ;
+    feat:parameterName "a_kind" .
+
+:InTheKindParam a feat:MessageParameter ;
+    feat:parameterName "in_the_kind" .
+
+:ThisKindParam a feat:MessageParameter ;
+    feat:parameterName "this_kind" .
+
+:CapitalThisKindParam a feat:MessageParameter ;
+    feat:parameterName "This_kind" .
+
+:GenderVowelParam a feat:MessageParameter ;
+    feat:parameterName "o" .
+
+:HomeContainerEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.home.container" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnHomeContainer a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :HomeContainerEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :HomeContainerDesktopBrowserWithDescriptionContext ,
+                       :HomeContainerDesktopBrowserWithoutDescriptionContext ,
+                       :HomeContainerMobileBrowserWithDescriptionContext ,
+                       :HomeContainerMobileBrowserWithoutDescriptionContext .
+
+:HomeContainerDesktopBrowserWithDescriptionContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser , :WithDescription ;
+    dul:isSettingFor :HomeContainerWithDescriptionConversation .
+
+:HomeContainerDesktopBrowserWithoutDescriptionContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser , :WithoutDescription ;
+    dul:isSettingFor :HomeContainerWithoutDescriptionConversation .
+
+:HomeContainerMobileBrowserWithDescriptionContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser , :WithDescription ;
+    dul:isSettingFor :HomeContainerWithDescriptionConversation .
+
+:HomeContainerMobileBrowserWithoutDescriptionContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser , :WithoutDescription ;
+    dul:isSettingFor :HomeContainerWithoutDescriptionConversation .
+
+:HomeContainerWithDescriptionConversation a convo:Conversation, co:List ;
+    co:firstItem :HomeContainerTitleMessage ;
+    dul:hasSetting :HomeContainerDesktopBrowserWithDescriptionContext ,
+                   :HomeContainerMobileBrowserWithDescriptionContext .
+
+:HomeContainerWithoutDescriptionConversation a convo:Conversation, co:List ;
+    co:firstItem :HomeContainerTitleMessage ;
+    dul:hasSetting :HomeContainerDesktopBrowserWithoutDescriptionContext ,
+                   :HomeContainerMobileBrowserWithoutDescriptionContext .
+
+:HomeContainerTitleMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnHomeContainer ;
+    convo:contributionOf :HomeContainerWithDescriptionConversation , :HomeContainerWithoutDescriptionConversation ;
+    convo:authoredBy :AssistantTab ;
+    co:index 1 ;
+    dul:hasParameter :InTheKindParam , :TheKindParam , :ProjectNameParam ;
+    convo:text "Você está {in_the_kind} {name}."@pt-BR ,
+               "You are in {the_kind} {name}."@en ,
+               "Estás {in_the_kind} {name}."@es .
+
+:HomeContainerDescriptionMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnHomeContainer ;
+    convo:contributionOf :HomeContainerWithDescriptionConversation ;
+    convo:authoredBy :AssistantTab ;
+    co:index 2 ;
+    dul:hasParameter :ProjectDescriptionParam ;
+    convo:text "**Descrição**\n{description}"@pt-BR ,
+               "**Description**\n{description}"@en ,
+               "**Descripción**\n{description}"@es .
+
+:HomeContainerNoDescriptionMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnHomeContainer ;
+    convo:contributionOf :HomeContainerWithoutDescriptionConversation ;
+    convo:authoredBy :AssistantTab ;
+    co:index 2 ;
+    dul:hasParameter :CapitalThisKindParam ;
+    convo:text "{This_kind} não tem descrição."@pt-BR ,
+               "{This_kind} has no description."@en ,
+               "{This_kind} no tiene descripción."@es .
+
+
+# Welcome ------------------------------------------------------------------------
+# What a server says the first time a person runs a command with an access token: the greeting of the time of the day, and what
+# day it is, by words. It is for the desktop and for the mobile.
+
+:WelcomeMorningEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.welcome.morning" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnWelcomeMorning a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :WelcomeMorningEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :WelcomeMorningDesktopBrowserContext ,
+                       :WelcomeMorningMobileBrowserContext .
+
+:WelcomeMorningDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :WelcomeMorningConversation .
+
+:WelcomeMorningMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :WelcomeMorningConversation .
+
+:WelcomeMorningConversation a convo:Conversation, co:List ;
+    co:firstItem :WelcomeMorningMessage ;
+    dul:hasSetting :WelcomeMorningDesktopBrowserContext ,
+                   :WelcomeMorningMobileBrowserContext .
+
+:WelcomeMorningMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnWelcomeMorning ;
+    convo:contributionOf :WelcomeMorningConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :WeekdayParam , :DayParam , :MonthParam , :YearParam ;
+    convo:text "Bom dia! Hoje é {weekday}, {day} de {month} de {year}."@pt-BR ,
+               "Good morning! Today is {weekday}, {month} {day}, {year}."@en ,
+               "¡Buenos días! Hoy es {weekday}, {day} de {month} de {year}."@es .
+
+:WelcomeAfternoonEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.welcome.afternoon" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnWelcomeAfternoon a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :WelcomeAfternoonEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :WelcomeAfternoonDesktopBrowserContext ,
+                       :WelcomeAfternoonMobileBrowserContext .
+
+:WelcomeAfternoonDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :WelcomeAfternoonConversation .
+
+:WelcomeAfternoonMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :WelcomeAfternoonConversation .
+
+:WelcomeAfternoonConversation a convo:Conversation, co:List ;
+    co:firstItem :WelcomeAfternoonMessage ;
+    dul:hasSetting :WelcomeAfternoonDesktopBrowserContext ,
+                   :WelcomeAfternoonMobileBrowserContext .
+
+:WelcomeAfternoonMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnWelcomeAfternoon ;
+    convo:contributionOf :WelcomeAfternoonConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :WeekdayParam , :DayParam , :MonthParam , :YearParam ;
+    convo:text "Boa tarde! Hoje é {weekday}, {day} de {month} de {year}."@pt-BR ,
+               "Good afternoon! Today is {weekday}, {month} {day}, {year}."@en ,
+               "¡Buenas tardes! Hoy es {weekday}, {day} de {month} de {year}."@es .
+
+:WelcomeEveningEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.welcome.evening" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnWelcomeEvening a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :WelcomeEveningEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :WelcomeEveningDesktopBrowserContext ,
+                       :WelcomeEveningMobileBrowserContext .
+
+:WelcomeEveningDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :WelcomeEveningConversation .
+
+:WelcomeEveningMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :WelcomeEveningConversation .
+
+:WelcomeEveningConversation a convo:Conversation, co:List ;
+    co:firstItem :WelcomeEveningMessage ;
+    dul:hasSetting :WelcomeEveningDesktopBrowserContext ,
+                   :WelcomeEveningMobileBrowserContext .
+
+:WelcomeEveningMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnWelcomeEvening ;
+    convo:contributionOf :WelcomeEveningConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :WeekdayParam , :DayParam , :MonthParam , :YearParam ;
+    convo:text "Boa noite! Hoje é {weekday}, {day} de {month} de {year}."@pt-BR ,
+               "Good evening! Today is {weekday}, {month} {day}, {year}."@en ,
+               "¡Buenas noches! Hoy es {weekday}, {day} de {month} de {year}."@es .
+
+
+# Message not understood -------------------------------------------------------
+# What the assistant says when none of the listeners of the messages of the person takes what was written.
+
+:MessageNotUnderstoodEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.message.not_understood" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnMessageNotUnderstood a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :MessageNotUnderstoodEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :MessageNotUnderstoodDesktopBrowserContext ,
+                       :MessageNotUnderstoodMobileBrowserContext .
+
+:MessageNotUnderstoodDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :MessageNotUnderstoodConversation .
+
+:MessageNotUnderstoodMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :MessageNotUnderstoodConversation .
+
+:MessageNotUnderstoodConversation a convo:Conversation, co:List ;
+    co:firstItem :MessageNotUnderstoodMessage ;
+    dul:hasSetting :MessageNotUnderstoodDesktopBrowserContext ,
+                   :MessageNotUnderstoodMobileBrowserContext .
+
+:MessageNotUnderstoodMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnMessageNotUnderstood ;
+    convo:contributionOf :MessageNotUnderstoodConversation ;
+    convo:authoredBy :AssistantTab ;
+    convo:text "Não consegui entender o que você pediu. Escreva um comando (digite / para ver as opções) ou #campo valor para mudar um campo da entidade aberta."@pt-BR ,
+               "I could not understand what you asked. Write a command (type / to see the options) or #field value to change a field of the open entity."@en ,
+               "No pude entender lo que pediste. Escribe un comando (escribe / para ver las opciones) o #campo valor para cambiar un campo de la entidad abierta."@es .
+
+
+# Location not obtained ------------------------------------------------------
+# What the assistant says when the coordinates of the person, asked for in the box of the message, cannot be read.
+
+:LocationFailureParam a feat:MessageParameter ;
+    feat:parameterName "reason" .
+
+:LocationFailedEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.location.failed" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnLocationFailed a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :LocationFailedEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :LocationFailedDesktopBrowserContext ,
+                       :LocationFailedMobileBrowserContext .
+
+:LocationFailedDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :LocationFailedConversation .
+
+:LocationFailedMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :LocationFailedConversation .
+
+:LocationFailedConversation a convo:Conversation, co:List ;
+    co:firstItem :LocationFailedMessage ;
+    dul:hasSetting :LocationFailedDesktopBrowserContext ,
+                   :LocationFailedMobileBrowserContext .
+
+:LocationFailedMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnLocationFailed ;
+    convo:contributionOf :LocationFailedConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :LocationFailureParam ;
+    convo:text "Não foi possível obter as coordenadas: {reason}"@pt-BR ,
+               "The coordinates could not be read: {reason}"@en ,
+               "No se pudieron obtener las coordenadas: {reason}"@es .
+
+
+# Field messages events ------------------------------------------------------
+# What the assistant says when a message that changes a field of the open entity (/<name of the field> <value>) cannot be taken.
+
+:FieldParam a feat:MessageParameter ;
+    feat:parameterName "field" .
+
+:FieldNameParam a feat:MessageParameter ;
+    feat:parameterName "name" .
+
+:FieldsParam a feat:MessageParameter ;
+    feat:parameterName "fields" .
+
+:OptionsParam a feat:MessageParameter ;
+    feat:parameterName "options" .
+
+:FieldEntityMissingEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.entity_missing" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldEntityMissing a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldEntityMissingEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldEntityMissingDesktopBrowserContext ,
+                       :FieldEntityMissingMobileBrowserContext .
+
+:FieldEntityMissingDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldEntityMissingConversation .
+
+:FieldEntityMissingMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldEntityMissingConversation .
+
+:FieldEntityMissingConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldEntityMissingMessage ;
+    dul:hasSetting :FieldEntityMissingDesktopBrowserContext ,
+                   :FieldEntityMissingMobileBrowserContext .
+
+:FieldEntityMissingMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldEntityMissing ;
+    convo:contributionOf :FieldEntityMissingConversation ;
+    convo:authoredBy :AssistantTab ;
+    convo:text "Não há nenhuma entidade aberta: abra a aba de uma para mudar os campos dela."@pt-BR ,
+               "There is no entity open: open the tab of one to change its fields."@en ,
+               "No hay ninguna entidad abierta: abre la pestaña de una para cambiar sus campos."@es .
+
+:FieldUnknownEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.unknown" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldUnknown a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldUnknownEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldUnknownDesktopBrowserContext ,
+                       :FieldUnknownMobileBrowserContext .
+
+:FieldUnknownDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldUnknownConversation .
+
+:FieldUnknownMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldUnknownConversation .
+
+:FieldUnknownConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldUnknownMessage ;
+    dul:hasSetting :FieldUnknownDesktopBrowserContext ,
+                   :FieldUnknownMobileBrowserContext .
+
+:FieldUnknownMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldUnknown ;
+    convo:contributionOf :FieldUnknownConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldNameParam , :EntityNameParam , :FieldsParam ;
+    convo:text "{name} não é um campo de {entity}. Os campos são: {fields}."@pt-BR ,
+               "{name} is not a field of {entity}. Its fields are: {fields}."@en ,
+               "{name} no es un campo de {entity}. Sus campos son: {fields}."@es .
+
+:FieldValueMissingEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.value_missing" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldValueMissing a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldValueMissingEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldValueMissingDesktopBrowserContext ,
+                       :FieldValueMissingMobileBrowserContext .
+
+:FieldValueMissingDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldValueMissingConversation .
+
+:FieldValueMissingMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldValueMissingConversation .
+
+:FieldValueMissingConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldValueMissingMessage ;
+    dul:hasSetting :FieldValueMissingDesktopBrowserContext ,
+                   :FieldValueMissingMobileBrowserContext .
+
+:FieldValueMissingMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldValueMissing ;
+    convo:contributionOf :FieldValueMissingConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "Escreva o valor depois do nome do campo: #{field} <valor>."@pt-BR ,
+               "Write the value after the name of the field: #{field} <value>."@en ,
+               "Escribe el valor después del nombre del campo: #{field} <valor>."@es .
+
+:FieldNotEditableEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.not_editable" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldNotEditable a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldNotEditableEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldNotEditableDesktopBrowserContext ,
+                       :FieldNotEditableMobileBrowserContext .
+
+:FieldNotEditableDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldNotEditableConversation .
+
+:FieldNotEditableMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldNotEditableConversation .
+
+:FieldNotEditableConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldNotEditableMessage ;
+    dul:hasSetting :FieldNotEditableDesktopBrowserContext ,
+                   :FieldNotEditableMobileBrowserContext .
+
+:FieldNotEditableMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldNotEditable ;
+    convo:contributionOf :FieldNotEditableConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "O campo {field} não pode ser mudado por mensagem: ele não é editável."@pt-BR ,
+               "The field {field} cannot be changed with a message: it is not editable."@en ,
+               "El campo {field} no se puede cambiar con un mensaje: no es editable."@es .
+
+:FieldReferencesEntitiesEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.references_entities" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldReferencesEntities a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldReferencesEntitiesEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldReferencesEntitiesDesktopBrowserContext ,
+                       :FieldReferencesEntitiesMobileBrowserContext .
+
+:FieldReferencesEntitiesDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldReferencesEntitiesConversation .
+
+:FieldReferencesEntitiesMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldReferencesEntitiesConversation .
+
+:FieldReferencesEntitiesConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldReferencesEntitiesMessage ;
+    dul:hasSetting :FieldReferencesEntitiesDesktopBrowserContext ,
+                   :FieldReferencesEntitiesMobileBrowserContext .
+
+:FieldReferencesEntitiesMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldReferencesEntities ;
+    convo:contributionOf :FieldReferencesEntitiesConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "O campo {field} não pode ser mudado por mensagem: ele aponta para outras entidades."@pt-BR ,
+               "The field {field} cannot be changed with a message: it points to other entities."@en ,
+               "El campo {field} no se puede cambiar con un mensaje: apunta a otras entidades."@es .
+
+:FieldGeometryEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.geometry" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldGeometry a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldGeometryEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldGeometryDesktopBrowserContext ,
+                       :FieldGeometryMobileBrowserContext .
+
+:FieldGeometryDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldGeometryConversation .
+
+:FieldGeometryMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldGeometryConversation .
+
+:FieldGeometryConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldGeometryMessage ;
+    dul:hasSetting :FieldGeometryDesktopBrowserContext ,
+                   :FieldGeometryMobileBrowserContext .
+
+:FieldGeometryMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldGeometry ;
+    convo:contributionOf :FieldGeometryConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "O campo {field} não pode ser mudado por mensagem: ele é uma geometria."@pt-BR ,
+               "The field {field} cannot be changed with a message: it is a geometry."@en ,
+               "El campo {field} no se puede cambiar con un mensaje: es una geometría."@es .
+
+:FieldAlternativeVisualizationEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.alternative_visualization" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldAlternativeVisualization a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldAlternativeVisualizationEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldAlternativeVisualizationDesktopBrowserContext ,
+                       :FieldAlternativeVisualizationMobileBrowserContext .
+
+:FieldAlternativeVisualizationDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldAlternativeVisualizationConversation .
+
+:FieldAlternativeVisualizationMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldAlternativeVisualizationConversation .
+
+:FieldAlternativeVisualizationConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldAlternativeVisualizationMessage ;
+    dul:hasSetting :FieldAlternativeVisualizationDesktopBrowserContext ,
+                   :FieldAlternativeVisualizationMobileBrowserContext .
+
+:FieldAlternativeVisualizationMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldAlternativeVisualization ;
+    convo:contributionOf :FieldAlternativeVisualizationConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "O campo {field} não pode ser mudado por mensagem: ele é mostrado de outro jeito que não texto."@pt-BR ,
+               "The field {field} cannot be changed with a message: it is shown in another way than text."@en ,
+               "El campo {field} no se puede cambiar con un mensaje: se muestra de otra forma que como texto."@es .
+
+:FieldNotTextDatatypeEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.not_text_datatype" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldNotTextDatatype a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldNotTextDatatypeEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldNotTextDatatypeDesktopBrowserContext ,
+                       :FieldNotTextDatatypeMobileBrowserContext .
+
+:FieldNotTextDatatypeDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldNotTextDatatypeConversation .
+
+:FieldNotTextDatatypeMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldNotTextDatatypeConversation .
+
+:FieldNotTextDatatypeConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldNotTextDatatypeMessage ;
+    dul:hasSetting :FieldNotTextDatatypeDesktopBrowserContext ,
+                   :FieldNotTextDatatypeMobileBrowserContext .
+
+:FieldNotTextDatatypeMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldNotTextDatatype ;
+    convo:contributionOf :FieldNotTextDatatypeConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "O campo {field} não pode ser mudado por mensagem: ele não é um texto."@pt-BR ,
+               "The field {field} cannot be changed with a message: it is not a text."@en ,
+               "El campo {field} no se puede cambiar con un mensaje: no es un texto."@es .
+
+:FieldOptionInvalidEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.option_invalid" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldOptionInvalid a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldOptionInvalidEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldOptionInvalidDesktopBrowserContext ,
+                       :FieldOptionInvalidMobileBrowserContext .
+
+:FieldOptionInvalidDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldOptionInvalidConversation .
+
+:FieldOptionInvalidMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldOptionInvalidConversation .
+
+:FieldOptionInvalidConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldOptionInvalidMessage ;
+    dul:hasSetting :FieldOptionInvalidDesktopBrowserContext ,
+                   :FieldOptionInvalidMobileBrowserContext .
+
+:FieldOptionInvalidMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldOptionInvalid ;
+    convo:contributionOf :FieldOptionInvalidConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam , :OptionsParam ;
+    convo:text "{field} aceita um de: {options}."@pt-BR ,
+               "{field} takes one of: {options}."@en ,
+               "{field} toma uno de: {options}."@es .
+
+:ExampleParam a feat:MessageParameter ;
+    feat:parameterName "example" .
+
+:ItemParam a feat:MessageParameter ;
+    feat:parameterName "item" .
+
+:FieldValueInvalidEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.value_invalid" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldValueInvalid a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldValueInvalidEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldValueInvalidDesktopBrowserContext ,
+                       :FieldValueInvalidMobileBrowserContext .
+
+:FieldValueInvalidDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldValueInvalidConversation .
+
+:FieldValueInvalidMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldValueInvalidConversation .
+
+:FieldValueInvalidConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldValueInvalidMessage ;
+    dul:hasSetting :FieldValueInvalidDesktopBrowserContext ,
+                   :FieldValueInvalidMobileBrowserContext .
+
+:FieldValueInvalidMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldValueInvalid ;
+    convo:contributionOf :FieldValueInvalidConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam , :ExampleParam ;
+    convo:text "O valor de {field} não é válido. Escreva, por exemplo: #{field} {example}"@pt-BR ,
+               "The value of {field} is not valid. Write, for example: #{field} {example}"@en ,
+               "El valor de {field} no es válido. Escribe, por ejemplo: #{field} {example}"@es .
+
+:FieldListItemMissingEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.list_item_missing" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldListItemMissing a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldListItemMissingEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldListItemMissingDesktopBrowserContext ,
+                       :FieldListItemMissingMobileBrowserContext .
+
+:FieldListItemMissingDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldListItemMissingConversation .
+
+:FieldListItemMissingMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldListItemMissingConversation .
+
+:FieldListItemMissingConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldListItemMissingMessage ;
+    dul:hasSetting :FieldListItemMissingDesktopBrowserContext ,
+                   :FieldListItemMissingMobileBrowserContext .
+
+:FieldListItemMissingMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldListItemMissing ;
+    convo:contributionOf :FieldListItemMissingConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam , :ItemParam ;
+    convo:text "{item} não está em {field}."@pt-BR ,
+               "{item} is not in {field}."@en ,
+               "{item} no está en {field}."@es .
+
+:FieldUnchangedEvent a feat:PresentationEvent ;
+    dcterms:identifier "presentation.assistant.field.unchanged" ;
+    sioc:has_subscriber :AssistantTab .
+
+:OnFieldUnchanged a ewe:Rule, convo:Thread ;
+    ewe:triggeredBy :FieldUnchangedEvent ;
+    ewe:uses :DigitalDockPresentation ;
+    dul:associatedWith :FieldUnchangedDesktopBrowserContext ,
+                       :FieldUnchangedMobileBrowserContext .
+
+:FieldUnchangedDesktopBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Desktop , :Browser ;
+    dul:isSettingFor :FieldUnchangedConversation .
+
+:FieldUnchangedMobileBrowserContext a dul:Situation ;
+    dul:isClassifiedBy :Mobile , :Browser ;
+    dul:isSettingFor :FieldUnchangedConversation .
+
+:FieldUnchangedConversation a convo:Conversation, co:List ;
+    co:firstItem :FieldUnchangedMessage ;
+    dul:hasSetting :FieldUnchangedDesktopBrowserContext ,
+                   :FieldUnchangedMobileBrowserContext .
+
+:FieldUnchangedMessage a co:ListItem, convo:Message ;
+    convo:inThread :OnFieldUnchanged ;
+    convo:contributionOf :FieldUnchangedConversation ;
+    convo:authoredBy :AssistantTab ;
+    dul:hasParameter :FieldParam ;
+    convo:text "{field} já está assim: não há nada para mudar."@pt-BR ,
+               "{field} is already so: there is nothing to change."@en ,
+               "{field} ya está así: no hay nada que cambiar."@es .
+
 # Project opened event ------------------------------------------------------
 
 :ProjectOpenedEvent rdf:type owl:NamedIndividual ,
                              feat:PresentationEvent ,
                              sioc:Container ;
-                    dcterms:identifier "presentation.project.opened" ;
+                    dcterms:identifier "presentation.container.opened" ;
                     sioc:has_subscriber :AssistantTab .
 
 :WithDescription a dul:Concept .
@@ -227,10 +1082,10 @@ sioc:UserAccount rdf:type owl:Class .
     convo:contributionOf :ProjectOpenedDesktopBrowserWithDescriptionConversation ;
     convo:authoredBy :AssistantTab ;
     co:index 1 ;
-    dul:hasParameter :ProjectAccessParam , :ProjectNameParam ;
-    convo:text "O projeto {access} {name} foi aberto no seu navegador."@pt-BR ,
-               "The {access} project {name} has been opened in your browser."@en ,
-               "El proyecto {access} {name} se ha abierto en tu navegador."@es .
+    dul:hasParameter :ProjectAccessParam , :ProjectNameParam , :CapitalTheKindParam , :ContainerKindParam , :GenderVowelParam ;
+    convo:text "{The_kind} {access} {name} foi abert{o} no seu navegador."@pt-BR ,
+               "The {access} {kind} {name} has been opened in your browser."@en ,
+               "{The_kind} {access} {name} se ha abierto en tu navegador."@es .
 
 :ProjectOpenedDesktopBrowserWithDescriptionMessage a co:ListItem, convo:Message ;
     convo:inThread :OnProjectOpened ;
@@ -247,29 +1102,30 @@ sioc:UserAccount rdf:type owl:Class .
     convo:contributionOf :ProjectOpenedDesktopBrowserWithoutDescriptionConversation ;
     convo:authoredBy :AssistantTab ;
     co:index 1 ;
-    dul:hasParameter :ProjectAccessParam , :ProjectNameParam ;
-    convo:text "O projeto {access} {name} foi aberto no seu navegador."@pt-BR ,
-               "The {access} project {name} has been opened in your browser."@en ,
-               "El proyecto {access} {name} se ha abierto en tu navegador."@es .
+    dul:hasParameter :ProjectAccessParam , :ProjectNameParam , :CapitalTheKindParam , :ContainerKindParam , :GenderVowelParam ;
+    convo:text "{The_kind} {access} {name} foi abert{o} no seu navegador."@pt-BR ,
+               "The {access} {kind} {name} has been opened in your browser."@en ,
+               "{The_kind} {access} {name} se ha abierto en tu navegador."@es .
 
 :ProjectOpenedDesktopBrowserWithoutDescriptionMessage a co:ListItem, convo:Message ;
     convo:inThread :OnProjectOpened ;
     convo:contributionOf :ProjectOpenedDesktopBrowserWithoutDescriptionConversation ;
     convo:authoredBy :AssistantTab ;
     co:index 2 ;
-    convo:text "Não há descrição associada a este projeto."@pt-BR ,
-               "There is no description associated with this project."@en ,
-               "No hay una descripción asociada a este proyecto."@es .
+    dul:hasParameter :ThisKindParam ;
+    convo:text "Não há descrição associada a {this_kind}."@pt-BR ,
+               "There is no description associated with {this_kind}."@en ,
+               "No hay una descripción asociada a {this_kind}."@es .
 
 :ProjectOpenedMobileBrowserWithDescriptionTitleMessage a co:ListItem, convo:Message ;
     convo:inThread :OnProjectOpened ;
     convo:contributionOf :ProjectOpenedMobileBrowserWithDescriptionConversation ;
     convo:authoredBy :AssistantTab ;
     co:index 1 ;
-    dul:hasParameter :ProjectAccessParam , :ProjectNameParam ;
-    convo:text "O projeto {access} {name} foi aberto no seu navegador."@pt-BR ,
-               "The {access} project {name} has been opened in your browser."@en ,
-               "El proyecto {access} {name} se ha abierto en tu navegador."@es .
+    dul:hasParameter :ProjectAccessParam , :ProjectNameParam , :CapitalTheKindParam , :ContainerKindParam , :GenderVowelParam ;
+    convo:text "{The_kind} {access} {name} foi abert{o} no seu navegador."@pt-BR ,
+               "The {access} {kind} {name} has been opened in your browser."@en ,
+               "{The_kind} {access} {name} se ha abierto en tu navegador."@es .
 
 :ProjectOpenedMobileBrowserWithDescriptionMessage a co:ListItem, convo:Message ;
     convo:inThread :OnProjectOpened ;
@@ -286,19 +1142,20 @@ sioc:UserAccount rdf:type owl:Class .
     convo:contributionOf :ProjectOpenedMobileBrowserWithoutDescriptionConversation ;
     convo:authoredBy :AssistantTab ;
     co:index 1 ;
-    dul:hasParameter :ProjectAccessParam , :ProjectNameParam ;
-    convo:text "O projeto {access} {name} foi aberto no seu navegador."@pt-BR ,
-               "The {access} project {name} has been opened in your browser."@en ,
-               "El proyecto {access} {name} se ha abierto en tu navegador."@es .
+    dul:hasParameter :ProjectAccessParam , :ProjectNameParam , :CapitalTheKindParam , :ContainerKindParam , :GenderVowelParam ;
+    convo:text "{The_kind} {access} {name} foi abert{o} no seu navegador."@pt-BR ,
+               "The {access} {kind} {name} has been opened in your browser."@en ,
+               "{The_kind} {access} {name} se ha abierto en tu navegador."@es .
 
 :ProjectOpenedMobileBrowserWithoutDescriptionMessage a co:ListItem, convo:Message ;
     convo:inThread :OnProjectOpened ;
     convo:contributionOf :ProjectOpenedMobileBrowserWithoutDescriptionConversation ;
     convo:authoredBy :AssistantTab ;
     co:index 2 ;
-    convo:text "Não há descrição associada a este projeto."@pt-BR ,
-               "There is no description associated with this project."@en ,
-               "No hay una descripción asociada a este proyecto."@es .
+    dul:hasParameter :ThisKindParam ;
+    convo:text "Não há descrição associada a {this_kind}."@pt-BR ,
+               "There is no description associated with {this_kind}."@en ,
+               "No hay una descripción asociada a {this_kind}."@es .
 
 :OnProjectOpened a ewe:Rule, convo:Thread ;
     ewe:triggeredBy :ProjectOpenedEvent ;
