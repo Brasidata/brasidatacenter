@@ -436,6 +436,20 @@
     code:logicalComponent "job" ;
     code:implementedBy "ontobdc.job.plugin.command.purge.JobPurgeCommand" .
 
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ContextEntityDescribe
+:ContextEntityDescribe rdf:type code:CliCommand ;
+    dcterms:identifier "context_entity_describe" ;
+    dcterms:description "Describe a modelling term: the facade published for it, the definition of its IFC class, or the kinds and IFC classes the ontologies call it."@en ;
+    code:logicalComponent "context" ;
+    code:implementedBy "infobim.context.plugin.command.describe.ContextEntityDescribeCommand" .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#ProjectKindList
+:ProjectKindList rdf:type code:CliCommand ;
+    dcterms:identifier "project_kind_list" ;
+    dcterms:description "List the IFC elements of an InfoBIM project that are of a kind of the AECO taxonomy (a door, a fire door)."@en ;
+    code:logicalComponent "project" ;
+    code:implementedBy "infobim.project.plugin.command.kind_list.ProjectKindListCommand" .
+
 ###  http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#RunBase
 :RunBase rdf:type code:CliCommand ;
     dcterms:identifier "run_base" ;

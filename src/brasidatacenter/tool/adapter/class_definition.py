@@ -97,6 +97,16 @@ def class_names() -> list[str]:
     )
 
 
+def is_kind_of(name: str, ancestor: str) -> bool:
+    """Whether the IFC4 class ``name`` is the class ``ancestor`` or a kind of it, by the hierarchy of the ontology."""
+    parent = _index().parent
+    while name != ancestor:
+        if name not in parent:
+            return False
+        name = parent[name]
+    return True
+
+
 def class_definition(iri: str) -> dict[str, Any] | None:
     """
     The definition of an IFC4 class: ``entity_iri``, ``name``, its ``superclasses`` (nearest first), its direct

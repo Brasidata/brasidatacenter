@@ -35,3 +35,12 @@
         "Desenho bidimensional ou tridimensional no formato Drawing Exchange Format."@pt-br ;
     aeco:fileExtension "dxf" ;
     aeco:mediaType "image/vnd.dxf" .
+
+:DwgEncoding rdf:type owl:NamedIndividual ,
+        aeco:FileEncoding ;
+    rdfs:label "DWG (AutoCAD drawing)"@en ,
+        "DWG (desenho do AutoCAD)"@pt-br ;
+    skos:definition "Two-dimensional or three-dimensional drawing in the DWG binary format."@en ,
+        "Desenho bidimensional ou tridimensional no formato binário DWG."@pt-br ;
+    aeco:fileExtension "dwg" ;
+    aeco:mediaType "image/vnd.dwg" .

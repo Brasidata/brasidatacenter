@@ -10,13 +10,19 @@ Browse the published ontologies at **[datacenter.app.br](https://datacenter.app.
 
 | Path | What it is |
 | --- | --- |
-| `ontology/` | The authoritative RDF/Turtle sources, grouped by domain. Currently: `domain/aeco` (core schema, geometry/IFC representation, kind/material taxonomy, catalog) and `domain/social`. |
+| `ontology/` | The authoritative RDF/Turtle sources, grouped by domain. Domains: `domain/aeco` (core schema, geometry/IFC representation, kind/material taxonomy, catalog), `domain/annotation`, `domain/calendar`, `domain/productivity` and `domain/social`. Tooling vocabularies under `tool/ontobdc`: `core` (including the generated `commands.ttl`, the registry of OntoBDC commands), `facade`, `individual`, `mapping`, `presentation` and `usage`. |
 | `src/brasidatacenter/` | The installable Python package: the resource API (`resources.py`) and the `brasidatacenter` CLI. |
 | `kind_geometric_representation_mapping*.csv` | Reference mapping from AECO element kinds to their geometric representation (IFC class, predefined type, primitive), alongside `domain/aeco/taxonomy/kind.ttl`. |
 | `legacy/` | Superseded tooling (e.g. the old OntoMaker ontology editor), kept for reference and not part of the installed package. |
 | `index.html` | Source of the datacenter.app.br landing page. |
 
 Only `ontology/`, `src/brasidatacenter/` and `README.md` ship to the production mirror this repository deploys to on release — everything else here is development-only.
+
+## Usage ontology
+
+`ontology/tool/ontobdc/usage` describes what the dDock assistant can do, as data: interpretations (a way of asking for a command, with example utterances in any language and the command line it produces), their parameters and where each is taken from, and greetings that offer them. Each class has a SHACL shape, so a malformed interpretation is rejected when loaded. `ontology/tool/ontobdc/core/commands.ttl` is generated from the installed CLI with `ontobdc_dev ontology --create commands`; it is not edited by hand.
+
+Entity facades (`tool/ontobdc/facade`) declare which fields of an entity a presentation shows. `facade:hasListingRole` marks the field that is the title and the field that is the summary, for compact views such as cards on a phone.
 
 ## Install
 

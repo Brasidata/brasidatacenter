@@ -24,9 +24,9 @@
 <http://datacenter.app.br/ontology/domain/aeco/catalog.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO Ontology Catalog"@en ,
-        "Catálogo de Ontologias do AECO"@pt-br ;
+        "Catálogo de Ontologias do AECO"@pt-br , "Catálogo de ontologías del AECO"@es-ES ;
     rdfs:comment "Central registry of every internal and external ontology used across the AECO domain."@en ,
-        "Registro central de todas as ontologias internas e externas utilizadas no domínio AECO."@pt-br ;
+        "Registro central de todas as ontologias internas e externas utilizadas no domínio AECO."@pt-br , "Registro central de todas las ontologías internas y externas utilizadas en el dominio AECO."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/material.ttl> ,
@@ -42,49 +42,49 @@
 <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO Core Schema"@en ,
-        "Esquema Central do AECO"@pt-br ;
+        "Esquema Central do AECO"@pt-br , "Esquema central del AECO"@es-ES ;
     rdfs:comment "Core TBox: annotation properties, datatype properties (xLength/yLength/zLength), object properties (isVisualRepresentationOf, bindsIfcElementFor, hasIfcElementBinding, hasGeometry), taxonomy roots (Kind, VisualRepresentation, IfcElementBinding), geometry primitive classes and file encodings (FileEncoding, fileExtension, mediaType)."@en ,
-        "TBox central: propriedades de anotação, propriedades de datatype (xLength/yLength/zLength), propriedades de objeto (isVisualRepresentationOf, bindsIfcElementFor, hasIfcElementBinding, hasGeometry), raízes da taxonomia (Kind, VisualRepresentation, IfcElementBinding), classes de primitivas geométricas e codificações de arquivo (FileEncoding, fileExtension, mediaType)."@pt-br .
+        "TBox central: propriedades de anotação, propriedades de datatype (xLength/yLength/zLength), propriedades de objeto (isVisualRepresentationOf, bindsIfcElementFor, hasIfcElementBinding, hasGeometry), raízes da taxonomia (Kind, VisualRepresentation, IfcElementBinding), classes de primitivas geométricas e codificações de arquivo (FileEncoding, fileExtension, mediaType)."@pt-br , "TBox central: propiedades de anotación, propiedades de datatype (xLength/yLength/zLength), propiedades de objeto (isVisualRepresentationOf, bindsIfcElementFor, hasIfcElementBinding, hasGeometry), raíces de la taxonomía (Kind, VisualRepresentation, IfcElementBinding), clases de primitivas geométricas y codificaciones de archivo (FileEncoding, fileExtension, mediaType)."@es-ES .
 
 <http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO Kind Taxonomy"@en ,
-        "Taxonomia de Tipos do AECO"@pt-br ;
+        "Taxonomia de Tipos do AECO"@pt-br , "Taxonomía de tipos del AECO"@es-ES ;
     rdfs:comment "Taxonomy TBox: every Kind subclass (Parede, Viga, Coluna, Telha, Janela, Porta etc.) with multilingual labels and definitions via SKOS/DCTERMS annotation properties."@en ,
-        "TBox de taxonomia: toda a hierarquia de subclasses de Kind (Parede, Viga, Coluna, Telha, Janela, Porta etc.) com rótulos multilíngues e definições via propriedades de anotação SKOS/DCTERMS."@pt-br ;
+        "TBox de taxonomia: toda a hierarquia de subclasses de Kind (Parede, Viga, Coluna, Telha, Janela, Porta etc.) com rótulos multilíngues e definições via propriedades de anotação SKOS/DCTERMS."@pt-br , "TBox de taxonomía: toda la jerarquía de subclases de Kind (Pared, Viga, Columna, Teja, Ventana, Puerta, etc.) con etiquetas multilingües y definiciones mediante propiedades de anotación SKOS/DCTERMS."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> .
 
 <http://datacenter.app.br/ontology/domain/aeco/taxonomy/material.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO Material Taxonomy"@en ,
-        "Taxonomia de Materiais do AECO"@pt-br ;
+        "Taxonomia de Materiais do AECO"@pt-br , "Taxonomía de materiales del AECO"@es-ES ;
     rdfs:comment "Material taxonomy: classification and hierarchical relationships between building materials (Concreto, Madeira, Aço, Vidro etc.)."@en ,
-        "Taxonomia de materiais: classificação e relações hierárquicas entre materiais de construção (Concreto, Madeira, Aço, Vidro etc.)."@pt-br ;
+        "Taxonomia de materiais: classificação e relações hierárquicas entre materiais de construção (Concreto, Madeira, Aço, Vidro etc.)."@pt-br , "Taxonomía de materiales: clasificación y relaciones jerárquicas entre materiales de construcción (Hormigón, Madera, Acero, Vidrio, etc.)."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> .
 
 <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO Disciplines"@en ,
-        "Disciplinas do AECO"@pt-br ;
+        "Disciplinas do AECO"@pt-br , "Disciplinas del AECO"@es-ES ;
     rdfs:comment "Discipline taxonomy: the disciplines of the AECO domain (Architectural, Structural, MEP, Civil etc.), each one a specialization of the discipline of the same name of ADIRO Domain Common."@en ,
-        "Taxonomia de disciplinas: as disciplinas do domínio AECO (Arquitetura, Estrutura, Instalações, Civil etc.), cada uma especializando a disciplina de mesmo nome do ADIRO Domain Common."@pt-br ;
+        "Taxonomia de disciplinas: as disciplinas do domínio AECO (Arquitetura, Estrutura, Instalações, Civil etc.), cada uma especializando a disciplina de mesmo nome do ADIRO Domain Common."@pt-br , "Taxonomía de disciplinas: las disciplinas del dominio AECO (Arquitectura, Estructura, Instalaciones, Civil, etc.), cada una especializando la disciplina del mismo nombre de ADIRO Domain Common."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> .
 
 <http://datacenter.app.br/ontology/domain/aeco/representation/geometry.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO Geometry Representations"@en ,
-        "Representações Geométricas do AECO"@pt-br ;
+        "Representações Geométricas do AECO"@pt-br , "Representaciones geométricas del AECO"@es-ES ;
     rdfs:comment "Visual representation layer (*Visual classes): subClassOf VisualRepresentation / crm:E36_Visual_Item, with omg:hasGeometry restrictions to primitive geometry (SolidBox3D, HollowCylindrical3D etc.) and default xLength/yLength/zLength datatype values."@en ,
-        "Camada de representação visual (classes *Visual): subClassOf VisualRepresentation / crm:E36_Visual_Item, com restrições omg:hasGeometry para primitivas geométricas (SolidBox3D, HollowCylindrical3D etc.) e valores padrão de datatype xLength/yLength/zLength."@pt-br ;
+        "Camada de representação visual (classes *Visual): subClassOf VisualRepresentation / crm:E36_Visual_Item, com restrições omg:hasGeometry para primitivas geométricas (SolidBox3D, HollowCylindrical3D etc.) e valores padrão de datatype xLength/yLength/zLength."@pt-br , "Capa de representación visual (clases *Visual): subClassOf VisualRepresentation / crm:E36_Visual_Item, con restricciones omg:hasGeometry para primitivas geométricas (SolidBox3D, HollowCylindrical3D, etc.) y valores predeterminados de datatype xLength/yLength/zLength."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind.ttl> .
 
 <http://datacenter.app.br/ontology/domain/aeco/representation/bsi_ifc.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO IFC4 Element Bindings"@en ,
-        "Vinculações IFC4 do AECO"@pt-br ;
+        "Vinculações IFC4 do AECO"@pt-br , "Vinculaciones IFC4 del AECO"@es-ES ;
     rdfs:comment "IFC semantic binding layer (*IfcBinding classes): subClassOf IfcElementBinding / dul:Description, with ifc4owl:IfcXxx specialization, predefinedType restrictions, hasMaterialAssociations to IfcRelAssociatesMaterial/IfcMaterial and bindsIfcElementFor restrictions to Kind individuals."@en ,
-        "Camada de vinculação semântica IFC (classes *IfcBinding): subClassOf IfcElementBinding / dul:Description, com especialização ifc4owl:IfcXxx, restrições de predefinedType, hasMaterialAssociations para IfcRelAssociatesMaterial/IfcMaterial e restrições bindsIfcElementFor para indivíduos de Kind."@pt-br ;
+        "Camada de vinculação semântica IFC (classes *IfcBinding): subClassOf IfcElementBinding / dul:Description, com especialização ifc4owl:IfcXxx, restrições de predefinedType, hasMaterialAssociations para IfcRelAssociatesMaterial/IfcMaterial e restrições bindsIfcElementFor para indivíduos de Kind."@pt-br , "Capa de vinculación semántica IFC (clases *IfcBinding): subClassOf IfcElementBinding / dul:Description, con especialización ifc4owl:IfcXxx, restricciones de predefinedType, hasMaterialAssociations para IfcRelAssociatesMaterial/IfcMaterial y restricciones bindsIfcElementFor para individuos de Kind."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/material.ttl> .
@@ -92,9 +92,9 @@
 <http://datacenter.app.br/ontology/domain/aeco/representation/encoding.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "AECO File Encodings"@en ,
-        "Codificações de Arquivo do AECO"@pt-br ;
+        "Codificações de Arquivo do AECO"@pt-br , "Codificaciones de archivo del AECO"@es-ES ;
     rdfs:comment "File encoding layer: aeco:FileEncoding individuals (IFC STEP physical file, DXF) with the aeco:fileExtension that identifies each one and the aeco:mediaType recorded for its files."@en ,
-        "Camada de codificação de arquivos: indivíduos aeco:FileEncoding (arquivo físico STEP do IFC, DXF) com a aeco:fileExtension que identifica cada um e o aeco:mediaType registrado para seus arquivos."@pt-br ;
+        "Camada de codificação de arquivos: indivíduos aeco:FileEncoding (arquivo físico STEP do IFC, DXF) com a aeco:fileExtension que identifica cada um e o aeco:mediaType registrado para seus arquivos."@pt-br , "Capa de codificación de archivos: individuos aeco:FileEncoding (archivo físico STEP del IFC, DXF) con la aeco:fileExtension que identifica a cada uno y el aeco:mediaType registrado para sus archivos."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> .
 
 
@@ -104,76 +104,76 @@
 <http://www.cidoc-crm.org/cidoc-crm/>
     rdf:type owl:Ontology ;
     rdfs:label "CIDOC Conceptual Reference Model (CRM)"@en ,
-        "Modelo de Referência Conceitual CIDOC (CRM)"@pt-br ;
+        "Modelo de Referência Conceitual CIDOC (CRM)"@pt-br , "Modelo de referencia conceptual CIDOC (CRM)"@es-ES ;
     rdfs:comment "ISO 21127 standard ontology for cultural heritage and museum documentation. Used via crm:E36_Visual_Item and crm:P138_represents / crm:P138i_has_representation for the visual representation layer."@en ,
-        "Ontologia padrão ISO 21127 para documentação de patrimônio cultural e museus. Utilizada via crm:E36_Visual_Item e crm:P138_represents / crm:P138i_has_representation para a camada de representação visual."@pt-br .
+        "Ontologia padrão ISO 21127 para documentação de patrimônio cultural e museus. Utilizada via crm:E36_Visual_Item e crm:P138_represents / crm:P138i_has_representation para a camada de representação visual."@pt-br , "Ontología estándar ISO 21127 para la documentación del patrimonio cultural y de los museos. Utilizada mediante crm:E36_Visual_Item y crm:P138_represents / crm:P138i_has_representation para la capa de representación visual."@es-ES .
 
 <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl>
     rdf:type owl:Ontology ;
     rdfs:label "DOLCE UltraLite (DUL)"@en ,
-        "DOLCE UltraLite (DUL)"@pt-br ;
+        "DOLCE UltraLite (DUL)"@pt-br , "DOLCE UltraLite (DUL)"@es-ES ;
     rdfs:comment "Lightweight foundational ontology (upper-level) from the Ontology Design Patterns (ODP) collection. Used via dul:Description as the superclass of aeco:IfcElementBinding to describe non-visual semantic/engineering information."@en ,
-        "Ontologia fundacional (alto nível) leve da coleção Ontology Design Patterns (ODP). Utilizada via dul:Description como superclasse de aeco:IfcElementBinding para descrever informação semântica/engenharia não visual."@pt-br .
+        "Ontologia fundacional (alto nível) leve da coleção Ontology Design Patterns (ODP). Utilizada via dul:Description como superclasse de aeco:IfcElementBinding para descrever informação semântica/engenharia não visual."@pt-br , "Ontología fundacional (de alto nivel) ligera de la colección Ontology Design Patterns (ODP). Utilizada mediante dul:Description como superclase de aeco:IfcElementBinding para describir información semántica/de ingeniería no visual."@es-ES .
 
 <https://w3id.org/omg>
     rdf:type owl:Ontology ;
     rdfs:label "OMG Architecture Standard Metamodel (ASM)"@en ,
-        "Metamodelo Padrão de Arquitetura OMG (ASM)"@pt-br ;
+        "Metamodelo Padrão de Arquitetura OMG (ASM)"@pt-br , "Metamodelo estándar de arquitectura OMG (ASM)"@es-ES ;
     rdfs:comment "Object Management Group (OMG) Architecture Standard Metamodel namespace. Used via omg:hasGeometry object property to link a VisualRepresentation to its geometry primitive (SolidBox3D, HollowCylindrical3D etc.)."@en ,
-        "Namespace do Metamodelo Padrão de Arquitetura (ASM) do Object Management Group (OMG). Utilizada via propriedade de objeto omg:hasGeometry para ligar uma VisualRepresentation à sua primitiva geométrica (SolidBox3D, HollowCylindrical3D etc.)."@pt-br .
+        "Namespace do Metamodelo Padrão de Arquitetura (ASM) do Object Management Group (OMG). Utilizada via propriedade de objeto omg:hasGeometry para ligar uma VisualRepresentation à sua primitiva geométrica (SolidBox3D, HollowCylindrical3D etc.)."@pt-br , "Namespace del Metamodelo estándar de arquitectura (ASM) del Object Management Group (OMG). Utilizado mediante la propiedad de objeto omg:hasGeometry para ligar una VisualRepresentation a su primitiva geométrica (SolidBox3D, HollowCylindrical3D, etc.)."@es-ES .
 
 <https://standards.buildingsmart.org/IFC/DEV/IFC4/FINAL/OWL>
     rdf:type owl:Ontology ;
     rdfs:label "Industry Foundation Classes 4 (IFC4) OWL"@en ,
-        "Industry Foundation Classes 4 (IFC4) OWL"@pt-br ;
+        "Industry Foundation Classes 4 (IFC4) OWL"@pt-br , "Industry Foundation Classes 4 (IFC4) OWL"@es-ES ;
     rdfs:comment "Official BuildingSMART IFC4 FINAL OWL serialization. Used for AECO ↔ IFC4 semantic bindings: ifc4owl:IfcBeam, ifc4owl:IfcColumn, ifc4owl:IfcWall, predefinedType_IfcXxx restrictions, ifc4owl:IfcRelAssociatesMaterial and ifc4owl:IfcMaterial for material associations."@en ,
-        "Serialização OWL oficial do IFC4 FINAL da BuildingSMART. Utilizada para vinculações semânticas AECO ↔ IFC4: ifc4owl:IfcBeam, ifc4owl:IfcColumn, ifc4owl:IfcWall, restrições predefinedType_IfcXxx, ifc4owl:IfcRelAssociatesMaterial e ifc4owl:IfcMaterial para associações de material."@pt-br .
+        "Serialização OWL oficial do IFC4 FINAL da BuildingSMART. Utilizada para vinculações semânticas AECO ↔ IFC4: ifc4owl:IfcBeam, ifc4owl:IfcColumn, ifc4owl:IfcWall, restrições predefinedType_IfcXxx, ifc4owl:IfcRelAssociatesMaterial e ifc4owl:IfcMaterial para associações de material."@pt-br , "Serialización OWL oficial de IFC4 FINAL de buildingSMART. Utilizada para las vinculaciones semánticas AECO ↔ IFC4: ifc4owl:IfcBeam, ifc4owl:IfcColumn, ifc4owl:IfcWall, restricciones predefinedType_IfcXxx, ifc4owl:IfcRelAssociatesMaterial e ifc4owl:IfcMaterial para las asociaciones de material."@es-ES .
 
 <http://www.w3.org/2002/07/owl>
     rdf:type owl:Ontology ;
     rdfs:label "Web Ontology Language (OWL 2)"@en ,
-        "Web Ontology Language (OWL 2)"@pt-br ;
+        "Web Ontology Language (OWL 2)"@pt-br , "Web Ontology Language (OWL 2)"@es-ES ;
     rdfs:comment "W3C OWL 2 — the ontology language used to declare classes (owl:Class), restrictions (owl:Restriction), properties (owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty), and logical axioms (owl:subClassOf, owl:someValuesFrom, owl:hasValue, owl:hasValueFrom)."@en ,
-        "OWL 2 do W3C — a linguagem de ontologia utilizada para declarar classes (owl:Class), restrições (owl:Restriction), propriedades (owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty) e axiomas lógicos (owl:subClassOf, owl:someValuesFrom, owl:hasValue, owl:hasValueFrom)."@pt-br .
+        "OWL 2 do W3C — a linguagem de ontologia utilizada para declarar classes (owl:Class), restrições (owl:Restriction), propriedades (owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty) e axiomas lógicos (owl:subClassOf, owl:someValuesFrom, owl:hasValue, owl:hasValueFrom)."@pt-br , "OWL 2 del W3C: el lenguaje de ontologías utilizado para declarar clases (owl:Class), restricciones (owl:Restriction), propiedades (owl:ObjectProperty, owl:DatatypeProperty, owl:AnnotationProperty) y axiomas lógicos (owl:subClassOf, owl:someValuesFrom, owl:hasValue, owl:hasValueFrom)."@es-ES .
 
 <http://www.w3.org/1999/02/22-rdf-syntax-ns>
     rdf:type owl:Ontology ;
     rdfs:label "Resource Description Framework (RDF)"@en ,
-        "Resource Description Framework (RDF)"@pt-br ;
+        "Resource Description Framework (RDF)"@pt-br , "Resource Description Framework (RDF)"@es-ES ;
     rdfs:comment "W3C RDF — the base data model. Used via rdf:type to declare instance membership and the structural skeleton of every triple in the ontology graph."@en ,
-        "RDF do W3C — o modelo de dados base. Utilizado via rdf:type para declarar a pertinência de instâncias e o esqueleto estrutural de cada tripla no grafo de ontologia."@pt-br .
+        "RDF do W3C — o modelo de dados base. Utilizado via rdf:type para declarar a pertinência de instâncias e o esqueleto estrutural de cada tripla no grafo de ontologia."@pt-br , "RDF del W3C: el modelo de datos base. Utilizado mediante rdf:type para declarar la pertenencia de las instancias y el esqueleto estructural de cada tripleta en el grafo de la ontología."@es-ES .
 
 <http://www.w3.org/2000/01/rdf-schema>
     rdf:type owl:Ontology ;
     rdfs:label "RDF Schema (RDFS)"@en ,
-        "RDF Schema (RDFS)"@pt-br ;
+        "RDF Schema (RDFS)"@pt-br , "RDF Schema (RDFS)"@es-ES ;
     rdfs:comment "W3C RDF Schema — light-weight vocabulary for class hierarchies and property typing. Used via rdfs:subClassOf, rdfs:subPropertyOf, rdfs:label, rdfs:comment, rdfs:range, rdfs:domain."@en ,
-        "RDF Schema do W3C — vocabulário leve para hierarquias de classes e tipagem de propriedades. Utilizado via rdfs:subClassOf, rdfs:subPropertyOf, rdfs:label, rdfs:comment, rdfs:range, rdfs:domain."@pt-br .
+        "RDF Schema do W3C — vocabulário leve para hierarquias de classes e tipagem de propriedades. Utilizado via rdfs:subClassOf, rdfs:subPropertyOf, rdfs:label, rdfs:comment, rdfs:range, rdfs:domain."@pt-br , "RDF Schema del W3C: vocabulario ligero para jerarquías de clases y tipado de propiedades. Utilizado mediante rdfs:subClassOf, rdfs:subPropertyOf, rdfs:label, rdfs:comment, rdfs:range, rdfs:domain."@es-ES .
 
 <http://www.w3.org/2001/XMLSchema>
     rdf:type owl:Ontology ;
     rdfs:label "XML Schema Definition (XSD)"@en ,
-        "Definição de Esquema XML (XSD)"@pt-br ;
+        "Definição de Esquema XML (XSD)"@pt-br , "Definición de esquema XML (XSD)"@es-ES ;
     rdfs:comment "W3C XML Schema — datatype vocabulary. Used via xsd:double for default/suggested primitive extents (xLength/yLength/zLength) and as the range for every datatype property."@en ,
-        "XML Schema do W3C — vocabulário de datatypes. Utilizado via xsd:double para extensões padrão/sugeridas de primitivas (xLength/yLength/zLength) e como domínio de cada propriedade de datatype."@pt-br .
+        "XML Schema do W3C — vocabulário de datatypes. Utilizado via xsd:double para extensões padrão/sugeridas de primitivas (xLength/yLength/zLength) e como domínio de cada propriedade de datatype."@pt-br , "XML Schema del W3C: vocabulario de datatypes. Utilizado mediante xsd:double para las extensiones predeterminadas/sugeridas de las primitivas (xLength/yLength/zLength) y como dominio de cada propiedad de datatype."@es-ES .
 
 <http://www.w3.org/2004/02/skos/core>
     rdf:type owl:Ontology ;
     rdfs:label "Simple Knowledge Organization System (SKOS)"@en ,
-        "Sistema Simples de Organização de Conhecimento (SKOS)"@pt-br ;
+        "Sistema Simples de Organização de Conhecimento (SKOS)"@pt-br , "Sistema simple de organización del conocimiento (SKOS)"@es-ES ;
     rdfs:comment "W3C SKOS — vocabulary for thesauri, taxonomies and classification schemes. Used via skos:prefLabel, skos:altLabel and skos:definition to attach multilingual documentation to each Kind."@en ,
-        "SKOS do W3C — vocabulário para tesauros, taxonomias e esquemas de classificação. Utilizado via skos:prefLabel, skos:altLabel e skos:definition para anexar documentação multilíngue a cada Kind."@pt-br .
+        "SKOS do W3C — vocabulário para tesauros, taxonomias e esquemas de classificação. Utilizado via skos:prefLabel, skos:altLabel e skos:definition para anexar documentação multilíngue a cada Kind."@pt-br , "SKOS del W3C: vocabulario para tesauros, taxonomías y esquemas de clasificación. Utilizado mediante skos:prefLabel, skos:altLabel y skos:definition para anexar documentación multilingüe a cada Kind."@es-ES .
 
 <http://purl.org/dc/terms>
     rdf:type owl:Ontology ;
     rdfs:label "Dublin Core Terms (DCTERMS)"@en ,
-        "Termos Dublin Core (DCTERMS)"@pt-br ;
+        "Termos Dublin Core (DCTERMS)"@pt-br , "Términos Dublin Core (DCTERMS)"@es-ES ;
     rdfs:comment "DCMI Metadata Terms (DCTERMS) — standard metadata vocabulary. Used via dcterms:identifier to attach a canonical local identifier to each Kind instance."@en ,
-        "DCMI Metadata Terms (DCTERMS) — vocabulário padrão de metadados. Utilizado via dcterms:identifier para anexar um identificador local canônico a cada instância de Kind."@pt-br .
+        "DCMI Metadata Terms (DCTERMS) — vocabulário padrão de metadados. Utilizado via dcterms:identifier para anexar um identificador local canônico a cada instância de Kind."@pt-br , "DCMI Metadata Terms (DCTERMS): vocabulario estándar de metadatos. Utilizado mediante dcterms:identifier para anexar un identificador local canónico a cada instancia de Kind."@es-ES .
 
 <http://www.w3.org/XML/1998/namespace>
     rdf:type owl:Ontology ;
     rdfs:label "XML Namespace (xml:)"@en ,
-        "Namespace XML (xml:)"@pt-br ;
+        "Namespace XML (xml:)"@pt-br , "Namespace XML (xml:)"@es-ES ;
     rdfs:comment "W3C XML namespace — reserved prefix for XML built-in constructs (xml:base, xml:lang). Used implicitly for language-tagged literals (@pt-br, @en)."@en ,
-        "Namespace XML do W3C — prefixo reservado para construções nativas do XML (xml:base, xml:lang). Utilizado implicitamente para literais com tag de idioma (@pt-br, @en)."@pt-br .
+        "Namespace XML do W3C — prefixo reservado para construções nativas do XML (xml:base, xml:lang). Utilizado implicitamente para literais com tag de idioma (@pt-br, @en)."@pt-br , "Namespace XML del W3C: prefijo reservado para construcciones nativas de XML (xml:base, xml:lang). Utilizado implícitamente para literales con etiqueta de idioma (@pt-br, @en)."@es-ES .

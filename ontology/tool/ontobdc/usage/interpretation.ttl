@@ -6,12 +6,12 @@
 @prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
 @base <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#> .
 
-# The ways a person asks for the commands of the CLI, in Portuguese for now. Each interpretation is one way of using a command: it
+# The ways a person asks for the commands of the CLI, in Portuguese, English and Spanish. Each interpretation is one way of using a command: it
 # points, by usage:forCommand, to the command registered in core/commands.ttl, and says by usage:commandLine the line that runs it,
 # with {name} where the person has to say a value. The vocabulary is in ns.ttl.
 
 <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl> rdf:type owl:Ontology ;
-                                                                   owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl/0.3.0> .
+                                                                   owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl/0.5.0> .
 
 #################################################################
 #    Interpretations
@@ -22,11 +22,32 @@
     usage:forCommand cmd:AnnotateList ;
     usage:commandLine "ontobdc annotate --list" ;
     rdfs:label "List annotations"@en ,
-               "Listar anotações"@pt-BR ;
+               "Listar anotações"@pt-BR ,
+               "Listar anotaciones"@es-ES ;
     usage:utterance "ver todas as anotações {of_the_kind}"@pt-BR ,
                     "mostrar as anotações por tipo"@pt-BR ,
                     "que anotações já foram feitas"@pt-BR ,
-                    "listar anotações"@pt-BR .
+                    "listar anotações"@pt-BR ,
+                    "quais anotações existem"@pt-BR ,
+                    "mostrar todas as anotações"@pt-BR ,
+                    "ver as anotações do projeto"@pt-BR ,
+                    "tudo o que foi anotado"@pt-BR ,
+                    "see all the annotations {of_the_kind}"@en ,
+                    "show the annotations by type"@en ,
+                    "what annotations have been made"@en ,
+                    "list annotations"@en ,
+                    "which annotations exist"@en ,
+                    "show all the annotations"@en ,
+                    "see the annotations of the project"@en ,
+                    "everything that was noted"@en ,
+                    "ver todas las anotaciones {of_the_kind}"@es-ES ,
+                    "mostrar las anotaciones por tipo"@es-ES ,
+                    "qué anotaciones se han hecho ya"@es-ES ,
+                    "listar anotaciones"@es-ES ,
+                    "qué anotaciones existen"@es-ES ,
+                    "mostrar todas las anotaciones"@es-ES ,
+                    "ver las anotaciones del proyecto"@es-ES ,
+                    "todo lo que se anotó"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateCreate
@@ -34,11 +55,107 @@
     usage:forCommand cmd:AnnotateCreate ;
     usage:commandLine "ontobdc annotate --title {title}" ;
     rdfs:label "Create an annotation"@en ,
-               "Criar uma anotação"@pt-BR ;
+               "Criar uma anotação"@pt-BR ,
+               "Crear una anotación"@es-ES ;
     usage:utterance "fazer uma anotação"@pt-BR ,
                     "registrar uma anotação com um título"@pt-BR ,
-                    "nova anotação de um tipo"@pt-BR ,
-                    "adicionar anotação {to_the_kind}"@pt-BR .
+                    "adicionar anotação {to_the_kind}"@pt-BR ,
+                    "criar uma anotação"@pt-BR ,
+                    "nova anotação"@pt-BR ,
+                    "quero anotar uma coisa"@pt-BR ,
+                    "registrar uma ocorrência"@pt-BR ,
+                    "anotar isso"@pt-BR ,
+                    "make an annotation"@en ,
+                    "record an annotation with a title"@en ,
+                    "add an annotation {to_the_kind}"@en ,
+                    "create an annotation"@en ,
+                    "new annotation"@en ,
+                    "I want to note something down"@en ,
+                    "record an occurrence"@en ,
+                    "note this down"@en ,
+                    "hacer una anotación"@es-ES ,
+                    "registrar una anotación con un título"@es-ES ,
+                    "añadir una anotación {to_the_kind}"@es-ES ,
+                    "crear una anotación"@es-ES ,
+                    "nueva anotación"@es-ES ,
+                    "quiero anotar algo"@es-ES ,
+                    "registrar una incidencia"@es-ES ,
+                    "anotar esto"@es-ES .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateCreateOfType
+:AnnotateCreateOfType rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateCreate ;
+    usage:commandLine "ontobdc annotate --type {annotationType} --title {title}" ;
+    rdfs:label "Create an annotation of a type"@en ,
+               "Criar uma anotação de um tipo"@pt-BR ,
+               "Crear una anotación de un tipo"@es-ES ;
+    usage:utterance "nova anotação de um tipo"@pt-BR ,
+                    "criar uma anotação de um tipo"@pt-BR ,
+                    "anotar uma dúvida"@pt-BR ,
+                    "fazer uma observação"@pt-BR ,
+                    "criar uma nota"@pt-BR ,
+                    "new annotation of a type"@en ,
+                    "create an annotation of a type"@en ,
+                    "note down a question"@en ,
+                    "make a remark"@en ,
+                    "create a note"@en ,
+                    "nueva anotación de un tipo"@es-ES ,
+                    "crear una anotación de un tipo"@es-ES ,
+                    "anotar una duda"@es-ES ,
+                    "hacer una observación"@es-ES ,
+                    "crear una nota"@es-ES .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateCreateIssue
+:AnnotateCreateIssue rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateCreate ;
+    usage:commandLine "ontobdc annotate --type issue --title {title}" ;
+    rdfs:label "Register an issue"@en ,
+               "Registrar um problema"@pt-BR ,
+               "Registrar un problema"@es-ES ;
+    usage:utterance "registrar uma pendência"@pt-BR ,
+                    "registrar um problema"@pt-BR ,
+                    "abrir um problema"@pt-BR ,
+                    "registrar um chamado"@pt-BR ,
+                    "abrir um chamado"@pt-BR ,
+                    "criar uma pendência"@pt-BR ,
+                    "register a pending item"@en ,
+                    "register a problem"@en ,
+                    "open a problem"@en ,
+                    "register a ticket"@en ,
+                    "open a ticket"@en ,
+                    "create a pending item"@en ,
+                    "registrar una pendiente"@es-ES ,
+                    "registrar un problema"@es-ES ,
+                    "abrir un problema"@es-ES ,
+                    "registrar un ticket"@es-ES ,
+                    "abrir un ticket"@es-ES ,
+                    "crear una pendiente"@es-ES .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateListOpenIssues
+:AnnotateListOpenIssues rdf:type usage:Interpretation ;
+    usage:forCommand cmd:AnnotateList ;
+    usage:commandLine "ontobdc annotate --list --type issue --open" ;
+    rdfs:label "List open issues"@en ,
+               "Listar os problemas em aberto"@pt-BR ,
+               "Listar los problemas abiertos"@es-ES ;
+    usage:utterance "issues em aberto"@pt-BR ,
+                    "problemas em aberto"@pt-BR ,
+                    "pendências em aberto"@pt-BR ,
+                    "o que ainda não foi resolvido"@pt-BR ,
+                    "ver os problemas pendentes"@pt-BR ,
+                    "open issues"@en ,
+                    "open problems"@en ,
+                    "open pending items"@en ,
+                    "what has not been resolved yet"@en ,
+                    "see the pending problems"@en ,
+                    "issues abiertos"@es-ES ,
+                    "problemas abiertos"@es-ES ,
+                    "pendientes abiertos"@es-ES ,
+                    "qué no se ha resuelto todavía"@es-ES ,
+                    "ver los problemas pendientes"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateUpdate
@@ -46,23 +163,53 @@
     usage:forCommand cmd:AnnotateUpdate ;
     usage:commandLine "ontobdc annotate --guid {guid} --text {text}" ;
     rdfs:label "Update an annotation"@en ,
-               "Atualizar uma anotação"@pt-BR ;
+               "Atualizar uma anotação"@pt-BR ,
+               "Actualizar una anotación"@es-ES ;
     usage:utterance "alterar os dados de uma anotação"@pt-BR ,
                     "editar uma anotação existente"@pt-BR ,
                     "corrigir a anotação"@pt-BR ,
-                    "atualizar anotação pelo identificador"@pt-BR .
+                    "atualizar anotação pelo identificador"@pt-BR ,
+                    "change the data of an annotation"@en ,
+                    "edit an existing annotation"@en ,
+                    "correct the annotation"@en ,
+                    "update an annotation by its identifier"@en ,
+                    "cambiar los datos de una anotación"@es-ES ,
+                    "editar una anotación existente"@es-ES ,
+                    "corregir la anotación"@es-ES ,
+                    "actualizar una anotación por su identificador"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#AnnotateExport
 :AnnotateExport rdf:type usage:Interpretation ;
     usage:forCommand cmd:AnnotateExport ;
-    usage:commandLine "ontobdc annotate --export excel --type {entityType}" ;
+    usage:commandLine "ontobdc annotate --export excel --type {annotationType}" ;
     rdfs:label "Export annotations"@en ,
-               "Exportar anotações"@pt-BR ;
+               "Exportar anotações"@pt-BR ,
+               "Exportar anotaciones"@es-ES ;
     usage:utterance "gerar uma planilha com as anotações"@pt-BR ,
                     "baixar as anotações em excel"@pt-BR ,
                     "exportar anotações de um tipo"@pt-BR ,
-                    "levar as anotações para o excel"@pt-BR .
+                    "levar as anotações para o excel"@pt-BR ,
+                    "exportar as anotações para excel"@pt-BR ,
+                    "tirar um relatório das anotações"@pt-BR ,
+                    "planilha de anotações"@pt-BR ,
+                    "salvar as anotações numa planilha"@pt-BR ,
+                    "generate a spreadsheet with the annotations"@en ,
+                    "download the annotations in excel"@en ,
+                    "export the annotations of a type"@en ,
+                    "take the annotations to excel"@en ,
+                    "export the annotations to excel"@en ,
+                    "get a report of the annotations"@en ,
+                    "annotations spreadsheet"@en ,
+                    "save the annotations in a spreadsheet"@en ,
+                    "generar una hoja de cálculo con las anotaciones"@es-ES ,
+                    "descargar las anotaciones en excel"@es-ES ,
+                    "exportar las anotaciones de un tipo"@es-ES ,
+                    "llevar las anotaciones a excel"@es-ES ,
+                    "exportar las anotaciones a excel"@es-ES ,
+                    "sacar un informe de las anotaciones"@es-ES ,
+                    "hoja de cálculo de anotaciones"@es-ES ,
+                    "guardar las anotaciones en una hoja de cálculo"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentCreate
@@ -70,11 +217,20 @@
     usage:forCommand cmd:CommentCreate ;
     usage:commandLine "ontobdc comment --guid {guid} --create {text}" ;
     rdfs:label "Create a comment"@en ,
-               "Criar um comentário"@pt-BR ;
+               "Criar um comentário"@pt-BR ,
+               "Crear un comentario"@es-ES ;
     usage:utterance "deixar um comentário"@pt-BR ,
                     "comentar sobre uma entidade"@pt-BR ,
                     "escrever um comentário numa foto ou documento"@pt-BR ,
-                    "adicionar comentário"@pt-BR .
+                    "adicionar comentário"@pt-BR ,
+                    "leave a comment"@en ,
+                    "comment on an entity"@en ,
+                    "write a comment on a photo or document"@en ,
+                    "add a comment"@en ,
+                    "dejar un comentario"@es-ES ,
+                    "comentar sobre una entidad"@es-ES ,
+                    "escribir un comentario en una foto o documento"@es-ES ,
+                    "añadir un comentario"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentList
@@ -82,11 +238,20 @@
     usage:forCommand cmd:CommentList ;
     usage:commandLine "ontobdc comment --guid {guid} --list" ;
     rdfs:label "List comments"@en ,
-               "Listar comentários"@pt-BR ;
+               "Listar comentários"@pt-BR ,
+               "Listar comentarios"@es-ES ;
     usage:utterance "ler os comentários"@pt-BR ,
                     "ver o que comentaram"@pt-BR ,
                     "listar os comentários de uma entidade"@pt-BR ,
-                    "quais comentários existem"@pt-BR .
+                    "quais comentários existem"@pt-BR ,
+                    "read the comments"@en ,
+                    "see what was commented"@en ,
+                    "list the comments of an entity"@en ,
+                    "which comments exist"@en ,
+                    "leer los comentarios"@es-ES ,
+                    "ver qué han comentado"@es-ES ,
+                    "listar los comentarios de una entidad"@es-ES ,
+                    "qué comentarios existen"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentUpdate
@@ -94,11 +259,20 @@
     usage:forCommand cmd:CommentUpdate ;
     usage:commandLine "ontobdc comment --update {commentId} --text {text}" ;
     rdfs:label "Update a comment"@en ,
-               "Atualizar um comentário"@pt-BR ;
+               "Atualizar um comentário"@pt-BR ,
+               "Actualizar un comentario"@es-ES ;
     usage:utterance "mudar o texto de um comentário"@pt-BR ,
                     "editar um comentário"@pt-BR ,
                     "trocar o autor do comentário"@pt-BR ,
-                    "corrigir comentário"@pt-BR .
+                    "corrigir comentário"@pt-BR ,
+                    "change the text of a comment"@en ,
+                    "edit a comment"@en ,
+                    "change the author of the comment"@en ,
+                    "correct a comment"@en ,
+                    "cambiar el texto de un comentario"@es-ES ,
+                    "editar un comentario"@es-ES ,
+                    "cambiar el autor del comentario"@es-ES ,
+                    "corregir un comentario"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CommentDelete
@@ -106,11 +280,20 @@
     usage:forCommand cmd:CommentDelete ;
     usage:commandLine "ontobdc comment --delete {commentId}" ;
     rdfs:label "Delete a comment"@en ,
-               "Excluir um comentário"@pt-BR ;
+               "Excluir um comentário"@pt-BR ,
+               "Eliminar un comentario"@es-ES ;
     usage:utterance "excluir um comentário"@pt-BR ,
                     "tirar um comentário e as respostas dele"@pt-BR ,
                     "remover comentário"@pt-BR ,
-                    "apagar comentário com as respostas"@pt-BR .
+                    "apagar comentário com as respostas"@pt-BR ,
+                    "delete a comment"@en ,
+                    "remove a comment and its replies"@en ,
+                    "remove a comment"@en ,
+                    "erase a comment with its replies"@en ,
+                    "eliminar un comentario"@es-ES ,
+                    "quitar un comentario y sus respuestas"@es-ES ,
+                    "quitar un comentario"@es-ES ,
+                    "borrar un comentario con sus respuestas"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtList
@@ -118,11 +301,26 @@
     usage:forCommand cmd:CtList ;
     usage:commandLine "ontobdc container --list" ;
     rdfs:label "List {kinds}"@en ,
-               "Listar {kinds}"@pt-BR ;
+               "Listar {kinds}"@pt-BR ,
+               "Listar {kinds}"@es-ES ;
     usage:utterance "ver {the_kinds}"@pt-BR ,
                     "quais {kinds} estão registrad{o}s"@pt-BR ,
                     "listar {the_kinds} registrad{o}s"@pt-BR ,
-                    "mostrar os containers existentes"@pt-BR .
+                    "mostrar os containers existentes"@pt-BR ,
+                    "meus {kinds}"@pt-BR ,
+                    "quais {kinds} eu tenho"@pt-BR ,
+                    "see {the_kinds}"@en ,
+                    "which {kinds} are registered"@en ,
+                    "list the registered {kinds}"@en ,
+                    "show the existing containers"@en ,
+                    "my {kinds}"@en ,
+                    "which {kinds} do I have"@en ,
+                    "ver {the_kinds}"@es-ES ,
+                    "qué {kinds} están registrad{o}s"@es-ES ,
+                    "listar {the_kinds} registrad{o}s"@es-ES ,
+                    "mostrar los contenedores existentes"@es-ES ,
+                    "mis {kinds}"@es-ES ,
+                    "qué {kinds} tengo"@es-ES .
 
 
 
@@ -131,11 +329,32 @@
     usage:forCommand cmd:CtHealth ;
     usage:commandLine "ontobdc container --health" ;
     rdfs:label "Check the health of {a_kind}"@en ,
-               "Verificar a saúde de {a_kind}"@pt-BR ;
+               "Verificar a saúde de {a_kind}"@pt-BR ,
+               "Comprobar la salud de {a_kind}"@es-ES ;
     usage:utterance "{the_kind} está saudável"@pt-BR ,
                     "verificar a saúde {of_the_kind}"@pt-BR ,
                     "checar se {the_kind} tem problemas"@pt-BR ,
-                    "diagnóstico {of_the_kind}"@pt-BR .
+                    "diagnóstico {of_the_kind}"@pt-BR ,
+                    "{the_kind} está com algum problema"@pt-BR ,
+                    "verificar se {the_kind} está íntegro"@pt-BR ,
+                    "rodar a verificação {of_the_kind}"@pt-BR ,
+                    "tem algo errado {of_the_kind}"@pt-BR ,
+                    "is {the_kind} healthy"@en ,
+                    "check the health {of_the_kind}"@en ,
+                    "check whether {the_kind} has problems"@en ,
+                    "diagnosis {of_the_kind}"@en ,
+                    "does {the_kind} have a problem"@en ,
+                    "check whether {the_kind} is intact"@en ,
+                    "run the check {of_the_kind}"@en ,
+                    "is anything wrong {of_the_kind}"@en ,
+                    "¿está sano {the_kind}?"@es-ES ,
+                    "comprobar la salud {of_the_kind}"@es-ES ,
+                    "comprobar si {the_kind} tiene problemas"@es-ES ,
+                    "diagnóstico {of_the_kind}"@es-ES ,
+                    "¿tiene algún problema {the_kind}?"@es-ES ,
+                    "comprobar si {the_kind} está íntegro"@es-ES ,
+                    "ejecutar la comprobación {of_the_kind}"@es-ES ,
+                    "hay algo mal {of_the_kind}"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtUsage
@@ -143,23 +362,64 @@
     usage:forCommand cmd:CtUsage ;
     usage:commandLine "ontobdc container --usage" ;
     rdfs:label "Show the space {the_kind} uses"@en ,
-               "Mostrar o espaço utilizado {by_the_kind}"@pt-BR ;
+               "Mostrar o espaço utilizado {by_the_kind}"@pt-BR ,
+               "Mostrar el espacio que usa {the_kind}"@es-ES ;
     usage:utterance "quanto espaço {the_kind} está usando"@pt-BR ,
                     "espaço utilizado"@pt-BR ,
                     "qual o tamanho {of_the_kind}"@pt-BR ,
                     "ver o espaço ocupado pelos arquivos"@pt-BR ,
-                    "quanto pesa {the_kind}"@pt-BR .
+                    "quanto pesa {the_kind}"@pt-BR ,
+                    "qual o espaço em disco {of_the_kind}"@pt-BR ,
+                    "quantos megabytes {the_kind} ocupa"@pt-BR ,
+                    "o que ocupa mais espaço"@pt-BR ,
+                    "how much space is {the_kind} using"@en ,
+                    "space used"@en ,
+                    "what is the size {of_the_kind}"@en ,
+                    "see the space taken by the files"@en ,
+                    "how much does {the_kind} weigh"@en ,
+                    "what is the disk space {of_the_kind}"@en ,
+                    "how many megabytes does {the_kind} take"@en ,
+                    "what takes the most space"@en ,
+                    "cuánto espacio está usando {the_kind}"@es-ES ,
+                    "espacio utilizado"@es-ES ,
+                    "cuál es el tamaño {of_the_kind}"@es-ES ,
+                    "ver el espacio ocupado por los archivos"@es-ES ,
+                    "cuánto pesa {the_kind}"@es-ES ,
+                    "cuál es el espacio en disco {of_the_kind}"@es-ES ,
+                    "cuántos megabytes ocupa {the_kind}"@es-ES ,
+                    "qué ocupa más espacio"@es-ES .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtRefresh
 :CtRefresh rdf:type usage:Interpretation ;
     usage:forCommand cmd:CtRefresh ;
     usage:commandLine "ontobdc container --refresh" ;
     rdfs:label "Refresh {a_kind}"@en ,
-               "Atualizar {a_kind}"@pt-BR ;
+               "Atualizar {a_kind}"@pt-BR ,
+               "Actualizar {a_kind}"@es-ES ;
     usage:utterance "atualizar {the_kind} com o que tem nos arquivos"@pt-BR ,
                     "reler os arquivos {of_the_kind}"@pt-BR ,
                     "sincronizar {the_kind} com o que há no disco"@pt-BR ,
-                    "recarregar {the_kind}"@pt-BR .
+                    "recarregar {the_kind}"@pt-BR ,
+                    "atualizar os dados {of_the_kind}"@pt-BR ,
+                    "refazer a leitura dos arquivos"@pt-BR ,
+                    "adicionei arquivos novos, atualize"@pt-BR ,
+                    "reprocessar {the_kind}"@pt-BR ,
+                    "update {the_kind} with what is in the files"@en ,
+                    "read the files again {of_the_kind}"@en ,
+                    "synchronize {the_kind} with what is on the disk"@en ,
+                    "reload {the_kind}"@en ,
+                    "update the data {of_the_kind}"@en ,
+                    "read the files again"@en ,
+                    "I added new files, update it"@en ,
+                    "reprocess {the_kind}"@en ,
+                    "actualizar {the_kind} con lo que hay en los archivos"@es-ES ,
+                    "releer los archivos {of_the_kind}"@es-ES ,
+                    "sincronizar {the_kind} con lo que hay en el disco"@es-ES ,
+                    "recargar {the_kind}"@es-ES ,
+                    "actualizar los datos {of_the_kind}"@es-ES ,
+                    "rehacer la lectura de los archivos"@es-ES ,
+                    "añadí archivos nuevos, actualiza"@es-ES ,
+                    "reprocesar {the_kind}"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtInspect
@@ -167,11 +427,47 @@
     usage:forCommand cmd:CtInspect ;
     usage:commandLine "ontobdc container --inspect" ;
     rdfs:label "Inspect {a_kind}"@en ,
-               "Inspecionar {a_kind}"@pt-BR ;
+               "Inspecionar {a_kind}"@pt-BR ,
+               "Inspeccionar {a_kind}"@es-ES ;
     usage:utterance "ver os detalhes {of_the_kind}"@pt-BR ,
                     "inspecionar {the_kind}"@pt-BR ,
                     "o que tem dentro {of_the_kind}"@pt-BR ,
-                    "mostrar informações {of_the_kind}"@pt-BR .
+                    "mostrar informações {of_the_kind}"@pt-BR ,
+                    "resumo {of_the_kind}"@pt-BR ,
+                    "o que {the_kind} contém"@pt-BR ,
+                    "abrir os detalhes {of_the_kind}"@pt-BR ,
+                    "que {kind} é esse"@pt-BR ,
+                    "que {kind} é este"@pt-BR ,
+                    "qual {kind} é esse"@pt-BR ,
+                    "o que é {this_kind}"@pt-BR ,
+                    "me fale sobre {this_kind}"@pt-BR ,
+                    "sobre o que é {this_kind}"@pt-BR ,
+                    "see the details {of_the_kind}"@en ,
+                    "inspect {the_kind}"@en ,
+                    "what is inside {the_kind}"@en ,
+                    "show information {of_the_kind}"@en ,
+                    "summary {of_the_kind}"@en ,
+                    "what does {the_kind} contain"@en ,
+                    "open the details {of_the_kind}"@en ,
+                    "what {kind} is this"@en ,
+                    "what {kind} is this one"@en ,
+                    "which {kind} is this"@en ,
+                    "what is {this_kind}"@en ,
+                    "tell me about {this_kind}"@en ,
+                    "what is {this_kind} about"@en ,
+                    "ver los detalles {of_the_kind}"@es-ES ,
+                    "inspeccionar {the_kind}"@es-ES ,
+                    "qué hay dentro {of_the_kind}"@es-ES ,
+                    "mostrar información {of_the_kind}"@es-ES ,
+                    "resumen {of_the_kind}"@es-ES ,
+                    "qué contiene {the_kind}"@es-ES ,
+                    "abrir los detalles {of_the_kind}"@es-ES ,
+                    "qué {kind} es este"@es-ES ,
+                    "qué {kind} es ese"@es-ES ,
+                    "cuál {kind} es este"@es-ES ,
+                    "qué es {this_kind}"@es-ES ,
+                    "háblame de {this_kind}"@es-ES ,
+                    "de qué trata {this_kind}"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityList
@@ -179,11 +475,29 @@
     usage:forCommand cmd:CtEntityList ;
     usage:commandLine "ontobdc container --entity {entityType} --list" ;
     rdfs:label "List entities"@en ,
-               "Listar entidades"@pt-BR ;
+               "Listar entidades"@pt-BR ,
+               "Listar entidades"@es-ES ;
     usage:utterance "listar as entidades de um tipo"@pt-BR ,
                     "mostrar todas as instâncias de um tipo"@pt-BR ,
                     "quais elementos existem de um tipo"@pt-BR ,
-                    "ver os itens de um tipo em lista"@pt-BR .
+                    "ver os itens de um tipo em lista"@pt-BR ,
+                    "listar os itens de um tipo"@pt-BR ,
+                    "quais itens existem de um tipo"@pt-BR ,
+                    "mostrar as instâncias de um tipo"@pt-BR ,
+                    "list the entities of a type"@en ,
+                    "show all the instances of a type"@en ,
+                    "which elements exist of a type"@en ,
+                    "see the items of a type as a list"@en ,
+                    "list the items of a type"@en ,
+                    "which items exist of a type"@en ,
+                    "show the instances of a type"@en ,
+                    "listar las entidades de un tipo"@es-ES ,
+                    "mostrar todas las instancias de un tipo"@es-ES ,
+                    "qué elementos existen de un tipo"@es-ES ,
+                    "ver los elementos de un tipo en lista"@es-ES ,
+                    "listar los elementos de un tipo"@es-ES ,
+                    "qué ítems existen de un tipo"@es-ES ,
+                    "mostrar las instancias de un tipo"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityTree
@@ -191,11 +505,20 @@
     usage:forCommand cmd:CtEntityTree ;
     usage:commandLine "ontobdc container --entity {entityType} --tree" ;
     rdfs:label "List entities as a tree"@en ,
-               "Listar entidades em árvore"@pt-BR ;
+               "Listar entidades em árvore"@pt-BR ,
+               "Listar entidades en árbol"@es-ES ;
     usage:utterance "ver as entidades em árvore"@pt-BR ,
                     "mostrar a hierarquia das entidades"@pt-BR ,
                     "entidades de um tipo organizadas em níveis"@pt-BR ,
-                    "listar em forma de árvore"@pt-BR .
+                    "listar em forma de árvore"@pt-BR ,
+                    "see the entities as a tree"@en ,
+                    "show the hierarchy of the entities"@en ,
+                    "entities of a type organized in levels"@en ,
+                    "list as a tree"@en ,
+                    "ver las entidades en árbol"@es-ES ,
+                    "mostrar la jerarquía de las entidades"@es-ES ,
+                    "entidades de un tipo organizadas en niveles"@es-ES ,
+                    "listar en forma de árbol"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityInspect
@@ -203,13 +526,121 @@
     usage:forCommand cmd:CtEntityInspect ;
     usage:commandLine "ontobdc container --entity {entity} --inspect" ;
     rdfs:label "Inspect an entity"@en ,
-               "Inspecionar uma entidade"@pt-BR ;
+               "Inspecionar uma entidade"@pt-BR ,
+               "Inspeccionar una entidad"@es-ES ;
     usage:utterance "ver uma entidade específica"@pt-BR ,
                     "detalhes de uma entidade"@pt-BR ,
                     "inspecionar uma entidade {of_the_kind}"@pt-BR ,
-                    "como está esta entidade agora"@pt-BR .
+                    "como está esta entidade agora"@pt-BR ,
+                    "see a specific entity"@en ,
+                    "details of an entity"@en ,
+                    "inspect an entity {of_the_kind}"@en ,
+                    "how is this entity now"@en ,
+                    "ver una entidad específica"@es-ES ,
+                    "detalles de una entidad"@es-ES ,
+                    "inspeccionar una entidad {of_the_kind}"@es-ES ,
+                    "cómo está esta entidad ahora"@es-ES .
 
 
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityCreate
+:CtEntityCreate rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtEntityCreate ;
+    usage:commandLine "ontobdc container --entity {createdEntityType} --create \"title={title}\"" ;
+    rdfs:label "Create an entity"@en ,
+               "Criar uma entidade"@pt-BR ,
+               "Crear una entidad"@es-ES ;
+    usage:utterance "criar {entity_name}"@pt-BR ,
+                    "quero criar {entity_name}"@pt-BR ,
+                    "adicionar {entity_name}"@pt-BR ,
+                    "registrar {entity_name}"@pt-BR ,
+                    "novo registro de {entity_name}"@pt-BR ,
+                    "create {entity_name}"@en ,
+                    "I want to create {entity_name}"@en ,
+                    "add {entity_name}"@en ,
+                    "register {entity_name}"@en ,
+                    "new record of {entity_name}"@en ,
+                    "crear {entity_name}"@es-ES ,
+                    "quiero crear {entity_name}"@es-ES ,
+                    "añadir {entity_name}"@es-ES ,
+                    "registrar {entity_name}"@es-ES ,
+                    "nuevo registro de {entity_name}"@es-ES .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityListNamed
+:CtEntityListNamed rdf:type usage:Interpretation ;
+    usage:forCommand cmd:CtEntityList ;
+    usage:commandLine "ontobdc container --entity {listedEntityType} --list" ;
+    rdfs:label "List the entities of a type"@en ,
+               "Listar as entidades de um tipo"@pt-BR ,
+               "Listar las entidades de un tipo"@es-ES ;
+    usage:utterance "listar {entity_name}"@pt-BR ,
+                    "quais {entity_name} existem"@pt-BR ,
+                    "ver {entity_name}"@pt-BR ,
+                    "mostrar {entity_name}"@pt-BR ,
+                    "lista de {entity_name}"@pt-BR ,
+                    "list {entity_name}"@en ,
+                    "which {entity_name} exist"@en ,
+                    "see {entity_name}"@en ,
+                    "show {entity_name}"@en ,
+                    "list of {entity_name}"@en ,
+                    "listar {entity_name}"@es-ES ,
+                    "qué {entity_name} existen"@es-ES ,
+                    "ver {entity_name}"@es-ES ,
+                    "mostrar {entity_name}"@es-ES ,
+                    "lista de {entity_name}"@es-ES .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ProjectKindListNamed
+:ProjectKindListNamed rdf:type usage:Interpretation ;
+    usage:forCommand cmd:ProjectKindList ;
+    usage:commandLine "ontobdc container --kind {listedKind} --list" ;
+    rdfs:label "List the elements of a kind"@en ,
+               "Listar os elementos de um tipo de coisa"@pt-BR ,
+               "Listar los elementos de un tipo de cosa"@es-ES ;
+    usage:utterance "tem {kind_name} {in_the_kind}"@pt-BR ,
+                    "existem {kind_name} {in_the_kind}"@pt-BR ,
+                    "mostrar {kind_name} {of_the_kind}"@pt-BR ,
+                    "listar {kind_name} {of_the_kind}"@pt-BR ,
+                    "are there {kind_name} {in_the_kind}"@en ,
+                    "do we have {kind_name} {in_the_kind}"@en ,
+                    "show {kind_name} {of_the_kind}"@en ,
+                    "list {kind_name} {of_the_kind}"@en ,
+                    "hay {kind_name} {in_the_kind}"@es-ES ,
+                    "existen {kind_name} {in_the_kind}"@es-ES ,
+                    "mostrar {kind_name} {of_the_kind}"@es-ES ,
+                    "listar {kind_name} {of_the_kind}"@es-ES .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ProjectKindDescribe
+:ProjectKindDescribe rdf:type usage:Interpretation ;
+    usage:forCommand cmd:ContextEntityDescribe ;
+    usage:commandLine "ontobdc context --entity {describedKind} --describe" ;
+    rdfs:label "Describe the modelling of a kind of thing"@en ,
+               "Descrever a modelagem de um tipo de coisa"@pt-BR ,
+               "Describir el modelado de un tipo de cosa"@es-ES ;
+    usage:utterance "{kind_name}"@pt-BR ,
+                    "modelagem de {kind_name}"@pt-BR ,
+                    "modelagem para {kind_name}"@pt-BR ,
+                    "modelar {kind_name}"@pt-BR ,
+                    "como modelar {kind_name}"@pt-BR ,
+                    "o que é {kind_name}"@pt-BR ,
+                    "informações sobre {kind_name}"@pt-BR ,
+                    "{kind_name}"@en ,
+                    "modeling of {kind_name}"@en ,
+                    "modeling for {kind_name}"@en ,
+                    "model {kind_name}"@en ,
+                    "how to model {kind_name}"@en ,
+                    "what is {kind_name}"@en ,
+                    "information about {kind_name}"@en ,
+                    "{kind_name}"@es-ES ,
+                    "modelado de {kind_name}"@es-ES ,
+                    "modelado para {kind_name}"@es-ES ,
+                    "modelar {kind_name}"@es-ES ,
+                    "cómo modelar {kind_name}"@es-ES ,
+                    "qué es {kind_name}"@es-ES ,
+                    "información sobre {kind_name}"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#CtEntityDelete
@@ -217,11 +648,20 @@
     usage:forCommand cmd:CtEntityDelete ;
     usage:commandLine "ontobdc container --entity {entity} --delete" ;
     rdfs:label "Delete an entity"@en ,
-               "Excluir uma entidade"@pt-BR ;
+               "Excluir uma entidade"@pt-BR ,
+               "Eliminar una entidad"@es-ES ;
     usage:utterance "remover uma entidade"@pt-BR ,
                     "excluir uma entidade {of_the_kind}"@pt-BR ,
                     "apagar a entidade"@pt-BR ,
-                    "tirar um elemento {of_the_kind}"@pt-BR .
+                    "tirar um elemento {of_the_kind}"@pt-BR ,
+                    "remove an entity"@en ,
+                    "delete an entity {of_the_kind}"@en ,
+                    "erase the entity"@en ,
+                    "take out an element {of_the_kind}"@en ,
+                    "quitar una entidad"@es-ES ,
+                    "eliminar una entidad {of_the_kind}"@es-ES ,
+                    "borrar la entidad"@es-ES ,
+                    "quitar un elemento {of_the_kind}"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobListActive
@@ -229,12 +669,32 @@
     usage:forCommand cmd:JobList ;
     usage:commandLine "ontobdc job --list" ;
     rdfs:label "List the jobs that are running"@en ,
-               "Listar os jobs em andamento"@pt-BR ;
+               "Listar os jobs em andamento"@pt-BR ,
+               "Listar los jobs en curso"@es-ES ;
     usage:utterance "ver as tarefas em andamento"@pt-BR ,
                     "quais jobs estão rodando"@pt-BR ,
                     "listar os jobs"@pt-BR ,
                     "o que está em execução agora"@pt-BR ,
-                    "jobs que ainda não terminaram"@pt-BR .
+                    "jobs que ainda não terminaram"@pt-BR ,
+                    "tem alguma tarefa rodando"@pt-BR ,
+                    "o que está processando"@pt-BR ,
+                    "ver o andamento das tarefas"@pt-BR ,
+                    "see the tasks in progress"@en ,
+                    "which jobs are running"@en ,
+                    "list the jobs"@en ,
+                    "what is running now"@en ,
+                    "jobs that have not finished yet"@en ,
+                    "is any task running"@en ,
+                    "what is processing"@en ,
+                    "see the progress of the tasks"@en ,
+                    "ver las tareas en curso"@es-ES ,
+                    "qué jobs se están ejecutando"@es-ES ,
+                    "listar los jobs"@es-ES ,
+                    "qué se está ejecutando ahora"@es-ES ,
+                    "jobs que todavía no han terminado"@es-ES ,
+                    "hay alguna tarea en ejecución"@es-ES ,
+                    "qué está procesando"@es-ES ,
+                    "ver el avance de las tareas"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobListFinished
@@ -242,11 +702,20 @@
     usage:forCommand cmd:JobList ;
     usage:commandLine "ontobdc job --list --finished" ;
     rdfs:label "List the jobs that have finished"@en ,
-               "Listar os jobs terminados"@pt-BR ;
+               "Listar os jobs terminados"@pt-BR ,
+               "Listar los jobs terminados"@es-ES ;
     usage:utterance "mostrar os jobs terminados"@pt-BR ,
                     "ver os jobs que já acabaram"@pt-BR ,
                     "listar jobs finalizados"@pt-BR ,
-                    "quais jobs já concluíram"@pt-BR .
+                    "quais jobs já concluíram"@pt-BR ,
+                    "show the finished jobs"@en ,
+                    "see the jobs that are already done"@en ,
+                    "list completed jobs"@en ,
+                    "which jobs have already completed"@en ,
+                    "mostrar los jobs terminados"@es-ES ,
+                    "ver los jobs que ya acabaron"@es-ES ,
+                    "listar jobs finalizados"@es-ES ,
+                    "qué jobs ya han concluido"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobListAll
@@ -254,11 +723,20 @@
     usage:forCommand cmd:JobList ;
     usage:commandLine "ontobdc job --list --all" ;
     rdfs:label "List all the jobs"@en ,
-               "Listar todos os jobs"@pt-BR ;
+               "Listar todos os jobs"@pt-BR ,
+               "Listar todos los jobs"@es-ES ;
     usage:utterance "listar todos os jobs"@pt-BR ,
                     "ver todos os jobs, ativos e terminados"@pt-BR ,
                     "todos os jobs existentes em {kinds}"@pt-BR ,
-                    "mostrar todos os jobs"@pt-BR .
+                    "mostrar todos os jobs"@pt-BR ,
+                    "list all the jobs"@en ,
+                    "see all the jobs, active and finished"@en ,
+                    "all the jobs that exist in {kinds}"@en ,
+                    "show all the jobs"@en ,
+                    "listar todos los jobs"@es-ES ,
+                    "ver todos los jobs, activos y terminados"@es-ES ,
+                    "todos los jobs que existen en {kinds}"@es-ES ,
+                    "mostrar todos los jobs"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobClear
@@ -266,11 +744,20 @@
     usage:forCommand cmd:JobClear ;
     usage:commandLine "ontobdc job --clear" ;
     rdfs:label "Clear finished jobs"@en ,
-               "Limpar jobs concluídos"@pt-BR ;
+               "Limpar jobs concluídos"@pt-BR ,
+               "Limpiar jobs concluidos"@es-ES ;
     usage:utterance "limpar os jobs que terminaram bem"@pt-BR ,
                     "apagar os jobs concluídos sem erro"@pt-BR ,
                     "remover jobs finalizados com sucesso"@pt-BR ,
-                    "faxina dos jobs prontos"@pt-BR .
+                    "faxina dos jobs prontos"@pt-BR ,
+                    "clear the jobs that finished well"@en ,
+                    "erase the jobs completed without error"@en ,
+                    "remove jobs finished successfully"@en ,
+                    "clean up the finished jobs"@en ,
+                    "limpiar los jobs que terminaron bien"@es-ES ,
+                    "borrar los jobs concluidos sin error"@es-ES ,
+                    "quitar los jobs finalizados con éxito"@es-ES ,
+                    "limpieza de los jobs listos"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#JobPurge
@@ -278,11 +765,20 @@
     usage:forCommand cmd:JobPurge ;
     usage:commandLine "ontobdc job --purge" ;
     rdfs:label "Purge the jobs that are not running"@en ,
-               "Eliminar os jobs que não estão em execução"@pt-BR ;
+               "Eliminar os jobs que não estão em execução"@pt-BR ,
+               "Eliminar los jobs que no se están ejecutando"@es-ES ;
     usage:utterance "apagar todos os jobs que não estão rodando"@pt-BR ,
                     "eliminar jobs parados ou com erro"@pt-BR ,
                     "limpar tudo que não está em execução"@pt-BR ,
-                    "esvaziar os jobs"@pt-BR .
+                    "esvaziar os jobs"@pt-BR ,
+                    "erase all the jobs that are not running"@en ,
+                    "eliminate stopped or failed jobs"@en ,
+                    "clear everything that is not running"@en ,
+                    "empty the jobs"@en ,
+                    "borrar todos los jobs que no se están ejecutando"@es-ES ,
+                    "eliminar jobs detenidos o con error"@es-ES ,
+                    "limpiar todo lo que no está en ejecución"@es-ES ,
+                    "vaciar los jobs"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#Version
@@ -290,11 +786,26 @@
     usage:forCommand cmd:Version ;
     usage:commandLine "ontobdc --version" ;
     rdfs:label "Show the version"@en ,
-               "Mostrar a versão"@pt-BR ;
+               "Mostrar a versão"@pt-BR ,
+               "Mostrar la versión"@es-ES ;
     usage:utterance "que versão é essa"@pt-BR ,
                     "qual a versão do ontobdc"@pt-BR ,
                     "mostrar a versão instalada"@pt-BR ,
-                    "versão"@pt-BR .
+                    "versão"@pt-BR ,
+                    "qual versão está instalada"@pt-BR ,
+                    "que versão estou usando"@pt-BR ,
+                    "what version is this"@en ,
+                    "what is the version of ontobdc"@en ,
+                    "show the installed version"@en ,
+                    "version"@en ,
+                    "which version is installed"@en ,
+                    "which version am I using"@en ,
+                    "qué versión es esta"@es-ES ,
+                    "cuál es la versión de ontobdc"@es-ES ,
+                    "mostrar la versión instalada"@es-ES ,
+                    "versión"@es-ES ,
+                    "qué versión está instalada"@es-ES ,
+                    "qué versión estoy usando"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#Help
@@ -302,11 +813,32 @@
     usage:forCommand cmd:Help ;
     usage:commandLine "ontobdc --help" ;
     rdfs:label "Help"@en ,
-               "Ajuda"@pt-BR ;
+               "Ajuda"@pt-BR ,
+               "Ayuda"@es-ES ;
     usage:utterance "preciso de ajuda"@pt-BR ,
                     "o que eu posso pedir"@pt-BR ,
                     "quais comandos existem"@pt-BR ,
-                    "como eu uso isso"@pt-BR .
+                    "como eu uso isso"@pt-BR ,
+                    "me ajuda"@pt-BR ,
+                    "o que você faz"@pt-BR ,
+                    "quais são as opções"@pt-BR ,
+                    "não sei o que pedir"@pt-BR ,
+                    "I need help"@en ,
+                    "what can I ask for"@en ,
+                    "which commands exist"@en ,
+                    "how do I use this"@en ,
+                    "help me"@en ,
+                    "what do you do"@en ,
+                    "what are the options"@en ,
+                    "I do not know what to ask for"@en ,
+                    "necesito ayuda"@es-ES ,
+                    "qué puedo pedir"@es-ES ,
+                    "qué comandos existen"@es-ES ,
+                    "cómo uso esto"@es-ES ,
+                    "ayúdame"@es-ES ,
+                    "qué haces"@es-ES ,
+                    "cuáles son las opciones"@es-ES ,
+                    "no sé qué pedir"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#StorageInspect
@@ -314,11 +846,20 @@
     usage:forCommand cmd:StorageInspect ;
     usage:commandLine "ontobdc storage --inspect" ;
     rdfs:label "Inspect the storage"@en ,
-               "Inspecionar o armazenamento"@pt-BR ;
+               "Inspecionar o armazenamento"@pt-BR ,
+               "Inspeccionar el almacenamiento"@es-ES ;
     usage:utterance "onde {the_kinds} ficam guardad{o}s"@pt-BR ,
                     "mostrar a pasta raiz do armazenamento"@pt-BR ,
                     "qual o diretório de armazenamento"@pt-BR ,
-                    "ver o storage"@pt-BR .
+                    "ver o storage"@pt-BR ,
+                    "where are {the_kinds} stored"@en ,
+                    "show the root folder of the storage"@en ,
+                    "what is the storage directory"@en ,
+                    "see the storage"@en ,
+                    "dónde se guardan {the_kinds}"@es-ES ,
+                    "mostrar la carpeta raíz del almacenamiento"@es-ES ,
+                    "cuál es el directorio de almacenamiento"@es-ES ,
+                    "ver el storage"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ContainerRemote
@@ -326,11 +867,20 @@
     usage:forCommand cmd:ContainerRemote ;
     usage:commandLine "ontobdc container --remote {url}" ;
     rdfs:label "Connect to a remote {kind}"@en ,
-               "Conectar a {a_kind} remot{o}"@pt-BR ;
+               "Conectar a {a_kind} remot{o}"@pt-BR ,
+               "Conectar a {a_kind} remot{o}"@es-ES ;
     usage:utterance "abrir {a_kind} de outro servidor"@pt-BR ,
                     "conectar a {a_kind} remot{o} pelo endereço"@pt-BR ,
                     "ligar a um container pela url"@pt-BR ,
-                    "acessar {a_kind} que está na internet"@pt-BR .
+                    "acessar {a_kind} que está na internet"@pt-BR ,
+                    "open {a_kind} from another server"@en ,
+                    "connect to a remote {kind} by its address"@en ,
+                    "connect to a container by its url"@en ,
+                    "access {a_kind} that is on the internet"@en ,
+                    "abrir {a_kind} de otro servidor"@es-ES ,
+                    "conectar a {a_kind} remot{o} por la dirección"@es-ES ,
+                    "conectar a un contenedor por la url"@es-ES ,
+                    "acceder a {a_kind} que está en internet"@es-ES .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ContextSuggestion
@@ -338,9 +888,18 @@
     usage:forCommand cmd:ContextSuggestion ;
     usage:commandLine "ontobdc context --suggestion" ;
     rdfs:label "Suggest the meaning of the files"@en ,
-               "Sugerir o significado dos arquivos"@pt-BR ;
+               "Sugerir o significado dos arquivos"@pt-BR ,
+               "Sugerir el significado de los archivos"@es-ES ;
     usage:utterance "sugerir o que cada arquivo significa"@pt-BR ,
                     "adivinhar o significado dos arquivos {of_the_kind}"@pt-BR ,
                     "o que são esses arquivos"@pt-BR ,
-                    "interpretar os arquivos pelos caminhos"@pt-BR .
+                    "interpretar os arquivos pelos caminhos"@pt-BR ,
+                    "suggest what each file means"@en ,
+                    "guess the meaning of the files {of_the_kind}"@en ,
+                    "what are these files"@en ,
+                    "interpret the files by their paths"@en ,
+                    "sugerir qué significa cada archivo"@es-ES ,
+                    "adivinar el significado de los archivos {of_the_kind}"@es-ES ,
+                    "qué son estos archivos"@es-ES ,
+                    "interpretar los archivos por sus rutas"@es-ES .
 

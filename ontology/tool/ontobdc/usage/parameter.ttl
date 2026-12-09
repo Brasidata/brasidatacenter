@@ -10,7 +10,7 @@
 # the rest the application fills from what is open, or offers to be chosen. The vocabulary is in ns.ttl.
 
 <http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl> rdf:type owl:Ontology ;
-                                                                    owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl/0.1.0> .
+                                                                    owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl/0.3.0> .
 
 #################################################################
 #    Sources
@@ -20,25 +20,57 @@
 :Typed rdf:type usage:ParameterSource ;
     dcterms:identifier "typed" ;
     rdfs:label "Typed by the person"@en ,
-               "Digitado pela pessoa"@pt-BR .
+               "Digitado pela pessoa"@pt-BR ,
+               "Escrito por la persona"@es-ES .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ActiveEntity
 :ActiveEntity rdf:type usage:ParameterSource ;
     dcterms:identifier "active_entity" ;
     rdfs:label "The entity whose tab is open"@en ,
-               "A entidade cuja aba está aberta"@pt-BR .
+               "A entidade cuja aba está aberta"@pt-BR ,
+               "La entidad cuya pestaña está abierta"@es-ES .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ChoiceOfComments
 :ChoiceOfComments rdf:type usage:ParameterSource ;
     dcterms:identifier "choice_of_comments" ;
     rdfs:label "A comment of the open entity, chosen among them"@en ,
-               "Um comentário da entidade aberta, escolhido entre eles"@pt-BR .
+               "Um comentário da entidade aberta, escolhido entre eles"@pt-BR ,
+               "Un comentario de la entidad abierta, elegido entre ellos"@es-ES .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ChoiceOfEntityTypes
 :ChoiceOfEntityTypes rdf:type usage:ParameterSource ;
     dcterms:identifier "choice_of_entity_types" ;
     rdfs:label "A type of entity of the open container, chosen among them"@en ,
-               "Um tipo de entidade {of_the_kind} abert{o}, escolhido entre eles"@pt-BR .
+               "Um tipo de entidade {of_the_kind} abert{o}, escolhido entre eles"@pt-BR ,
+               "Un tipo de entidad {of_the_kind} abiert{o}, elegido entre ellos"@es-ES .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ChoiceOfAnnotationTypes
+:ChoiceOfAnnotationTypes rdf:type usage:ParameterSource ;
+    dcterms:identifier "choice_of_annotation_types" ;
+    rdfs:label "A type of annotation of the open container, chosen among them"@en ,
+               "Um tipo de anotação {of_the_kind} abert{o}, escolhido entre eles"@pt-BR ,
+               "Un tipo de anotación {of_the_kind} abiert{o}, elegido entre ellos"@es-ES .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#NamedEntityType
+:NamedEntityType rdf:type usage:ParameterSource ;
+    dcterms:identifier "named_entity_type" ;
+    rdfs:label "The type of entity the utterance names, found by its name in the facades"@en ,
+               "O tipo de entidade que a frase nomeia, achado pelo nome nas facades"@pt-BR ,
+               "El tipo de entidad que nombra la frase, hallado por su nombre en las facades"@es-ES .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#NamedCreatableEntityType
+:NamedCreatableEntityType rdf:type usage:ParameterSource ;
+    dcterms:identifier "named_creatable_entity_type" ;
+    rdfs:label "The type of entity the utterance names, found by its name in the facades whose entities can be created"@en ,
+               "O tipo de entidade que a frase nomeia, achado pelo nome nas facades cujas entidades podem ser criadas"@pt-BR ,
+               "El tipo de entidad que nombra la frase, hallado por su nombre en las facades cuyas entidades pueden crearse"@es-ES .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#NamedKind
+:NamedKind rdf:type usage:ParameterSource ;
+    dcterms:identifier "named_kind" ;
+    rdfs:label "The kind of thing the utterance names, found by its name in the taxonomy of kinds, among the ones bound to an IFC class"@en ,
+               "O tipo de coisa que a frase nomeia, achado pelo nome na taxonomia de kinds, entre os vinculados a uma classe IFC"@pt-BR ,
+               "El tipo de cosa que nombra la frase, hallado por su nombre en la taxonomía de kinds, entre los vinculados a una clase IFC"@es-ES .
 
 #################################################################
 #    Parameters
@@ -48,47 +80,94 @@
 :Title rdf:type usage:Parameter ;
     dcterms:identifier "title" ;
     rdfs:label "Title"@en ,
-               "Título"@pt-BR ;
+               "Título"@pt-BR ,
+               "Título"@es-ES ;
     usage:source :Typed .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Text
 :Text rdf:type usage:Parameter ;
     dcterms:identifier "text" ;
     rdfs:label "Text"@en ,
-               "Texto"@pt-BR ;
+               "Texto"@pt-BR ,
+               "Texto"@es-ES ;
     usage:source :Typed .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Url
 :Url rdf:type usage:Parameter ;
     dcterms:identifier "url" ;
     rdfs:label "Address"@en ,
-               "Endereço"@pt-BR ;
+               "Endereço"@pt-BR ,
+               "Dirección"@es-ES ;
     usage:source :Typed .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Guid
 :Guid rdf:type usage:Parameter ;
     dcterms:identifier "guid" ;
     rdfs:label "Global id of the entity"@en ,
-               "Id global da entidade"@pt-BR ;
+               "Id global da entidade"@pt-BR ,
+               "Id global de la entidad"@es-ES ;
     usage:source :ActiveEntity .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#Entity
 :Entity rdf:type usage:Parameter ;
     dcterms:identifier "entity" ;
     rdfs:label "Entity"@en ,
-               "Entidade"@pt-BR ;
+               "Entidade"@pt-BR ,
+               "Entidad"@es-ES ;
     usage:source :ActiveEntity .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#CommentId
 :CommentId rdf:type usage:Parameter ;
     dcterms:identifier "commentId" ;
     rdfs:label "Comment"@en ,
-               "Comentário"@pt-BR ;
+               "Comentário"@pt-BR ,
+               "Comentario"@es-ES ;
     usage:source :ChoiceOfComments .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#EntityType
 :EntityType rdf:type usage:Parameter ;
     dcterms:identifier "entityType" ;
     rdfs:label "Type of entity"@en ,
-               "Tipo de entidade"@pt-BR ;
+               "Tipo de entidade"@pt-BR ,
+               "Tipo de entidad"@es-ES ;
     usage:source :ChoiceOfEntityTypes .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#AnnotationType
+:AnnotationType rdf:type usage:Parameter ;
+    dcterms:identifier "annotationType" ;
+    rdfs:label "Type of annotation"@en ,
+               "Tipo de anotação"@pt-BR ,
+               "Tipo de anotación"@es-ES ;
+    usage:source :ChoiceOfAnnotationTypes .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#CreatedEntityType
+:CreatedEntityType rdf:type usage:Parameter ;
+    dcterms:identifier "createdEntityType" ;
+    rdfs:label "Type of entity to create"@en ,
+               "Tipo de entidade a criar"@pt-BR ,
+               "Tipo de entidad a crear"@es-ES ;
+    usage:source :NamedCreatableEntityType .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ListedKind
+:ListedKind rdf:type usage:Parameter ;
+    dcterms:identifier "listedKind" ;
+    rdfs:label "Kind of thing to list"@en ,
+               "Tipo de coisa a listar"@pt-BR ,
+               "Tipo de cosa a listar"@es-ES ;
+    usage:source :NamedKind .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#DescribedKind
+:DescribedKind rdf:type usage:Parameter ;
+    dcterms:identifier "describedKind" ;
+    rdfs:label "Kind of thing to describe"@en ,
+               "Tipo de coisa a descrever"@pt-BR ,
+               "Tipo de cosa a describir"@es-ES ;
+    usage:source :NamedKind .
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/usage/parameter.ttl#ListedEntityType
+:ListedEntityType rdf:type usage:Parameter ;
+    dcterms:identifier "listedEntityType" ;
+    rdfs:label "Type of entity to list"@en ,
+               "Tipo de entidade a listar"@pt-BR ,
+               "Tipo de entidad a listar"@es-ES ;
+    usage:source :NamedEntityType .

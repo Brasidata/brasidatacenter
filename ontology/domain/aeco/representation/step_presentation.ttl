@@ -1,0 +1,38 @@
+@prefix : <http://datacenter.app.br/ontology/domain/aeco/representation/step_presentation.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/aeco/representation/step_presentation.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "AECO STEP Presentation"@en ,
+        "Apresentação STEP do AECO"@pt-br ;
+    rdfs:comment "The OntoSTEP / STP2OWL presentation terms of STEP AP242 that relate a drawing sheet to the views drawn on it. The terms keep the names of the STEP entities and attributes."@en .
+
+:presentation_area rdf:type owl:Class ;
+    rdfs:label "presentation_area"@en ;
+    skos:definition "A sheet on which presentation views are drawn."@en .
+
+:presentation_view rdf:type owl:Class ;
+    rdfs:label "presentation_view"@en ;
+    skos:definition "A view drawn on a presentation area."@en .
+
+:representation_relationship rdf:type owl:Class ;
+    rdfs:label "representation_relationship"@en ;
+    skos:definition "Relates two representations: here, a presentation area (rep_1) to one of its presentation views (rep_2)."@en .
+
+:name rdf:type owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:range xsd:string .
+
+:rep_1 rdf:type owl:ObjectProperty ;
+    rdfs:label "rep_1"@en ;
+    rdfs:domain :representation_relationship ;
+    rdfs:range :presentation_area .
+
+:rep_2 rdf:type owl:ObjectProperty ;
+    rdfs:label "rep_2"@en ;
+    rdfs:domain :representation_relationship ;
+    rdfs:range :presentation_view .

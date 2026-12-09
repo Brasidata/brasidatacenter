@@ -29,6 +29,9 @@
     schema:name "Procedure"@en ,
         "Procedimento"@pt-br ,
         "Procedimiento"@es ;
+    schema:alternateName "Procedures"@en ;
+    schema:alternateName "Procedimentos"@pt-br ;
+    schema:alternateName "Procedimientos"@es ;
     facade:isFacadeOf obdc:Procedure ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -55,6 +58,7 @@
 
 :TitleField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "title" ;
     schema:name "Title"@en ,
         "Título"@pt-br ,
@@ -68,6 +72,7 @@
 
 :DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,

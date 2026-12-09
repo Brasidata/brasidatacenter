@@ -278,6 +278,7 @@ def _read(graph: Graph, subject: URIRef, entity_iri: str) -> dict[str, Any]:
         "identifier": _required_text(graph, subject, _SCHEMA.identifier),
         "name": _label(graph, subject),
         "labels": _labels(graph, subject),
+        "aliases": _aliases(graph, subject),
         "deletable": _deletable(graph, subject),
         "creatable": _creatable(graph, subject),
         "commentable": _commentable(graph, subject),
@@ -302,10 +303,33 @@ def _read_field(graph: Graph, subject: URIRef) -> dict[str, Any]:
         "applies_to": _applies_to(graph, subject),
         "resource_facade": _resource_facade(graph, subject),
         "alternative_visualization": _alternative_visualization(graph, subject),
+        "listing": _listing(graph, subject),
         "maps_to_resource": _required_text(graph, subject, _FACADE.mapsToResource),
         "labels": _labels(graph, subject),
         "formats": _formats(graph, subject),
     }
+
+
+def _listing(graph: Graph, subject: URIRef) -> str | None:
+    """
+    What the field is in the card of the entity in a listing on a small screen (``facade:hasListingRole``): ``title`` or
+    ``summary``. None for a field that is not in the card.
+
+    Raises:
+        ValueError: the field has more than one role, or one without an identifier.
+    """
+    roles = list(graph.objects(subject, _FACADE.hasListingRole))
+    if not roles:
+        return None
+    if len(roles) > 1:
+        raise ValueError(f"The facade field {subject} has {len(roles)} listing roles, at most one is allowed.")
+    if not isinstance(roles[0], URIRef):
+        raise ValueError(f"The listing role of the facade field {subject} is not a resource.")
+    # The roles are described in the vocabulary of the facades, which is not in the graph of one facade.
+    identifier = _find(roles[0], _SCHEMA.identifier)
+    if identifier is None:
+        raise ValueError(f"The listing role {roles[0]} of the facade field {subject} has no identifier.")
+    return str(identifier)
 
 
 def _formats(graph: Graph, subject: URIRef) -> dict[str, str]:
@@ -324,6 +348,15 @@ def _labels(graph: Graph, subject: URIRef) -> dict[str, str]:
         for label in graph.objects(subject, _SCHEMA.name)
         if isinstance(label, Literal) and label.language
     }
+
+
+def _aliases(graph: Graph, subject: URIRef) -> dict[str, list[str]]:
+    """The other names the facade is known by (``schema:alternateName``), by lower-case language tag, each in order."""
+    found: dict[str, list[str]] = {}
+    for alias in graph.objects(subject, _SCHEMA.alternateName):
+        if isinstance(alias, Literal) and alias.language:
+            found.setdefault(str(alias.language).lower(), []).append(str(alias))
+    return {language: sorted(names) for language, names in found.items()}
 
 
 def _required_text(graph: Graph, subject: URIRef, predicate: URIRef) -> str:

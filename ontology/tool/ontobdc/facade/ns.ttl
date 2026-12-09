@@ -114,6 +114,36 @@
         "Uma visualização que mostra, para a entidade para a qual um campo aponta (um framework de gerenciamento de projeto, como um 5W2H), os campos dessa entidade que apontam para outras entidades, cada um com as entidades nele escolhidas, que podem ser removidas ou acrescentadas ali mesmo. O valor do campo é o identificador global da entidade do framework, e não um arquivo, por isso não tem perfil de arquivos."@pt-br ,
         "Una visualización que muestra, para la entidad a la que apunta un campo (un marco de gestión de proyectos, como un 5W2H), los campos de esa entidad que apuntan a otras entidades, cada uno con las entidades elegidas en él, que pueden quitarse o agregarse allí mismo. El valor del campo es el identificador global de la entidad del marco, no un archivo, por lo que no tiene perfil de archivos."@es .
 
+:ListingRole rdf:type owl:Class ;
+    rdfs:label "Listing role"@en ,
+        "Papel na listagem"@pt-br ,
+        "Papel en el listado"@es ;
+    skos:definition "What a facade field is in the card an entity has in a listing on a small screen: its title, or part of its summary. A field with no role is not in the card."@en ,
+        "O que um campo de fachada é no cartão que uma entidade tem numa listagem em tela pequena: seu título, ou parte do seu resumo. Um campo sem papel não está no cartão."@pt-br ,
+        "Lo que es un campo de fachada en la tarjeta que una entidad tiene en un listado en pantalla pequeña: su título, o parte de su resumen. Un campo sin papel no está en la tarjeta."@es .
+
+:ListingTitle rdf:type :ListingRole ;
+    schema:identifier "title" ;
+    rdfs:label "Title of the card"@en ,
+        "Título do cartão"@pt-br ,
+        "Título de la tarjeta"@es .
+
+:ListingSummary rdf:type :ListingRole ;
+    schema:identifier "summary" ;
+    rdfs:label "Summary of the card"@en ,
+        "Resumo do cartão"@pt-br ,
+        "Resumen de la tarjeta"@es .
+
+:hasListingRole rdf:type owl:ObjectProperty ;
+    rdfs:domain :FacadeField ;
+    rdfs:range :ListingRole ;
+    rdfs:label "has listing role"@en ,
+        "tem papel na listagem"@pt-br ,
+        "tiene papel en el listado"@es ;
+    skos:definition "Says what a facade field is in the card of an entity in a listing on a small screen. At most one role for a field."@en ,
+        "Diz o que um campo de fachada é no cartão de uma entidade numa listagem em tela pequena. No máximo um papel para um campo."@pt-br ,
+        "Dice lo que es un campo de fachada en la tarjeta de una entidad en un listado en pantalla pequeña. Como máximo un papel para un campo."@es .
+
 :hasAlternativeVisualization rdf:type owl:ObjectProperty ;
     rdfs:domain :FacadeField ;
     rdfs:range :Visualization ;
@@ -457,6 +487,7 @@
 
 :DatasetTitleField
     rdf:type :FacadeField ;
+    :hasListingRole :ListingTitle ;
     schema:identifier "title" ;
     schema:name "Title"@en ,
         "Título"@pt-br ,

@@ -1,0 +1,160 @@
+@prefix : <http://datacenter.app.br/ontology/domain/aeco/tool/shacl.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix ct: <https://standards.iso.org/iso/21597/-1/ed-1/en/Container#> .
+@prefix ls: <https://standards.iso.org/iso/21597/-1/ed-1/en/Linkset#> .
+@prefix omg: <https://w3id.org/omg#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix step: <http://datacenter.app.br/ontology/domain/aeco/representation/step_presentation.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/aeco/tool/shacl.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "AECO Tool Shapes"@en ,
+        "Shapes de ferramentas AECO"@pt-br ;
+    rdfs:comment "The SHACL shapes the AECO tools validate their output with. They cover how a drawing sheet is related to the views drawn on it: ICDD (ISO 21597-1) documents and links, and OntoSTEP / STP2OWL presentation entities."@en .
+
+# ICDD (ISO 21597-1)
+# ---------------------------------------------------------------
+
+:InternalDocumentShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "ICDD internal document shape"@en ;
+    sh:targetClass ct:InternalDocument ;
+    sh:property
+        [
+            sh:path ct:filename ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:minLength 1 ;
+            sh:message "A ct:InternalDocument has exactly one non-empty ct:filename."@en
+        ] .
+
+:LinkElementShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "ICDD link element shape"@en ;
+    sh:targetClass ls:LinkElement ;
+    sh:property
+        [
+            sh:path ls:hasDocument ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class ct:InternalDocument ;
+            sh:nodeKind sh:IRI ;
+            sh:message "A ls:LinkElement has exactly one ls:hasDocument, a ct:InternalDocument."@en
+        ] .
+
+:DirectedBinaryLinkShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "ICDD directed binary link shape"@en ;
+    sh:targetClass ls:DirectedBinaryLink ;
+    sh:property
+        [
+            sh:path ls:hasFromLinkElement ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class ls:LinkElement ;
+            sh:message "A ls:DirectedBinaryLink has exactly one ls:hasFromLinkElement, a ls:LinkElement."@en
+        ] ,
+        [
+            sh:path ls:hasToLinkElement ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class ls:LinkElement ;
+            sh:message "A ls:DirectedBinaryLink has exactly one ls:hasToLinkElement, a ls:LinkElement."@en
+        ] .
+
+# OntoSTEP / STP2OWL presentation
+# ---------------------------------------------------------------
+
+:PresentationAreaShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "STEP presentation area shape"@en ;
+    sh:targetClass step:presentation_area ;
+    sh:property
+        [
+            sh:path step:name ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:message "A step:presentation_area has exactly one step:name."@en
+        ] .
+
+:PresentationViewShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "STEP presentation view shape"@en ;
+    sh:targetClass step:presentation_view ;
+    sh:property
+        [
+            sh:path step:name ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:message "A step:presentation_view has exactly one step:name."@en
+        ] ,
+        [
+            sh:path [ sh:inversePath step:rep_2 ] ;
+            sh:minCount 1 ;
+            sh:message "A step:presentation_view is the step:rep_2 of at least one step:representation_relationship, that is, it belongs to a sheet."@en
+        ] ,
+        [
+            sh:path dcterms:type ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:in ( "PLAN_VIEW"^^xsd:string "SECTION_VIEW"^^xsd:string "ELEVATION_VIEW"^^xsd:string "DETAIL_VIEW"^^xsd:string "UNCLASSIFIED"^^xsd:string ) ;
+            sh:message "A step:presentation_view has exactly one dcterms:type, the kind of the view."@en
+        ] ,
+        [
+            sh:path skos:notation ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:message "A step:presentation_view has at most one skos:notation, its scale."@en
+        ] ,
+        [
+            sh:path dcterms:subject ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:pattern "^http://datacenter\\.app\\.br/ontology/domain/aeco/taxonomy/discipline\\.ttl#" ;
+            sh:message "A step:presentation_view has at most one dcterms:subject, an AECO discipline."@en
+        ] ,
+        [
+            sh:path omg:hasGeometry ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:node
+                [
+                    sh:property
+                        [
+                            sh:path geo:asWKT ;
+                            sh:minCount 1 ;
+                            sh:maxCount 1 ;
+                            sh:datatype geo:wktLiteral
+                        ]
+                ] ;
+            sh:message "A step:presentation_view has exactly one omg:hasGeometry, whose geo:asWKT is the boundary of the view."@en
+        ] .
+
+:RepresentationRelationshipShape
+    rdf:type sh:NodeShape ;
+    rdfs:label "STEP representation relationship shape"@en ;
+    sh:targetClass step:representation_relationship ;
+    sh:property
+        [
+            sh:path step:rep_1 ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class step:presentation_area ;
+            sh:message "A step:representation_relationship has exactly one step:rep_1, a step:presentation_area."@en
+        ] ,
+        [
+            sh:path step:rep_2 ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:class step:presentation_view ;
+            sh:message "A step:representation_relationship has exactly one step:rep_2, a step:presentation_view."@en
+        ] .

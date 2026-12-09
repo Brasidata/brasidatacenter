@@ -15,10 +15,10 @@
 <http://datacenter.app.br/ontology/domain/social/procedure/meeting.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "Social Procedures"@en ,
-        "Procedimentos sociais"@pt-br ;
+        "Procedimentos sociais"@pt-br , "Procedimientos sociales"@es-ES ;
     dcterms:description
         "Reusable social-domain procedures, each a finite-state machine (code:FiniteStateMachine) over P-Plan variables, with PKO steps, actions, functions and guarded transitions. The definitions are templates, not records of actual meetings or executions."@en ,
-        "Procedimentos reutilizáveis do domínio social, cada um uma máquina de estados finitos (code:FiniteStateMachine) sobre variáveis do P-Plan, com etapas, ações, funções e transições protegidas do PKO. As definições são modelos, não registros de reuniões ou execuções reais."@pt-br .
+        "Procedimentos reutilizáveis do domínio social, cada um uma máquina de estados finitos (code:FiniteStateMachine) sobre variáveis do P-Plan, com etapas, ações, funções e transições protegidas do PKO. As definições são modelos, não registros de reuniões ou execuções reais."@pt-br , "Procedimientos reutilizables del dominio social, cada uno una máquina de estados finitos (code:FiniteStateMachine) sobre variables de P-Plan, con pasos, acciones, funciones y transiciones protegidas de PKO. Las definiciones son modelos, no registros de reuniones ni de ejecuciones reales."@es-ES .
 
 #################################################################
 # Procedure: schedule a meeting
@@ -48,10 +48,10 @@
     rdf:type obdc:Procedure ;
     dcterms:identifier "schedule_meeting" ;
     rdfs:label "Schedule a meeting"@en ,
-        "Marcar uma reunião"@pt-br ;
+        "Marcar uma reunião"@pt-br , "Programar una reunión"@es-ES ;
     dcterms:description
         "Define the meeting, find the times when the participants are available, agree on one, create the calendar event and send the invitations, and check the responses. When no time is found, none is agreed, the event cannot be created or an essential participant declines, decide whether to try again from the definition of the meeting or to cancel."@en ,
-        "Definir a reunião, encontrar os horários em que os participantes estão disponíveis, acordar um deles, criar o evento no calendário, enviar os convites e verificar as respostas. Quando nenhum horário é encontrado, nenhum é acordado, o evento não pode ser criado ou um participante indispensável recusa, decidir se tenta de novo a partir da definição da reunião ou se cancela."@pt-br ;
+        "Definir a reunião, encontrar os horários em que os participantes estão disponíveis, acordar um deles, criar o evento no calendário, enviar os convites e verificar as respostas. Quando nenhum horário é encontrado, nenhum é acordado, o evento não pode ser criado ou um participante indispensável recusa, decidir se tenta de novo a partir da definição da reunião ou se cancela."@pt-br , "Definir la reunión, encontrar los horarios en que los participantes están disponibles, acordar uno de ellos, crear el evento en el calendario, enviar las invitaciones y verificar las respuestas. Cuando no se encuentra ningún horario, no se acuerda ninguno, no se puede crear el evento o un participante imprescindible rechaza, decidir si se vuelve a intentar desde la definición de la reunión o se cancela."@es-ES ;
     pko:isTemplate true ;
     pko:hasProcedureType code:FiniteStateMachine .
 
@@ -63,10 +63,10 @@
     rdf:type productivity:Step ;
     dcterms:identifier "define_meeting" ;
     rdfs:label "Define the meeting"@en ,
-        "Definir a reunião"@pt-br ;
+        "Definir a reunião"@pt-br , "Definir la reunión"@es-ES ;
     dcterms:description
         "Establish the subject, the participants and which of them are essential, the duration, the time zone, the period in which the meeting can happen and, optionally, its format and place. Use what is already known, with the values of a previous attempt, and ask for what is missing."@en ,
-        "Estabelecer o assunto, os participantes e quais deles são indispensáveis, a duração, o fuso horário, o período em que a reunião pode acontecer e, opcionalmente, o formato e o local. Usar o que já se sabe, com os valores de uma tentativa anterior, e pedir o que falta."@pt-br ;
+        "Estabelecer o assunto, os participantes e quais deles são indispensáveis, a duração, o fuso horário, o período em que a reunião pode acontecer e, opcionalmente, o formato e o local. Usar o que já se sabe, com os valores de uma tentativa anterior, e pedir o que falta."@pt-br , "Establecer el asunto, los participantes y cuáles de ellos son imprescindibles, la duración, la zona horaria, el período en que la reunión puede realizarse y, opcionalmente, el formato y el lugar. Usar lo que ya se sabe, con los valores de un intento anterior, y pedir lo que falta."@es-ES ;
     pko:requiresAction :ProvideMeetingDetails ;
     productivity:hasRequiredOutputVar
         :MeetingSubject ,
@@ -83,10 +83,10 @@
     rdf:type productivity:Step ;
     dcterms:identifier "check_availability" ;
     rdfs:label "Find available time slots"@en ,
-        "Encontrar horários disponíveis"@pt-br ;
+        "Encontrar horários disponíveis"@pt-br , "Encontrar horarios disponibles"@es-ES ;
     dcterms:description
         "Find the time slots within the period, long enough for the duration, in which the participants are available. Read the calendars that can be read and, for the participants whose calendars cannot, ask them for times. Finding none is an outcome of the step, not a failure of it."@en ,
-        "Encontrar, dentro do período, os horários com a duração necessária em que os participantes estão disponíveis. Consultar os calendários que podem ser lidos e, para os participantes cujos calendários não podem, pedir-lhes horários. Não encontrar nenhum é um resultado da etapa, não uma falha dela."@pt-br ;
+        "Encontrar, dentro do período, os horários com a duração necessária em que os participantes estão disponíveis. Consultar os calendários que podem ser lidos e, para os participantes cujos calendários não podem, pedir-lhes horários. Não encontrar nenhum é um resultado da etapa, não uma falha dela."@pt-br , "Encontrar, dentro del período, los horarios con la duración necesaria en que los participantes están disponibles. Consultar los calendarios que se pueden leer y, para los participantes cuyos calendarios no se pueden leer, pedirles horarios. No encontrar ninguno es un resultado del paso, no un fallo del paso."@es-ES ;
     pko:requiresFunction :ReadCalendarAvailability ;
     pko:requiresAction :AskParticipantsForAvailability ;
     productivity:hasRequiredInputVar
@@ -100,10 +100,10 @@
     rdf:type productivity:Step ;
     dcterms:identifier "agree_on_slot" ;
     rdfs:label "Agree on a meeting time"@en ,
-        "Acordar o horário da reunião"@pt-br ;
+        "Acordar o horário da reunião"@pt-br , "Acordar el horario de la reunión"@es-ES ;
     dcterms:description
         "Propose the candidate slots and obtain the agreement of the essential participants on one of them. A slot is not agreed because it is free. Reaching no agreement is an outcome of the step."@en ,
-        "Propor os horários candidatos e obter a concordância dos participantes indispensáveis com um deles. Um horário não é acordado por estar livre. Não chegar a acordo é um resultado da etapa."@pt-br ;
+        "Propor os horários candidatos e obter a concordância dos participantes indispensáveis com um deles. Um horário não é acordado por estar livre. Não chegar a acordo é um resultado da etapa."@pt-br , "Proponer los horarios candidatos y obtener la conformidad de los participantes imprescindibles con uno de ellos. Un horario no queda acordado por estar libre. No llegar a un acuerdo es un resultado del paso."@es-ES ;
     pko:requiresAction :NegotiateMeetingTime ;
     productivity:hasRequiredInputVar
         :CandidateSlots ,
@@ -115,10 +115,10 @@
     rdf:type productivity:Step ;
     dcterms:identifier "create_invitation" ;
     rdfs:label "Create and send the invitation"@en ,
-        "Criar e enviar o convite"@pt-br ;
+        "Criar e enviar o convite"@pt-br , "Crear y enviar la invitación"@es-ES ;
     dcterms:description
         "Create the calendar event at the agreed time, with the subject, the participants and, when they are known, the format and the place or link, and send the invitations. Not being able to create the event is an outcome of the step."@en ,
-        "Criar o evento no calendário no horário acordado, com o assunto, os participantes e, quando conhecidos, o formato e o local ou link, e enviar os convites. Não conseguir criar o evento é um resultado da etapa."@pt-br ;
+        "Criar o evento no calendário no horário acordado, com o assunto, os participantes e, quando conhecidos, o formato e o local ou link, e enviar os convites. Não conseguir criar o evento é um resultado da etapa."@pt-br , "Crear el evento en el calendario en el horario acordado, con el asunto, los participantes y, cuando se conocen, el formato y el lugar o enlace, y enviar las invitaciones. No poder crear el evento es un resultado del paso."@es-ES ;
     pko:requiresFunction
         :CreateCalendarEvent ,
         :SendCalendarInvitations ;
@@ -137,10 +137,10 @@
     rdf:type productivity:Step ;
     dcterms:identifier "check_responses" ;
     rdfs:label "Review invitation responses"@en ,
-        "Verificar as respostas aos convites"@pt-br ;
+        "Verificar as respostas aos convites"@pt-br , "Verificar las respuestas a las invitaciones"@es-ES ;
     dcterms:description
         "Read the responses to the invitations and determine whether an essential participant declined. A response that is still missing or tentative does not stop the meeting from being scheduled: the meeting is scheduled when the event and the invitations exist and no essential participant declined."@en ,
-        "Ler as respostas aos convites e determinar se um participante indispensável recusou. Uma resposta que ainda falta ou é provisória não impede que a reunião esteja marcada: a reunião está marcada quando o evento e os convites existem e nenhum participante indispensável recusou."@pt-br ;
+        "Ler as respostas aos convites e determinar se um participante indispensável recusou. Uma resposta que ainda falta ou é provisória não impede que a reunião esteja marcada: a reunião está marcada quando o evento e os convites existem e nenhum participante indispensável recusou."@pt-br , "Leer las respuestas a las invitaciones y determinar si un participante imprescindible rechazó. Una respuesta que aún falta o es provisional no impide que la reunión esté programada: la reunión está programada cuando el evento y las invitaciones existen y ningún participante imprescindible rechazó."@es-ES ;
     pko:requiresFunction :ReviewInvitationResponses ;
     productivity:hasRequiredInputVar
         :CalendarEvent ,
@@ -152,10 +152,10 @@
     rdf:type productivity:Step ;
     dcterms:identifier "decide_retry" ;
     rdfs:label "Decide whether to try again"@en ,
-        "Decidir se tenta de novo"@pt-br ;
+        "Decidir se tenta de novo"@pt-br , "Decidir si se vuelve a intentar"@es-ES ;
     dcterms:description
         "Decide, after an attempt that did not end in a scheduled meeting, whether to try again, which goes back to the definition of the meeting with its values at hand, or to give up."@en ,
-        "Decidir, depois de uma tentativa que não terminou numa reunião marcada, se tenta de novo, o que volta à definição da reunião com seus valores à mão, ou se desiste."@pt-br ;
+        "Decidir, depois de uma tentativa que não terminou numa reunião marcada, se tenta de novo, o que volta à definição da reunião com seus valores à mão, ou se desiste."@pt-br , "Decidir, tras un intento que no terminó en una reunión programada, si se vuelve a intentar, lo que regresa a la definición de la reunión con sus valores a mano, o si se desiste."@es-ES ;
     pko:requiresAction :DecideToRetry ;
     productivity:hasRequiredOutputVar :RetryScheduling .
 
@@ -163,19 +163,19 @@
     rdf:type productivity:Step ;
     dcterms:identifier "scheduled" ;
     rdfs:label "Meeting scheduled"@en ,
-        "Reunião marcada"@pt-br ;
+        "Reunião marcada"@pt-br , "Reunión programada"@es-ES ;
     dcterms:description
         "Final step: the event and the invitations exist and no essential participant declined."@en ,
-        "Etapa final: o evento e os convites existem e nenhum participante indispensável recusou."@pt-br .
+        "Etapa final: o evento e os convites existem e nenhum participante indispensável recusou."@pt-br , "Paso final: el evento y las invitaciones existen y ningún participante imprescindible rechazó."@es-ES .
 
 :Cancelled
     rdf:type productivity:Step ;
     dcterms:identifier "cancelled" ;
     rdfs:label "Scheduling cancelled"@en ,
-        "Agendamento cancelado"@pt-br ;
+        "Agendamento cancelado"@pt-br , "Programación cancelada"@es-ES ;
     dcterms:description
         "Final step: it was decided not to try again, and no meeting is scheduled."@en ,
-        "Etapa final: decidiu-se não tentar de novo, e nenhuma reunião está marcada."@pt-br .
+        "Etapa final: decidiu-se não tentar de novo, e nenhuma reunião está marcada."@pt-br , "Paso final: se decidió no volver a intentar, y no hay ninguna reunión programada."@es-ES .
 
 #################################################################
 # Transitions
@@ -184,14 +184,14 @@
 :DefineToAvailability
     rdf:type pko:Transition ;
     rdfs:label "Meeting defined"@en ,
-        "Reunião definida"@pt-br ;
+        "Reunião definida"@pt-br , "Reunión definida"@es-ES ;
     pko:fromStep :DefineMeeting ;
     pko:toStep :CheckAvailability .
 
 :AvailabilityToAgreement
     rdf:type pko:Transition ;
     rdfs:label "Time slots found"@en ,
-        "Horários encontrados"@pt-br ;
+        "Horários encontrados"@pt-br , "Horarios encontrados"@es-ES ;
     pko:fromStep :CheckAvailability ;
     pko:toStep :AgreeOnSlot ;
     pko:hasRequirement :CandidateSlotsFound .
@@ -199,7 +199,7 @@
 :AvailabilityToRetryDecision
     rdf:type pko:Transition ;
     rdfs:label "No time slot found"@en ,
-        "Nenhum horário encontrado"@pt-br ;
+        "Nenhum horário encontrado"@pt-br , "Ningún horario encontrado"@es-ES ;
     pko:fromStep :CheckAvailability ;
     pko:toStep :DecideRetry ;
     pko:hasRequirement :NoCandidateSlots .
@@ -207,7 +207,7 @@
 :AgreementToInvitation
     rdf:type pko:Transition ;
     rdfs:label "Time agreed"@en ,
-        "Horário acordado"@pt-br ;
+        "Horário acordado"@pt-br , "Horario acordado"@es-ES ;
     pko:fromStep :AgreeOnSlot ;
     pko:toStep :CreateInvitation ;
     pko:hasRequirement :SlotAgreed .
@@ -215,7 +215,7 @@
 :AgreementToRetryDecision
     rdf:type pko:Transition ;
     rdfs:label "No time agreed"@en ,
-        "Nenhum horário acordado"@pt-br ;
+        "Nenhum horário acordado"@pt-br , "Ningún horario acordado"@es-ES ;
     pko:fromStep :AgreeOnSlot ;
     pko:toStep :DecideRetry ;
     pko:hasRequirement :NoSlotAgreed .
@@ -223,7 +223,7 @@
 :InvitationToResponses
     rdf:type pko:Transition ;
     rdfs:label "Event created and invitations sent"@en ,
-        "Evento criado e convites enviados"@pt-br ;
+        "Evento criado e convites enviados"@pt-br , "Evento creado e invitaciones enviadas"@es-ES ;
     pko:fromStep :CreateInvitation ;
     pko:toStep :CheckResponses ;
     pko:hasRequirement :EventCreated .
@@ -231,7 +231,7 @@
 :InvitationToRetryDecision
     rdf:type pko:Transition ;
     rdfs:label "Event not created"@en ,
-        "Evento não criado"@pt-br ;
+        "Evento não criado"@pt-br , "Evento no creado"@es-ES ;
     pko:fromStep :CreateInvitation ;
     pko:toStep :DecideRetry ;
     pko:hasRequirement :EventNotCreated .
@@ -239,7 +239,7 @@
 :ResponsesToScheduled
     rdf:type pko:Transition ;
     rdfs:label "No essential participant declined"@en ,
-        "Nenhum participante indispensável recusou"@pt-br ;
+        "Nenhum participante indispensável recusou"@pt-br , "Ningún participante imprescindible rechazó"@es-ES ;
     pko:fromStep :CheckResponses ;
     pko:toStep :Scheduled ;
     pko:hasRequirement :NoEssentialDecline .
@@ -247,7 +247,7 @@
 :ResponsesToRetryDecision
     rdf:type pko:Transition ;
     rdfs:label "An essential participant declined"@en ,
-        "Um participante indispensável recusou"@pt-br ;
+        "Um participante indispensável recusou"@pt-br , "Un participante imprescindible rechazó"@es-ES ;
     pko:fromStep :CheckResponses ;
     pko:toStep :DecideRetry ;
     pko:hasRequirement :EssentialDeclined .
@@ -255,7 +255,7 @@
 :RetryDecisionToDefinition
     rdf:type pko:Transition ;
     rdfs:label "Try again"@en ,
-        "Tentar de novo"@pt-br ;
+        "Tentar de novo"@pt-br , "Volver a intentar"@es-ES ;
     pko:fromStep :DecideRetry ;
     pko:toStep :DefineMeeting ;
     pko:hasRequirement :RetryChosen .
@@ -263,7 +263,7 @@
 :RetryDecisionToCancelled
     rdf:type pko:Transition ;
     rdfs:label "Give up"@en ,
-        "Desistir"@pt-br ;
+        "Desistir"@pt-br , "Desistir"@es-ES ;
     pko:fromStep :DecideRetry ;
     pko:toStep :Cancelled ;
     pko:hasRequirement :RetryRefused .
@@ -275,70 +275,70 @@
 :CandidateSlotsFound
     rdf:type pko:Requirement ;
     rdfs:label "At least one time slot was found"@en ,
-        "Pelo menos um horário foi encontrado"@pt-br ;
+        "Pelo menos um horário foi encontrado"@pt-br , "Se encontró al menos un horario"@es-ES ;
     productivity:onVariable :CandidateSlots ;
     productivity:minValues 1 .
 
 :NoCandidateSlots
     rdf:type pko:Requirement ;
     rdfs:label "No time slot was found"@en ,
-        "Nenhum horário foi encontrado"@pt-br ;
+        "Nenhum horário foi encontrado"@pt-br , "No se encontró ningún horario"@es-ES ;
     productivity:onVariable :CandidateSlots ;
     productivity:maxValues 0 .
 
 :SlotAgreed
     rdf:type pko:Requirement ;
     rdfs:label "A time was agreed with the essential participants"@en ,
-        "Um horário foi acordado com os participantes indispensáveis"@pt-br ;
+        "Um horário foi acordado com os participantes indispensáveis"@pt-br , "Se acordó un horario con los participantes imprescindibles"@es-ES ;
     productivity:onVariable :AgreedSlot ;
     productivity:minValues 1 .
 
 :NoSlotAgreed
     rdf:type pko:Requirement ;
     rdfs:label "No time was agreed with the essential participants"@en ,
-        "Nenhum horário foi acordado com os participantes indispensáveis"@pt-br ;
+        "Nenhum horário foi acordado com os participantes indispensáveis"@pt-br , "No se acordó ningún horario con los participantes imprescindibles"@es-ES ;
     productivity:onVariable :AgreedSlot ;
     productivity:maxValues 0 .
 
 :EventCreated
     rdf:type pko:Requirement ;
     rdfs:label "The calendar event was created and the invitations were sent"@en ,
-        "O evento de calendário foi criado e os convites foram enviados"@pt-br ;
+        "O evento de calendário foi criado e os convites foram enviados"@pt-br , "Se creó el evento de calendario y se enviaron las invitaciones"@es-ES ;
     productivity:onVariable :CalendarEvent ;
     productivity:minValues 1 .
 
 :EventNotCreated
     rdf:type pko:Requirement ;
     rdfs:label "The calendar event was not created"@en ,
-        "O evento de calendário não foi criado"@pt-br ;
+        "O evento de calendário não foi criado"@pt-br , "No se creó el evento de calendario"@es-ES ;
     productivity:onVariable :CalendarEvent ;
     productivity:maxValues 0 .
 
 :NoEssentialDecline
     rdf:type pko:Requirement ;
     rdfs:label "No essential participant declined"@en ,
-        "Nenhum participante indispensável recusou"@pt-br ;
+        "Nenhum participante indispensável recusou"@pt-br , "Ningún participante imprescindible rechazó"@es-ES ;
     productivity:onVariable :EssentialDecline ;
     productivity:requiredValue false .
 
 :EssentialDeclined
     rdf:type pko:Requirement ;
     rdfs:label "An essential participant declined"@en ,
-        "Um participante indispensável recusou"@pt-br ;
+        "Um participante indispensável recusou"@pt-br , "Un participante imprescindible rechazó"@es-ES ;
     productivity:onVariable :EssentialDecline ;
     productivity:requiredValue true .
 
 :RetryChosen
     rdf:type pko:Requirement ;
     rdfs:label "It was decided to try again"@en ,
-        "Decidiu-se tentar de novo"@pt-br ;
+        "Decidiu-se tentar de novo"@pt-br , "Se decidió volver a intentar"@es-ES ;
     productivity:onVariable :RetryScheduling ;
     productivity:requiredValue true .
 
 :RetryRefused
     rdf:type pko:Requirement ;
     rdfs:label "It was decided not to try again"@en ,
-        "Decidiu-se não tentar de novo"@pt-br ;
+        "Decidiu-se não tentar de novo"@pt-br , "Se decidió no volver a intentar"@es-ES ;
     productivity:onVariable :RetryScheduling ;
     productivity:requiredValue false .
 
@@ -349,22 +349,22 @@
 :ProvideMeetingDetails
     rdf:type pko:Action ;
     rdfs:label "Provide the meeting details"@en ,
-        "Informar os dados da reunião"@pt-br .
+        "Informar os dados da reunião"@pt-br , "Informar los datos de la reunión"@es-ES .
 
 :AskParticipantsForAvailability
     rdf:type pko:Action ;
     rdfs:label "Ask participants for available times"@en ,
-        "Pedir horários disponíveis aos participantes"@pt-br .
+        "Pedir horários disponíveis aos participantes"@pt-br , "Pedir horarios disponibles a los participantes"@es-ES .
 
 :NegotiateMeetingTime
     rdf:type pko:Action ;
     rdfs:label "Agree on one of the proposed times"@en ,
-        "Acordar um dos horários propostos"@pt-br .
+        "Acordar um dos horários propostos"@pt-br , "Acordar uno de los horarios propuestos"@es-ES .
 
 :DecideToRetry
     rdf:type pko:Action ;
     rdfs:label "Decide whether to try again"@en ,
-        "Decidir se tenta de novo"@pt-br .
+        "Decidir se tenta de novo"@pt-br , "Decidir si se vuelve a intentar"@es-ES .
 
 #################################################################
 # Software functions (descriptions, not implementations)
@@ -373,22 +373,22 @@
 :ReadCalendarAvailability
     rdf:type pko:Function ;
     rdfs:label "Read the availability in the calendars that can be read"@en ,
-        "Consultar a disponibilidade nos calendários que podem ser lidos"@pt-br .
+        "Consultar a disponibilidade nos calendários que podem ser lidos"@pt-br , "Consultar la disponibilidad en los calendarios que se pueden leer"@es-ES .
 
 :CreateCalendarEvent
     rdf:type pko:Function ;
     rdfs:label "Create a calendar event"@en ,
-        "Criar um evento de calendário"@pt-br .
+        "Criar um evento de calendário"@pt-br , "Crear un evento de calendario"@es-ES .
 
 :SendCalendarInvitations
     rdf:type pko:Function ;
     rdfs:label "Send calendar invitations"@en ,
-        "Enviar convites de calendário"@pt-br .
+        "Enviar convites de calendário"@pt-br , "Enviar invitaciones de calendario"@es-ES .
 
 :ReviewInvitationResponses
     rdf:type pko:Function ;
     rdfs:label "Read the responses to the invitations and tell whether an essential participant declined"@en ,
-        "Ler as respostas aos convites e dizer se um participante indispensável recusou"@pt-br .
+        "Ler as respostas aos convites e dizer se um participante indispensável recusou"@pt-br , "Leer las respuestas a las invitaciones y decir si un participante imprescindible rechazó"@es-ES .
 
 #################################################################
 # Variables: the information the steps read and produce
@@ -397,110 +397,110 @@
 :MeetingSubject
     rdf:type pplan:Variable ;
     rdfs:label "Meeting subject"@en ,
-        "Assunto da reunião"@pt-br ;
+        "Assunto da reunião"@pt-br , "Asunto de la reunión"@es-ES ;
     productivity:valueType xsd:string .
 
 :MeetingParticipants
     rdf:type pplan:Variable ;
     rdfs:label "Meeting participants"@en ,
-        "Participantes da reunião"@pt-br ;
+        "Participantes da reunião"@pt-br , "Participantes de la reunión"@es-ES ;
     productivity:valueType schema:Person .
 
 :EssentialParticipants
     rdf:type pplan:Variable ;
     rdfs:label "Essential participants"@en ,
-        "Participantes indispensáveis"@pt-br ;
+        "Participantes indispensáveis"@pt-br , "Participantes imprescindibles"@es-ES ;
     rdfs:comment
         "The participants without whom the meeting does not happen: some of the meeting participants."@en ,
-        "Os participantes sem os quais a reunião não acontece: alguns dos participantes da reunião."@pt-br ;
+        "Os participantes sem os quais a reunião não acontece: alguns dos participantes da reunião."@pt-br , "Los participantes sin los cuales la reunión no se realiza: algunos de los participantes de la reunión."@es-ES ;
     productivity:valueType schema:Person .
 
 :MeetingDuration
     rdf:type pplan:Variable ;
     rdfs:label "Meeting duration"@en ,
-        "Duração da reunião"@pt-br ;
+        "Duração da reunião"@pt-br , "Duración de la reunión"@es-ES ;
     productivity:valueType time:Duration .
 
 :MeetingTimeZone
     rdf:type pplan:Variable ;
     rdfs:label "Meeting time zone"@en ,
-        "Fuso horário da reunião"@pt-br ;
+        "Fuso horário da reunião"@pt-br , "Zona horaria de la reunión"@es-ES ;
     rdfs:comment
         "The time zone in which the proposed times are read."@en ,
-        "O fuso horário em que os horários propostos são lidos."@pt-br ;
+        "O fuso horário em que os horários propostos são lidos."@pt-br , "La zona horaria en que se leen los horarios propuestos."@es-ES ;
     productivity:valueType time:TimeZone .
 
 :SchedulingWindow
     rdf:type pplan:Variable ;
     rdfs:label "Scheduling window"@en ,
-        "Período de agendamento"@pt-br ;
+        "Período de agendamento"@pt-br , "Período de programación"@es-ES ;
     rdfs:comment
         "The period within which the meeting can happen."@en ,
-        "O período dentro do qual a reunião pode acontecer."@pt-br ;
+        "O período dentro do qual a reunião pode acontecer."@pt-br , "El período dentro del cual la reunión puede realizarse."@es-ES ;
     productivity:valueType time:Interval .
 
 :MeetingMode
     rdf:type pplan:Variable ;
     rdfs:label "Meeting format"@en ,
-        "Formato da reunião"@pt-br ;
+        "Formato da reunião"@pt-br , "Formato de la reunión"@es-ES ;
     rdfs:comment
         "In person, online or both."@en ,
-        "Presencial, remoto ou ambos."@pt-br ;
+        "Presencial, remoto ou ambos."@pt-br , "Presencial, remoto o ambos."@es-ES ;
     productivity:valueType schema:EventAttendanceModeEnumeration .
 
 :MeetingLocation
     rdf:type pplan:Variable ;
     rdfs:label "Meeting place or link"@en ,
-        "Local ou link da reunião"@pt-br ;
+        "Local ou link da reunião"@pt-br , "Lugar o enlace de la reunión"@es-ES ;
     productivity:valueType xsd:string .
 
 :CandidateSlots
     rdf:type pplan:Variable ;
     rdfs:label "Candidate time slots"@en ,
-        "Horários candidatos"@pt-br ;
+        "Horários candidatos"@pt-br , "Horarios candidatos"@es-ES ;
     productivity:valueType time:Interval .
 
 :AgreedSlot
     rdf:type pplan:Variable ;
     rdfs:label "Agreed time slot"@en ,
-        "Horário acordado"@pt-br ;
+        "Horário acordado"@pt-br , "Horario acordado"@es-ES ;
     rdfs:comment
         "At most one value: the time agreed, among the candidate slots."@en ,
-        "No máximo um valor: o horário acordado, entre os candidatos."@pt-br ;
+        "No máximo um valor: o horário acordado, entre os candidatos."@pt-br , "Como máximo un valor: el horario acordado, entre los candidatos."@es-ES ;
     productivity:valueType time:Interval .
 
 :CalendarEvent
     rdf:type pplan:Variable ;
     rdfs:label "Calendar event"@en ,
-        "Evento de calendário"@pt-br ;
+        "Evento de calendário"@pt-br , "Evento de calendario"@es-ES ;
     rdfs:comment
         "At most one value: the event created for the meeting."@en ,
-        "No máximo um valor: o evento criado para a reunião."@pt-br ;
+        "No máximo um valor: o evento criado para a reunião."@pt-br , "Como máximo un valor: el evento creado para la reunión."@es-ES ;
     productivity:valueType schema:Event .
 
 :InvitationResponses
     rdf:type pplan:Variable ;
     rdfs:label "Invitation responses"@en ,
-        "Respostas aos convites"@pt-br ;
+        "Respostas aos convites"@pt-br , "Respuestas a las invitaciones"@es-ES ;
     rdfs:comment
         "The responses received so far, one for each participant that answered."@en ,
-        "As respostas recebidas até agora, uma para cada participante que respondeu."@pt-br ;
+        "As respostas recebidas até agora, uma para cada participante que respondeu."@pt-br , "Las respuestas recibidas hasta ahora, una por cada participante que respondió."@es-ES ;
     productivity:valueType schema:RsvpAction .
 
 :EssentialDecline
     rdf:type pplan:Variable ;
     rdfs:label "Essential participant declined"@en ,
-        "Participante indispensável recusou"@pt-br ;
+        "Participante indispensável recusou"@pt-br , "Participante imprescindible rechazó"@es-ES ;
     rdfs:comment
         "Exactly one value: true if an essential participant declined the invitation, false if none did."@en ,
-        "Exatamente um valor: verdadeiro se um participante indispensável recusou o convite, falso se nenhum recusou."@pt-br ;
+        "Exatamente um valor: verdadeiro se um participante indispensável recusou o convite, falso se nenhum recusou."@pt-br , "Exactamente un valor: verdadero si un participante imprescindible rechazó la invitación, falso si ninguno rechazó."@es-ES ;
     productivity:valueType xsd:boolean .
 
 :RetryScheduling
     rdf:type pplan:Variable ;
     rdfs:label "Try scheduling again"@en ,
-        "Tentar agendar de novo"@pt-br ;
+        "Tentar agendar de novo"@pt-br , "Volver a intentar programar"@es-ES ;
     rdfs:comment
         "Exactly one value: true to go back to the definition of the meeting, false to give up."@en ,
-        "Exatamente um valor: verdadeiro para voltar à definição da reunião, falso para desistir."@pt-br ;
+        "Exatamente um valor: verdadeiro para voltar à definição da reunião, falso para desistir."@pt-br , "Exactamente un valor: verdadero para volver a la definición de la reunión, falso para desistir."@es-ES ;
     productivity:valueType xsd:boolean .

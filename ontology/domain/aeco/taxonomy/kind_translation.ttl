@@ -1,0 +1,853 @@
+@prefix kind: <http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind_translation.ttl>
+    rdf:type owl:Ontology ;
+    skos:prefLabel "Names of the kinds bound to IFC classes in English and Spanish"@en ,
+        "Nomes em inglês e espanhol dos kinds vinculados a classes IFC"@pt-br ;
+    skos:definition "The English names the kinds bound to IFC classes lack, and their Spanish names, with the plural of each, so that a person can ask for them in English and in Spanish. The Portuguese names are in kind.ttl. Every name is a draft for review."@en ,
+        "Os nomes em inglês que faltam aos kinds vinculados a classes IFC, e os nomes em espanhol, com o plural de cada um, para que uma pessoa possa pedi-los em inglês e em espanhol. Os nomes em português estão em kind.ttl. Todo nome é um rascunho para revisão."@pt-br .
+
+kind:Abertura
+    skos:prefLabel "Opening"@en, "Abertura"@es-es ;
+    skos:altLabel "Openings"@en, "Aberturas"@es-es .
+
+kind:AguaDeUmaCobertura
+    skos:prefLabel "Roof plane"@en, "Faldón de una cubierta"@es-es ;
+    skos:altLabel "Roof planes"@en, "Faldones de una cubierta"@es-es .
+
+kind:AguaDoTelhado
+    skos:prefLabel "Roof slope"@en, "Faldón del tejado"@es-es ;
+    skos:altLabel "Roof slopes"@en, "Faldones del tejado"@es-es .
+
+kind:AguaMestra
+    skos:prefLabel "Main roof slope"@en, "Faldón principal"@es-es ;
+    skos:altLabel "Main roof slopes"@en, "Faldones principales"@es-es .
+
+kind:Alcapao
+    skos:prefLabel "Trapdoor"@en, "Trampilla"@es-es ;
+    skos:altLabel "Trapdoors"@en, "Trampillas"@es-es .
+
+kind:Alicerce
+    skos:prefLabel "Foundation base"@en, "Cimiento"@es-es ;
+    skos:altLabel "Foundation bases"@en, "Cimientos"@es-es .
+
+kind:Alisar
+    skos:prefLabel "Door trim"@en, "Moldura de puerta"@es-es ;
+    skos:altLabel "Door trims"@en, "Molduras de puerta"@es-es .
+
+kind:Amarracao
+    skos:prefLabel "Tie"@en, "Atado"@es-es ;
+    skos:altLabel "Ties"@en, "Atados"@es-es .
+
+kind:Aplique
+    skos:prefLabel "Wall light"@en, "Aplique"@es-es ;
+    skos:altLabel "Wall lights"@en, "Apliques"@es-es .
+
+kind:Arquitrave
+    skos:prefLabel "Architrave"@en, "Arquitrabe"@es-es ;
+    skos:altLabel "Architraves"@en, "Arquitrabes"@es-es .
+
+kind:AssoalhoDeMadeira
+    skos:prefLabel "Entarimado de madera"@es-es ;
+    skos:altLabel "Entarimados de madera"@es-es .
+
+kind:Azulejo
+    skos:prefLabel "Wall tile"@en, "Azulejo"@es-es ;
+    skos:altLabel "Wall tiles"@en, "Azulejos"@es-es .
+
+kind:BaciaSanitaria
+    skos:prefLabel "Inodoro"@es-es ;
+    skos:altLabel "Inodoros"@es-es .
+
+kind:Baldrame
+    skos:prefLabel "Grade beam"@en, "Viga de cimentación"@es-es ;
+    skos:altLabel "Grade beams"@en, "Vigas de cimentación"@es-es .
+
+kind:Bandeira
+    skos:prefLabel "Transom"@en, "Tragaluz de puerta"@es-es ;
+    skos:altLabel "Transoms"@en, "Tragaluces de puerta"@es-es .
+
+kind:Banheira
+    skos:prefLabel "Bañera"@es-es ;
+    skos:altLabel "Bañeras"@es-es .
+
+kind:Banzo
+    skos:prefLabel "Chord"@en, "Cordón"@es-es ;
+    skos:altLabel "Chords"@en, "Cordones"@es-es .
+
+kind:Barrado
+    skos:prefLabel "Wainscot"@en, "Zócalo alto"@es-es ;
+    skos:altLabel "Wainscots"@en, "Zócalos altos"@es-es .
+
+kind:Barrote
+    skos:prefLabel "Batten"@en, "Listón grueso"@es-es ;
+    skos:altLabel "Battens"@en, "Listones gruesos"@es-es .
+
+kind:Basculante
+    skos:prefLabel "Ventana basculante"@es-es ;
+    skos:altLabel "Ventanas basculantes"@es-es .
+
+kind:BayWindow
+    skos:prefLabel "Bay window"@en, "Ventana en saliente"@es-es ;
+    skos:altLabel "Bay windows"@en, "Ventanas en saliente"@es-es .
+
+kind:BlocoDeCoroamento
+    skos:prefLabel "Encepado"@es-es ;
+    skos:altLabel "Encepados"@es-es .
+
+kind:BlocoDeFundacao
+    skos:prefLabel "Dado de cimentación"@es-es ;
+    skos:altLabel "Dados de cimentación"@es-es .
+
+kind:Boiler
+    skos:prefLabel "Boiler"@en, "Calentador de agua"@es-es ;
+    skos:altLabel "Boilers"@en, "Calentadores de agua"@es-es .
+
+kind:Boiserie
+    skos:prefLabel "Boiserie"@en, "Boiserie"@es-es ;
+    skos:altLabel "Boiseries"@en, "Boiseries"@es-es .
+
+kind:Bomba
+    skos:prefLabel "Pump"@en, "Bomba"@es-es ;
+    skos:altLabel "Pumps"@en, "Bombas"@es-es .
+
+kind:BombaAspirante
+    skos:prefLabel "Suction pump"@en, "Bomba aspirante"@es-es ;
+    skos:altLabel "Suction pumps"@en, "Bombas aspirantes"@es-es .
+
+kind:BombaCentrifuga
+    skos:prefLabel "Centrifugal pump"@en, "Bomba centrífuga"@es-es ;
+    skos:altLabel "Centrifugal pumps"@en, "Bombas centrífugas"@es-es .
+
+kind:BombaHidraulica
+    skos:prefLabel "Bomba hidráulica"@es-es ;
+    skos:altLabel "Bombas hidráulicas"@es-es .
+
+kind:Brise
+    skos:prefLabel "Sunshade"@en, "Parasol"@es-es ;
+    skos:altLabel "Sunshades"@en, "Parasoles"@es-es .
+
+kind:Cabo
+    skos:prefLabel "Cable"@es-es ;
+    skos:altLabel "Cables"@es-es .
+
+kind:CadeiraDeEscritorio
+    skos:prefLabel "Silla de oficina"@es-es ;
+    skos:altLabel "Sillas de oficina"@es-es .
+
+kind:Caibro
+    skos:prefLabel "Rafter"@en, "Cabio"@es-es ;
+    skos:altLabel "Rafters"@en, "Cabios"@es-es .
+
+kind:CaixaDAgua
+    skos:prefLabel "Water tank"@en, "Depósito de agua"@es-es ;
+    skos:altLabel "Water tanks"@en, "Depósitos de agua"@es-es .
+
+kind:CaixaDeGordura
+    skos:prefLabel "Trampa de grasa"@es-es ;
+    skos:altLabel "Trampas de grasa"@es-es .
+
+kind:CaixaDeInspecao
+    skos:prefLabel "Inspection box"@en, "Caja de inspección"@es-es ;
+    skos:altLabel "Inspection boxes"@en, "Cajas de inspección"@es-es .
+
+kind:CaixaDePassagem
+    skos:prefLabel "Caja de paso"@es-es ;
+    skos:altLabel "Cajas de paso"@es-es .
+
+kind:Cama
+    skos:prefLabel "Cama"@es-es ;
+    skos:altLabel "Camas"@es-es .
+
+kind:Carpete
+    skos:prefLabel "Moqueta"@es-es ;
+    skos:altLabel "Moquetas"@es-es .
+
+kind:CarpeteDeMadeira
+    skos:prefLabel "Moqueta de madera"@es-es ;
+    skos:altLabel "Moquetas de madera"@es-es .
+
+kind:Cavilha
+    skos:prefLabel "Dowel"@en, "Clavija"@es-es ;
+    skos:altLabel "Dowels"@en, "Clavijas"@es-es .
+
+kind:Chamine
+    skos:prefLabel "Chimney"@en, "Chimenea"@es-es ;
+    skos:altLabel "Chimneys"@en, "Chimeneas"@es-es .
+
+kind:Chapa
+    skos:prefLabel "Plate"@en, "Chapa"@es-es ;
+    skos:altLabel "Plates"@en, "Chapas"@es-es .
+
+kind:Chuveiro
+    skos:prefLabel "Ducha"@es-es ;
+    skos:altLabel "Duchas"@es-es .
+
+kind:Cimalha
+    skos:prefLabel "Cornice"@en, "Cimacio"@es-es ;
+    skos:altLabel "Cornices"@en, "Cimacios"@es-es .
+
+kind:Cinta
+    skos:prefLabel "Tie beam"@en, "Viga de atado"@es-es ;
+    skos:altLabel "Tie beams"@en, "Vigas de atado"@es-es .
+
+kind:Cisterna
+    skos:prefLabel "Cistern"@en, "Cisterna"@es-es ;
+    skos:altLabel "Cisterns"@en, "Cisternas"@es-es .
+
+kind:ClapboardSiding
+    skos:prefLabel "Clapboard siding"@en, "Revestimiento de tablas solapadas"@es-es ;
+    skos:altLabel "Clapboard sidings"@en, "Revestimientos de tablas solapadas"@es-es .
+
+kind:Claraboia
+    skos:prefLabel "Skylight"@en, "Claraboya"@es-es ;
+    skos:altLabel "Skylights"@en, "Claraboyas"@es-es .
+
+kind:ColetorDeEnergiaSolar
+    skos:prefLabel "Solar collector"@en, "Colector solar"@es-es ;
+    skos:altLabel "Solar collectors"@en, "Colectores solares"@es-es .
+
+kind:Condensadora
+    skos:prefLabel "Condensadora"@es-es ;
+    skos:altLabel "Condensadoras"@es-es .
+
+kind:Conduite
+    skos:prefLabel "Conducto eléctrico"@es-es ;
+    skos:altLabel "Conductos eléctricos"@es-es .
+
+kind:Condutor
+    skos:prefLabel "Bajante"@es-es ;
+    skos:altLabel "Bajantes"@es-es .
+
+kind:ContencaoDefinitiva
+    skos:prefLabel "Contención definitiva"@es-es ;
+    skos:altLabel "Contenciones definitivas"@es-es .
+
+kind:ContencaoProvisoria
+    skos:prefLabel "Contención provisional"@es-es ;
+    skos:altLabel "Contenciones provisionales"@es-es .
+
+kind:Contrapiso
+    skos:prefLabel "Subfloor"@en, "Contrapiso"@es-es ;
+    skos:altLabel "Subfloors"@en, "Contrapisos"@es-es .
+
+kind:Contraventamento
+    skos:prefLabel "Arriostramiento"@es-es ;
+    skos:altLabel "Arriostramientos"@es-es .
+
+kind:Contraverga
+    skos:prefLabel "Sill lintel"@en, "Contradintel"@es-es ;
+    skos:altLabel "Sill lintels"@en, "Contradinteles"@es-es .
+
+kind:Cornija
+    skos:prefLabel "Cornice"@en, "Cornisa"@es-es ;
+    skos:altLabel "Cornices"@en, "Cornisas"@es-es .
+
+kind:Corrimao
+    skos:prefLabel "Handrail"@en, "Pasamanos"@es-es ;
+    skos:altLabel "Handrails"@en .
+
+kind:CortinaAtirantada
+    skos:prefLabel "Muro anclado"@es-es ;
+    skos:altLabel "Muros anclados"@es-es .
+
+kind:Cupula
+    skos:prefLabel "Cupola"@en, "Cúpula"@es-es ;
+    skos:altLabel "Cupolas"@en, "Cúpulas"@es-es .
+
+kind:Disjuntor
+    skos:prefLabel "Disyuntor"@es-es ;
+    skos:altLabel "Disyuntores"@es-es .
+
+kind:Divisoria
+    skos:prefLabel "Partition"@en, "Tabique"@es-es ;
+    skos:altLabel "Partitions"@en, "Tabiques"@es-es .
+
+kind:DivisoriaDeMadeira
+    skos:prefLabel "Tabique de madera"@es-es ;
+    skos:altLabel "Tabiques de madera"@es-es .
+
+kind:DivisoriaDeMdf
+    skos:prefLabel "Tabique de MDF"@es-es ;
+    skos:altLabel "Tabiques de MDF"@es-es .
+
+kind:DivisoriaDeVidro
+    skos:prefLabel "Tabique de vidrio"@es-es ;
+    skos:altLabel "Tabiques de vidrio"@es-es .
+
+kind:Domo
+    skos:prefLabel "Domo"@es-es ;
+    skos:altLabel "Domos"@es-es .
+
+kind:Dormer
+    skos:prefLabel "Dormer"@en, "Buhardilla"@es-es ;
+    skos:altLabel "Dormers"@en, "Buhardillas"@es-es .
+
+kind:Drywall
+    skos:prefLabel "Drywall"@en, "Tabiquería de yeso laminado"@es-es ;
+    skos:altLabel "Drywalls"@en, "Tabiquerías de yeso laminado"@es-es .
+
+kind:Elevador
+    skos:prefLabel "Ascensor"@es-es ;
+    skos:altLabel "Ascensores"@es-es .
+
+kind:Empena
+    skos:prefLabel "Gable wall"@en, "Hastial"@es-es ;
+    skos:altLabel "Gable walls"@en, "Hastiales"@es-es .
+
+kind:Escada
+    skos:prefLabel "Escalera"@es-es ;
+    skos:altLabel "Escaleras"@es-es .
+
+kind:EscadasRolantes
+    skos:prefLabel "Escaleras mecánicas"@es-es .
+
+kind:Escora
+    skos:prefLabel "Strut"@en, "Puntal"@es-es ;
+    skos:altLabel "Struts"@en, "Puntales"@es-es .
+
+kind:Estaca
+    skos:prefLabel "Pile"@en, "Pilote"@es-es ;
+    skos:altLabel "Piles"@en, "Pilotes"@es-es .
+
+kind:EstacaBroca
+    skos:prefLabel "Bored pile"@en, "Pilote perforado"@es-es ;
+    skos:altLabel "Bored piles"@en, "Pilotes perforados"@es-es .
+
+kind:EstacaDeConcretoPreMoldada
+    skos:prefLabel "Pilote de hormigón prefabricado"@es-es ;
+    skos:altLabel "Pilotes de hormigón prefabricado"@es-es .
+
+kind:EstacaEscavada
+    skos:prefLabel "Pilote excavado"@es-es ;
+    skos:altLabel "Pilotes excavados"@es-es .
+
+kind:EstacaFlutuante
+    skos:prefLabel "Friction pile"@en, "Pilote flotante"@es-es ;
+    skos:altLabel "Friction piles"@en, "Pilotes flotantes"@es-es .
+
+kind:EstacaFranki
+    skos:prefLabel "Pilote Franki"@es-es ;
+    skos:altLabel "Pilotes Franki"@es-es .
+
+kind:EstacaHeliceContinua
+    skos:prefLabel "Pilote de barrena continua"@es-es ;
+    skos:altLabel "Pilotes de barrena continua"@es-es .
+
+kind:EstacaInteira
+    skos:prefLabel "Full-length pile"@en, "Pilote entero"@es-es ;
+    skos:altLabel "Full-length piles"@en, "Pilotes enteros"@es-es .
+
+kind:EstacaIntermediaria
+    skos:prefLabel "Intermediate pile"@en, "Pilote intermedio"@es-es ;
+    skos:altLabel "Intermediate piles"@en, "Pilotes intermedios"@es-es .
+
+kind:EstacaPirulito
+    skos:prefLabel "Lollipop pile"@en, "Pilote piruleta"@es-es ;
+    skos:altLabel "Lollipop piles"@en, "Pilotes piruleta"@es-es .
+
+kind:EstacaRaiz
+    skos:prefLabel "Micropilote"@es-es ;
+    skos:altLabel "Micropilotes"@es-es .
+
+kind:EstacaStrauss
+    skos:prefLabel "Strauss pile"@en, "Pilote Strauss"@es-es ;
+    skos:altLabel "Strauss piles"@en, "Pilotes Strauss"@es-es .
+
+kind:Estacao
+    skos:prefLabel "Pilote barrete"@es-es ;
+    skos:altLabel "Pilotes barrete"@es-es .
+
+kind:Estacas
+    skos:prefLabel "Piles"@en, "Pilotes"@es-es .
+
+kind:FachadaCortina
+    skos:prefLabel "Muro cortina"@es-es ;
+    skos:altLabel "Muros cortina"@es-es .
+
+kind:Filete
+    skos:prefLabel "Fillet"@en, "Filete"@es-es ;
+    skos:altLabel "Fillets"@en, "Filetes"@es-es .
+
+kind:Forro
+    skos:prefLabel "Ceiling lining"@en, "Cielo raso"@es-es ;
+    skos:altLabel "Ceiling linings"@en, "Cielos rasos"@es-es .
+
+kind:ForroDeGessoAcartonado
+    skos:prefLabel "Plasterboard ceiling"@en, "Cielo raso de yeso laminado"@es-es ;
+    skos:altLabel "Plasterboard ceilings"@en, "Cielos rasos de yeso laminado"@es-es .
+
+kind:ForroDeMadeira
+    skos:prefLabel "Cielo raso de madera"@es-es ;
+    skos:altLabel "Cielos rasos de madera"@es-es .
+
+kind:ForroDePlacasDeGesso
+    skos:prefLabel "Cielo raso de placas de yeso"@es-es ;
+    skos:altLabel "Cielos rasos de placas de yeso"@es-es .
+
+kind:ForroDePvc
+    skos:prefLabel "Cielo raso de PVC"@es-es ;
+    skos:altLabel "Cielos rasos de PVC"@es-es .
+
+kind:ForroMetalico
+    skos:prefLabel "Cielo raso metálico"@es-es ;
+    skos:altLabel "Cielos rasos metálicos"@es-es .
+
+kind:ForroMineral
+    skos:prefLabel "Cielo raso de fibra mineral"@es-es ;
+    skos:altLabel "Cielos rasos de fibra mineral"@es-es .
+
+kind:FossaSeptica
+    skos:prefLabel "Septic tank"@en, "Fosa séptica"@es-es ;
+    skos:altLabel "Septic tanks"@en, "Fosas sépticas"@es-es .
+
+kind:Frechal
+    skos:prefLabel "Wall plate"@en, "Carrera"@es-es ;
+    skos:altLabel "Wall plates"@en, "Carreras"@es-es .
+
+kind:Friso
+    skos:prefLabel "Frieze"@en, "Friso"@es-es ;
+    skos:altLabel "Friezes"@en, "Frisos"@es-es .
+
+kind:FundacaoDireta
+    skos:prefLabel "Cimentación superficial"@es-es ;
+    skos:altLabel "Cimentaciones superficiales"@es-es .
+
+kind:Gelosia
+    skos:prefLabel "Jalousie"@en, "Celosía"@es-es ;
+    skos:altLabel "Jalousies"@en, "Celosías"@es-es .
+
+kind:Gerador
+    skos:prefLabel "Generador"@es-es ;
+    skos:altLabel "Generadores"@es-es .
+
+kind:Gradil
+    skos:prefLabel "Valla de protección"@es-es ;
+    skos:altLabel "Vallas de protección"@es-es .
+
+kind:GuardaCorpo
+    skos:prefLabel "Guardrail"@en, "Barandilla"@es-es ;
+    skos:altLabel "Guardrails"@en, "Barandillas"@es-es .
+
+kind:Guarnicao
+    skos:prefLabel "Casing"@en, "Guarnición"@es-es ;
+    skos:altLabel "Casings"@en, "Guarniciones"@es-es .
+
+kind:GuarnicaoDePorta
+    skos:prefLabel "Guarnición de puerta"@es-es ;
+    skos:altLabel "Guarniciones de puerta"@es-es .
+
+kind:Hidromassagem
+    skos:prefLabel "Whirlpool bath"@en, "Bañera de hidromasaje"@es-es ;
+    skos:altLabel "Whirlpool baths"@en, "Bañeras de hidromasaje"@es-es .
+
+kind:Janela
+    skos:prefLabel "Ventana"@es-es ;
+    skos:altLabel "Ventanas"@es-es .
+
+kind:JanelaDeSacada
+    skos:prefLabel "Balcony window"@en, "Ventana de balcón"@es-es ;
+    skos:altLabel "Balcony windows"@en, "Ventanas de balcón"@es-es .
+
+kind:Ladrao
+    skos:prefLabel "Overflow pipe"@en, "Rebosadero"@es-es ;
+    skos:altLabel "Overflow pipes"@en, "Rebosaderos"@es-es .
+
+kind:Ladrilho
+    skos:prefLabel "Tile"@en, "Baldosa"@es-es ;
+    skos:altLabel "Tiles"@en, "Baldosas"@es-es .
+
+kind:LadrilhoHidraulico
+    skos:prefLabel "Cement tile"@en, "Baldosa hidráulica"@es-es ;
+    skos:altLabel "Cement tiles"@en, "Baldosas hidráulicas"@es-es .
+
+kind:Laje
+    skos:prefLabel "Losa"@es-es ;
+    skos:altLabel "Losas"@es-es .
+
+kind:LajeCogumelo
+    skos:prefLabel "Losa fungiforme"@es-es ;
+    skos:altLabel "Losas fungiformes"@es-es .
+
+kind:Lambril
+    skos:prefLabel "Wainscoting"@en, "Revestimiento de listones"@es-es ;
+    skos:altLabel "Wainscotings"@en, "Revestimientos de listones"@es-es .
+
+kind:Lavatorio
+    skos:prefLabel "Lavabo"@es-es ;
+    skos:altLabel "Lavabos"@es-es .
+
+kind:Longarina
+    skos:prefLabel "Stringer"@en, "Larguero"@es-es ;
+    skos:altLabel "Stringers"@en, "Largueros"@es-es .
+
+kind:Mainel
+    skos:prefLabel "Mullion"@en, "Montante"@es-es ;
+    skos:altLabel "Mullions"@en, "Montantes"@es-es .
+
+kind:Manilha
+    skos:prefLabel "Pipe socket"@en, "Manguito"@es-es ;
+    skos:altLabel "Pipe sockets"@en, "Manguitos"@es-es .
+
+kind:MaoFrancesa
+    skos:prefLabel "Knee brace"@en, "Riostra"@es-es ;
+    skos:altLabel "Knee braces"@en, "Riostras"@es-es .
+
+kind:Marquise
+    skos:prefLabel "Canopy"@en, "Marquesina"@es-es ;
+    skos:altLabel "Canopies"@en, "Marquesinas"@es-es .
+
+kind:MaximAir
+    skos:prefLabel "Maxim-air window"@en, "Ventana projectante"@es-es ;
+    skos:altLabel "Maxim-air windows"@en, "Ventanas projectantes"@es-es .
+
+kind:MeiaParede
+    skos:prefLabel "Half wall"@en, "Media pared"@es-es ;
+    skos:altLabel "Half walls"@en, "Medias paredes"@es-es .
+
+kind:MesaDeEscritorio
+    skos:prefLabel "Mesa de oficina"@es-es ;
+    skos:altLabel "Mesas de oficina"@es-es .
+
+kind:MontaCarga
+    skos:prefLabel "Freight lift"@en, "Montacargas"@es-es ;
+    skos:altLabel "Freight lifts"@en .
+
+kind:MuroDeArrimo
+    skos:prefLabel "Muro de contención"@es-es ;
+    skos:altLabel "Muros de contención"@es-es .
+
+kind:MuroDeContencao
+    skos:prefLabel "Containment wall"@en, "Muro de contención"@es-es ;
+    skos:altLabel "Containment walls"@en, "Muros de contención"@es-es .
+
+kind:MuroDeContrafortes
+    skos:prefLabel "Muro de contrafuertes"@es-es ;
+    skos:altLabel "Muros de contrafuertes"@es-es .
+
+kind:MuroDeFlexao
+    skos:prefLabel "Muro en voladizo"@es-es ;
+    skos:altLabel "Muros en voladizo"@es-es .
+
+kind:MuroDeGabiao
+    skos:prefLabel "Muro de gaviones"@es-es ;
+    skos:altLabel "Muros de gaviones"@es-es .
+
+kind:MuroDeGravidade
+    skos:prefLabel "Muro de gravedad"@es-es ;
+    skos:altLabel "Muros de gravedad"@es-es .
+
+kind:MuroDeSuporte
+    skos:prefLabel "Support wall"@en, "Muro de sostenimiento"@es-es ;
+    skos:altLabel "Support walls"@en, "Muros de sostenimiento"@es-es .
+
+kind:MuroDeTesta
+    skos:prefLabel "Headwall"@en, "Muro frontal"@es-es ;
+    skos:altLabel "Headwalls"@en, "Muros frontales"@es-es .
+
+kind:Nicho
+    skos:prefLabel "Niche"@en, "Nicho"@es-es ;
+    skos:altLabel "Niches"@en, "Nichos"@es-es .
+
+kind:Oitao
+    skos:prefLabel "Gable end wall"@en, "Muro hastial"@es-es ;
+    skos:altLabel "Gable end walls"@en, "Muros hastiales"@es-es .
+
+kind:PadFooting
+    skos:prefLabel "Zapata aislada"@es-es ;
+    skos:altLabel "Zapatas aisladas"@es-es .
+
+kind:Parede
+    skos:prefLabel "Pared"@es-es ;
+    skos:altLabel "Paredes"@es-es .
+
+kind:ParedeDeGessoAcartonado
+    skos:prefLabel "Plasterboard wall"@en, "Pared de yeso laminado"@es-es ;
+    skos:altLabel "Plasterboard walls"@en, "Paredes de yeso laminado"@es-es .
+
+kind:ParedeDiafragma
+    skos:prefLabel "Muro pantalla"@es-es ;
+    skos:altLabel "Muros pantalla"@es-es .
+
+kind:ParedeEstrutural
+    skos:prefLabel "Pared portante"@es-es ;
+    skos:altLabel "Paredes portantes"@es-es .
+
+kind:ParedeSolteira
+    skos:prefLabel "Freestanding wall"@en, "Pared exenta"@es-es ;
+    skos:altLabel "Freestanding walls"@en, "Paredes exentas"@es-es .
+
+kind:Parquet
+    skos:prefLabel "Parquet"@en, "Parqué"@es-es ;
+    skos:altLabel "Parquets"@en, "Parqués"@es-es .
+
+kind:Pastilha
+    skos:prefLabel "Mosaic tile"@en, "Pastilla cerámica"@es-es ;
+    skos:altLabel "Mosaic tiles"@en, "Pastillas cerámicas"@es-es .
+
+kind:Patamar
+    skos:prefLabel "Landing"@en, "Descanso"@es-es ;
+    skos:altLabel "Landings"@en, "Descansos"@es-es .
+
+kind:PeleDeVidro
+    skos:prefLabel "Glass skin"@en, "Fachada de vidrio"@es-es ;
+    skos:altLabel "Glass skins"@en, "Fachadas de vidrio"@es-es .
+
+kind:Persiana
+    skos:prefLabel "Blind"@en, "Persiana"@es-es ;
+    skos:altLabel "Blinds"@en, "Persianas"@es-es .
+
+kind:Pia
+    skos:prefLabel "Fregadero"@es-es ;
+    skos:altLabel "Fregaderos"@es-es .
+
+kind:PiaDeCozinha
+    skos:prefLabel "Fregadero de cocina"@es-es ;
+    skos:altLabel "Fregaderos de cocina"@es-es .
+
+kind:Pilar
+    skos:prefLabel "Pilar"@es-es ;
+    skos:altLabel "Pilares"@es-es .
+
+kind:Pilastra
+    skos:prefLabel "Pilaster"@en, "Pilastra"@es-es ;
+    skos:altLabel "Pilasters"@en, "Pilastras"@es-es .
+
+kind:Piso
+    skos:prefLabel "Flooring"@en, "Suelo"@es-es ;
+    skos:altLabel "Floorings"@en, "Suelos"@es-es .
+
+kind:PisoCeramico
+    skos:prefLabel "Suelo cerámico"@es-es ;
+    skos:altLabel "Suelos cerámicos"@es-es .
+
+kind:PisoCimentado
+    skos:prefLabel "Suelo de cemento"@es-es ;
+    skos:altLabel "Suelos de cemento"@es-es .
+
+kind:PisoElevado
+    skos:prefLabel "Suelo elevado"@es-es ;
+    skos:altLabel "Suelos elevados"@es-es .
+
+kind:PisoEmborrachado
+    skos:prefLabel "Rubber flooring"@en, "Suelo de caucho"@es-es ;
+    skos:altLabel "Rubber floorings"@en, "Suelos de caucho"@es-es .
+
+kind:PisoIndustrialEmConcreto
+    skos:prefLabel "Suelo industrial de hormigón"@es-es ;
+    skos:altLabel "Suelos industriales de hormigón"@es-es .
+
+kind:PisoVinilico
+    skos:prefLabel "Suelo vinílico"@es-es ;
+    skos:altLabel "Suelos vinílicos"@es-es .
+
+kind:Placa
+    skos:prefLabel "Panel"@en, "Placa"@es-es ;
+    skos:altLabel "Panels"@en, "Placas"@es-es .
+
+kind:PocoDeVisita
+    skos:prefLabel "Pozo de registro"@es-es ;
+    skos:altLabel "Pozos de registro"@es-es .
+
+kind:Porta
+    skos:prefLabel "Puerta"@es-es ;
+    skos:altLabel "Puertas"@es-es .
+
+kind:PortaDeCorrer
+    skos:prefLabel "Puerta corredera"@es-es ;
+    skos:altLabel "Puertas correderas"@es-es .
+
+kind:Portao
+    skos:prefLabel "Portón"@es-es ;
+    skos:altLabel "Portones"@es-es .
+
+kind:Privada
+    skos:prefLabel "Inodoro"@es-es ;
+    skos:altLabel "Inodoros"@es-es .
+
+kind:Radier
+    skos:prefLabel "Losa de cimentación"@es-es ;
+    skos:altLabel "Losas de cimentación"@es-es .
+
+kind:RaloSeco
+    skos:prefLabel "Sumidero seco"@es-es ;
+    skos:altLabel "Sumideros secos"@es-es .
+
+kind:RaloSifonado
+    skos:prefLabel "Sumidero sifónico"@es-es ;
+    skos:altLabel "Sumideros sifónicos"@es-es .
+
+kind:Reservatorio
+    skos:prefLabel "Depósito"@es-es ;
+    skos:altLabel "Depósitos"@es-es .
+
+kind:Respiro
+    skos:prefLabel "Vent"@en, "Respiradero"@es-es ;
+    skos:altLabel "Vents"@en, "Respiraderos"@es-es .
+
+kind:Revestimento
+    skos:prefLabel "Cladding"@en, "Revestimiento"@es-es ;
+    skos:altLabel "Claddings"@en, "Revestimientos"@es-es .
+
+kind:Ripa
+    skos:prefLabel "Lath"@en, "Rastrel"@es-es ;
+    skos:altLabel "Laths"@en, "Rastreles"@es-es .
+
+kind:RodaMeio
+    skos:prefLabel "Chair rail"@en, "Moldura de media altura"@es-es ;
+    skos:altLabel "Chair rails"@en, "Molduras de media altura"@es-es .
+
+kind:RodaTeto
+    skos:prefLabel "Crown molding"@en, "Moldura de techo"@es-es ;
+    skos:altLabel "Crown moldings"@en, "Molduras de techo"@es-es .
+
+kind:Rodape
+    skos:prefLabel "Skirting board"@en, "Rodapié"@es-es ;
+    skos:altLabel "Skirting boards"@en, "Rodapiés"@es-es .
+
+kind:Sanca
+    skos:prefLabel "Cove ceiling"@en, "Moldura de cielo raso"@es-es ;
+    skos:altLabel "Cove ceilings"@en, "Molduras de cielo raso"@es-es .
+
+kind:Sapata
+    skos:prefLabel "Zapata"@es-es ;
+    skos:altLabel "Zapatas"@es-es .
+
+kind:SapataCorrida
+    skos:prefLabel "Zapata corrida"@es-es ;
+    skos:altLabel "Zapatas corridas"@es-es .
+
+kind:SapataDeConcreto
+    skos:prefLabel "Zapata de hormigón"@es-es ;
+    skos:altLabel "Zapatas de hormigón"@es-es .
+
+kind:Sarrafo
+    skos:prefLabel "Slat"@en, "Listón"@es-es ;
+    skos:altLabel "Slats"@en, "Listones"@es-es .
+
+kind:Shingle
+    skos:prefLabel "Shingle"@en, "Teja asfáltica"@es-es ;
+    skos:altLabel "Shingles"@en, "Tejas asfálticas"@es-es .
+
+kind:Soalho
+    skos:prefLabel "Floorboard"@en, "Entablado"@es-es ;
+    skos:altLabel "Floorboards"@en, "Entablados"@es-es .
+
+kind:StruturalGlazing
+    skos:prefLabel "Structural glazing"@en, "Acristalamiento estructural"@es-es ;
+    skos:altLabel "Structural glazings"@en, "Acristalamientos estructurales"@es-es .
+
+kind:TabuaCorrida
+    skos:prefLabel "Strip flooring"@en, "Tarima corrida"@es-es ;
+    skos:altLabel "Strip floorings"@en, "Tarimas corridas"@es-es .
+
+kind:Taco
+    skos:prefLabel "Wood block"@en, "Taco"@es-es ;
+    skos:altLabel "Wood blocks"@en, "Tacos"@es-es .
+
+kind:TacoDeMadeira
+    skos:prefLabel "Taco de madera"@es-es ;
+    skos:altLabel "Tacos de madera"@es-es .
+
+kind:TampaDeCaixaEletrica
+    skos:prefLabel "Tapa de caja eléctrica"@es-es ;
+    skos:altLabel "Tapas de caja eléctrica"@es-es .
+
+kind:Telha
+    skos:prefLabel "Roof tile"@en, "Teja"@es-es ;
+    skos:altLabel "Roof tiles"@en, "Tejas"@es-es .
+
+kind:TelhaCeramica
+    skos:prefLabel "Teja cerámica"@es-es ;
+    skos:altLabel "Tejas cerámicas"@es-es .
+
+kind:TelhaDeAcrilico
+    skos:prefLabel "Teja de acrílico"@es-es ;
+    skos:altLabel "Tejas de acrílico"@es-es .
+
+kind:TelhaDeAluminio
+    skos:prefLabel "Teja de aluminio"@es-es ;
+    skos:altLabel "Tejas de aluminio"@es-es .
+
+kind:TelhaDeConcreto
+    skos:prefLabel "Teja de hormigón"@es-es ;
+    skos:altLabel "Tejas de hormigón"@es-es .
+
+kind:TelhaDeVidro
+    skos:prefLabel "Teja de vidrio"@es-es ;
+    skos:altLabel "Tejas de vidrio"@es-es .
+
+kind:TelhaFibrocimento
+    skos:prefLabel "Teja de fibrocemento"@es-es ;
+    skos:altLabel "Tejas de fibrocemento"@es-es .
+
+kind:TelhaTrapezoidal
+    skos:prefLabel "Teja trapezoidal"@es-es ;
+    skos:altLabel "Tejas trapezoidales"@es-es .
+
+kind:TelhaTrapezoidalSanduiche
+    skos:prefLabel "Teja trapezoidal tipo sándwich"@es-es ;
+    skos:altLabel "Tejas trapezoidales tipo sándwich"@es-es .
+
+kind:Telhado
+    skos:prefLabel "Tejado"@es-es ;
+    skos:altLabel "Tejados"@es-es .
+
+kind:Terca
+    skos:prefLabel "Purlin"@en, "Correa"@es-es ;
+    skos:altLabel "Purlins"@en, "Correas"@es-es .
+
+kind:Teto
+    skos:prefLabel "Techo"@es-es ;
+    skos:altLabel "Techos"@es-es .
+
+kind:Tubo
+    skos:prefLabel "Tubo"@es-es ;
+    skos:altLabel "Tubos"@es-es .
+
+kind:TuboDeAguaFria
+    skos:prefLabel "Tubo de agua fría"@es-es ;
+    skos:altLabel "Tubos de agua fría"@es-es .
+
+kind:TuboDeEsgoto
+    skos:prefLabel "Tubo de desagüe"@es-es ;
+    skos:altLabel "Tubos de desagüe"@es-es .
+
+kind:Vara
+    skos:prefLabel "Pole"@en, "Vara"@es-es ;
+    skos:altLabel "Poles"@en, "Varas"@es-es .
+
+kind:Verga
+    skos:prefLabel "Lintel"@en, "Dintel"@es-es ;
+    skos:altLabel "Lintels"@en, "Dinteles"@es-es .
+
+kind:Vergalhao
+    skos:prefLabel "Barra corrugada"@es-es ;
+    skos:altLabel "Barras corrugadas"@es-es .
+
+kind:Viga
+    skos:prefLabel "Viga"@es-es ;
+    skos:altLabel "Vigas"@es-es .
+
+kind:VigaDeConcreto
+    skos:prefLabel "Viga de hormigón"@es-es ;
+    skos:altLabel "Vigas de hormigón"@es-es .
+
+kind:VigaDeTravamento
+    skos:prefLabel "Viga de arriostramiento"@es-es ;
+    skos:altLabel "Vigas de arriostramiento"@es-es .
+
+kind:Vigota
+    skos:prefLabel "Joist"@en, "Vigueta"@es-es ;
+    skos:altLabel "Joists"@en, "Viguetas"@es-es .
+
+kind:Cadeira
+    skos:prefLabel "Silla"@es-es ;
+    skos:altLabel "Sillas"@es-es .
+
+kind:Joelho
+    skos:prefLabel "Codo"@es-es ;
+    skos:altLabel "Codos"@es-es .

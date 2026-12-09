@@ -13,7 +13,7 @@
 
 <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> rdf:type owl:Ontology ;
                                                         rdfs:label "AECO Ontology"@en ,
-                                                                   "Ontologia do setor AECO"@pt-br .
+                                                                   "Ontologia do setor AECO"@pt-br , "Ontología del sector AECO"@es-ES .
 
 #################################################################
 #    Annotation properties
@@ -43,58 +43,58 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :xLength rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "X length"@en ,
-               "Comprimento X"@pt-br ;
+               "Comprimento X"@pt-br , "Longitud X"@es-ES ;
     skos:definition "Default or suggested extent of a primitive geometry along the X axis, expressed in metres."@en ,
-                    "Extensão padrão ou sugerida de uma geometria primitiva ao longo do eixo X, expressa em metros."@pt-br .
+                    "Extensão padrão ou sugerida de uma geometria primitiva ao longo do eixo X, expressa em metros."@pt-br , "Extensión predeterminada o sugerida de una geometría primitiva a lo largo del eje X, expresada en metros."@es-ES .
 
 :yLength rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Y length"@en ,
-               "Comprimento Y"@pt-br ;
+               "Comprimento Y"@pt-br , "Longitud Y"@es-ES ;
     skos:definition "Default or suggested extent of a primitive geometry along the Y axis, expressed in metres."@en ,
-                    "Extensão padrão ou sugerida de uma geometria primitiva ao longo do eixo Y, expressa em metros."@pt-br .
+                    "Extensão padrão ou sugerida de uma geometria primitiva ao longo do eixo Y, expressa em metros."@pt-br , "Extensión predeterminada o sugerida de una geometría primitiva a lo largo del eje Y, expresada en metros."@es-ES .
 
 :zLength rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Z length"@en ,
-               "Comprimento Z"@pt-br ;
+               "Comprimento Z"@pt-br , "Longitud Z"@es-ES ;
     skos:definition "Default or suggested extent of a primitive geometry along the Z axis, expressed in metres."@en ,
-                    "Extensão padrão ou sugerida de uma geometria primitiva ao longo do eixo Z, expressa em metros."@pt-br .
+                    "Extensão padrão ou sugerida de uma geometria primitiva ao longo do eixo Z, expressa em metros."@pt-br , "Extensión predeterminada o sugerida de una geometría primitiva a lo largo del eje Z, expresada en metros."@es-ES .
 
 :radius rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Radius"@en ,
-               "Raio"@pt-br ;
+               "Raio"@pt-br , "Radio"@es-ES ;
     skos:definition "Default or suggested radius of a primitive geometry, expressed in metres."@en ,
-                    "Raio padrão ou sugerido de uma geometria primitiva, expresso em metros."@pt-br .
+                    "Raio padrão ou sugerido de uma geometria primitiva, expresso em metros."@pt-br , "Radio predeterminado o sugerido de una geometría primitiva, expresado en metros."@es-ES .
 
 :height rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Height"@en ,
-               "Altura"@pt-br ;
+               "Altura"@pt-br , "Altura"@es-ES ;
     skos:definition "Default or suggested height of a primitive geometry, expressed in metres."@en ,
-                    "Altura padrão ou sugerida de uma geometria primitiva, expressa em metros."@pt-br .
+                    "Altura padrão ou sugerida de uma geometria primitiva, expressa em metros."@pt-br , "Altura predeterminada o sugerida de una geometría primitiva, expresada en metros."@es-ES .
 
 :directionX rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Direction X"@en ,
-               "Direção X"@pt-br ;
+               "Direção X"@pt-br , "Dirección X"@es-ES ;
     skos:definition "X component of a direction vector."@en ,
-                    "Componente X de um vetor de direção."@pt-br .
+                    "Componente X de um vetor de direção."@pt-br , "Componente X de un vector de dirección."@es-ES .
 
 :directionY rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Direction Y"@en ,
-               "Direção Y"@pt-br ;
+               "Direção Y"@pt-br , "Dirección Y"@es-ES ;
     skos:definition "Y component of a direction vector."@en ,
-                    "Componente Y de um vetor de direção."@pt-br .
+                    "Componente Y de um vetor de direção."@pt-br , "Componente Y de un vector de dirección."@es-ES .
 
 :directionZ rdf:type owl:DatatypeProperty ;
     rdfs:range xsd:double ;
     rdfs:label "Direction Z"@en ,
-               "Direção Z"@pt-br ;
+               "Direção Z"@pt-br , "Dirección Z"@es-ES ;
     skos:definition "Z component of a direction vector."@en ,
-                    "Componente Z de um vetor de direção."@pt-br .
+                    "Componente Z de um vetor de direção."@pt-br , "Componente Z de un vector de dirección."@es-ES .
 
 #################################################################
 #    Visual representations
@@ -103,17 +103,17 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :VisualRepresentation rdf:type owl:Class ;
     rdfs:subClassOf crm:E36_Visual_Item ;
     rdfs:label "Visual representation"@en ,
-               "Representação visual"@pt-br .
+               "Representação visual"@pt-br , "Representación visual"@es-ES .
 
 :isVisualRepresentationOf rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf crm:P138_represents ;
     rdfs:label "is visual representation of"@en ,
-               "é representação visual de"@pt-br .
+               "é representação visual de"@pt-br , "es representación visual de"@es-ES .
 
 :hasVisualRepresentation rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf crm:P138i_has_representation ;
     rdfs:label "has visual representation"@en ,
-               "tem representação visual"@pt-br .
+               "tem representação visual"@pt-br , "tiene representación visual"@es-ES .
 
 
 #################################################################
@@ -123,12 +123,12 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :ModelElement3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf omg:Geometry ;
     rdfs:label "Model element 3D representation"@en ,
-               "Representação 3D de elemento do modelo"@pt-br .
+               "Representação 3D de elemento do modelo"@pt-br , "Representación 3D de elemento del modelo"@es-ES .
 
 :SolidPrimitive3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :ModelElement3DRepresentation ;
     rdfs:label "Solid primitive 3D representation"@en ,
-               "Representação 3D por primitiva sólida"@pt-br .
+               "Representação 3D por primitiva sólida"@pt-br , "Representación 3D por primitiva sólida"@es-ES .
 
 
 #################################################################
@@ -138,23 +138,23 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :Box3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :SolidPrimitive3DRepresentation ;
     rdfs:label "Box geometry"@en ,
-               "Geometria de caixa"@pt-br ;
+               "Geometria de caixa"@pt-br , "Geometría de caja"@es-ES ;
     skos:definition "Rectangular box delimited by six rectangular faces."@en ,
-                    "Paralelepípedo retangular delimitado por seis faces retangulares."@pt-br .
+                    "Paralelepípedo retangular delimitado por seis faces retangulares."@pt-br , "Paralelepípedo rectangular delimitado por seis caras rectangulares."@es-ES .
 
 :Spherical3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :SolidPrimitive3DRepresentation ;
     rdfs:label "Spherical geometry"@en ,
-               "Geometria esférica"@pt-br ;
+               "Geometria esférica"@pt-br , "Geometría esférica"@es-ES ;
     skos:definition "Sphere defined by its center and radius."@en ,
-                    "Esfera definida pelo centro e pelo raio."@pt-br .
+                    "Esfera definida pelo centro e pelo raio."@pt-br , "Esfera definida por el centro y el radio."@es-ES .
 
 :Cylindrical3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :SolidPrimitive3DRepresentation ;
     rdfs:label "Cylindrical geometry"@en ,
-               "Geometria cilíndrica"@pt-br ;
+               "Geometria cilíndrica"@pt-br , "Geometría cilíndrica"@es-ES ;
     skos:definition "Right circular cylinder defined by its radius and height."@en ,
-                    "Cilindro circular reto definido pelo raio e pela altura."@pt-br .
+                    "Cilindro circular reto definido pelo raio e pela altura."@pt-br , "Cilindro circular recto definido por el radio y la altura."@es-ES .
 
 
 #################################################################
@@ -164,44 +164,44 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :SolidBox3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :Box3DRepresentation ;
     rdfs:label "Solid box"@en ,
-               "Caixa maciça"@pt-br ;
+               "Caixa maciça"@pt-br , "Caja maciza"@es-ES ;
     skos:definition "Box whose whole volume is filled with material."@en ,
-                    "Caixa cujo volume é inteiramente preenchido por material."@pt-br .
+                    "Caixa cujo volume é inteiramente preenchido por material."@pt-br , "Caja cuyo volumen está completamente lleno de material."@es-ES .
 
 :HollowBox3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :Box3DRepresentation ;
     rdfs:label "Hollow box"@en ,
-               "Caixa oca"@pt-br ;
+               "Caixa oca"@pt-br , "Caja hueca"@es-ES ;
     skos:definition "Box whose material is limited to a boundary wall of given thickness around an empty interior."@en ,
-                    "Caixa cujo material se limita a uma parede de fronteira com espessura, em torno de um interior vazio."@pt-br .
+                    "Caixa cujo material se limita a uma parede de fronteira com espessura, em torno de um interior vazio."@pt-br , "Caja cuyo material se limita a una pared de contorno con espesor, alrededor de un interior vacío."@es-ES .
 
 :SolidSpherical3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :Spherical3DRepresentation ;
     rdfs:label "Solid sphere"@en ,
-               "Esfera maciça"@pt-br ;
+               "Esfera maciça"@pt-br , "Esfera maciza"@es-ES ;
     skos:definition "Sphere whose whole volume is filled with material."@en ,
-                    "Esfera cujo volume é inteiramente preenchido por material."@pt-br .
+                    "Esfera cujo volume é inteiramente preenchido por material."@pt-br , "Esfera cuyo volumen está completamente lleno de material."@es-ES .
 
 :HollowSpherical3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :Spherical3DRepresentation ;
     rdfs:label "Hollow sphere"@en ,
-               "Esfera oca"@pt-br ;
+               "Esfera oca"@pt-br , "Esfera hueca"@es-ES ;
     skos:definition "Sphere whose material is limited to a boundary wall of given thickness around an empty interior."@en ,
-                    "Esfera cujo material se limita a uma parede de fronteira com espessura, em torno de um interior vazio."@pt-br .
+                    "Esfera cujo material se limita a uma parede de fronteira com espessura, em torno de um interior vazio."@pt-br , "Esfera cuyo material se limita a una pared de contorno con espesor, alrededor de un interior vacío."@es-ES .
 
 :SolidCylindrical3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :Cylindrical3DRepresentation ;
     rdfs:label "Solid cylinder"@en ,
-               "Cilindro maciço"@pt-br ;
+               "Cilindro maciço"@pt-br , "Cilindro macizo"@es-ES ;
     skos:definition "Cylinder whose whole volume is filled with material."@en ,
-                    "Cilindro cujo volume é inteiramente preenchido por material."@pt-br .
+                    "Cilindro cujo volume é inteiramente preenchido por material."@pt-br , "Cilindro cuyo volumen está completamente lleno de material."@es-ES .
 
 :HollowCylindrical3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :Cylindrical3DRepresentation ;
     rdfs:label "Hollow cylinder"@en ,
-               "Cilindro oco"@pt-br ;
+               "Cilindro oco"@pt-br , "Cilindro hueco"@es-ES ;
     skos:definition "Cylinder whose material is limited to a boundary wall of given thickness around an empty interior, as in a pipe."@en ,
-                    "Cilindro cujo material se limita a uma parede de fronteira com espessura, em torno de um interior vazio, como em um tubo."@pt-br .
+                    "Cilindro cujo material se limita a uma parede de fronteira com espessura, em torno de um interior vazio, como em um tubo."@pt-br , "Cilindro cuyo material se limita a una pared de contorno con espesor, alrededor de un interior vacío, como en un tubo."@es-ES .
 
 
 #################################################################
@@ -211,24 +211,47 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :IfcElementBinding rdf:type owl:Class ;
     rdfs:subClassOf dul:Description ;
     rdfs:label "IFC element binding"@en ,
-               "Vinculação de elemento IFC"@pt-br ;
+               "Vinculação de elemento IFC"@pt-br , "Vinculación de elemento IFC"@es-ES ;
     skos:definition "Declarative mapping from an AECO domain kind to an IFC4/FINAL element type, including non-visual engineering attributes such as predefined type, material associations, quantity take-off rules and composition relationships. Classified as a DUL Description because it is a conceptual specification (blueprint) of a kind, not a visual item."@en ,
-                    "Mapeamento declarativo de um kind do domínio AECO para um tipo de elemento IFC4/FINAL, incluindo atributos de engenharia não visuais como tipo predefinido, associações de material, regras de levantamento quantitativo e relações de composição. Classificado como DUL Description por ser uma especificação conceitual (blueprint) de um kind, não um item visual."@pt-br .
+                    "Mapeamento declarativo de um kind do domínio AECO para um tipo de elemento IFC4/FINAL, incluindo atributos de engenharia não visuais como tipo predefinido, associações de material, regras de levantamento quantitativo e relações de composição. Classificado como DUL Description por ser uma especificação conceitual (blueprint) de um kind, não um item visual."@pt-br , "Mapeo declarativo de un kind del dominio AECO a un tipo de elemento IFC4/FINAL, que incluye atributos de ingeniería no visuales como el tipo predefinido, las asociaciones de material, las reglas de medición de cantidades y las relaciones de composición. Clasificado como DUL Description por ser una especificación conceptual (blueprint) de un kind, no un elemento visual."@es-ES .
 
 :bindsIfcElementFor rdf:type owl:ObjectProperty ;
     rdfs:domain :IfcElementBinding ;
     rdfs:label "binds IFC element for"@en ,
-               "vincula elemento IFC para"@pt-br ;
+               "vincula elemento IFC para"@pt-br , "vincula elemento IFC para"@es-ES ;
     owl:inverseOf :hasIfcElementBinding ;
     skos:definition "Links an IfcElementBinding (the DUL Description) to the AECO kind that it semantically binds to an IFC element type. Not a visual relation: no subPropertyOf crm:P138_represents."@en ,
-                    "Liga um IfcElementBinding (a Description DUL) ao kind do AECO que ele semanticamente vincula a um tipo de elemento IFC. Não é uma relação visual: não há subPropertyOf crm:P138_represents."@pt-br .
+                    "Liga um IfcElementBinding (a Description DUL) ao kind do AECO que ele semanticamente vincula a um tipo de elemento IFC. Não é uma relação visual: não há subPropertyOf crm:P138_represents."@pt-br , "Liga un IfcElementBinding (la Description DUL) al kind del AECO que semánticamente vincula a un tipo de elemento IFC. No es una relación visual: no hay subPropertyOf crm:P138_represents."@es-ES .
+
+:matchesUndefinedPredefinedType rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcElementBinding ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "matches undefined predefined type"@en ,
+               "vale para tipo predefinido indefinido"@pt-br , "vale para tipo predefinido indefinido"@es-ES ;
+    skos:definition "True when an element of the class whose predefined type is not defined (empty or NOTDEFINED) is of the kind the binding is for: the kind is the plain one of the class (a door, a window), and the elements that say another (a gate) are of that other."@en ,
+                    "Verdadeiro quando um elemento da classe cujo tipo predefinido não está definido (vazio ou NOTDEFINED) é do kind a que a vinculação se refere: o kind é o simples da classe (porta, janela), e os elementos que dizem outro tipo (portão) são desse outro."@pt-br , "Verdadero cuando un elemento de la clase cuyo tipo predefinido no está definido (vacío o NOTDEFINED) es del kind al que se refiere la vinculación: el kind es el simple de la clase (puerta, ventana), y los elementos que indican otro tipo (portón) son de ese otro."@es-ES .
+
+:requiresIfcProperty rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcElementBinding ;
+    rdfs:range xsd:string ;
+    rdfs:label "requires IFC property"@en ,
+               "exige propriedade IFC"@pt-br , "exige propiedad IFC"@es-ES ;
+    skos:definition "The property an IFC element must have, with a value, to be of the kind the binding is for, written as the name of its property set, a dot and the name of the property (Pset_DoorCommon.FireRating)."@en ,
+                    "A propriedade que um elemento IFC precisa ter, com valor, para ser do kind a que a vinculação se refere, escrita como o nome do conjunto de propriedades, um ponto e o nome da propriedade (Pset_DoorCommon.FireRating)."@pt-br , "La propiedad que un elemento IFC necesita tener, con valor, para ser del kind al que se refiere la vinculación, escrita como el nombre del conjunto de propiedades, un punto y el nombre de la propiedad (Pset_DoorCommon.FireRating)."@es-ES .
+
+:hasComponentKind rdf:type owl:ObjectProperty ;
+    rdfs:label "has component kind"@en ,
+               "tem kind componente"@pt-br , "tiene kind componente"@es-ES ;
+    skos:definition "Links an AECO kind that names a whole made of different elements (an air conditioning system) to a kind of the elements that make it up (a condenser). Asking for the elements of the whole is asking for the elements of all its component kinds, which in turn may have component kinds."@en ,
+                    "Liga um kind do AECO que nomeia um todo feito de elementos diferentes (um sistema de ar condicionado) a um kind dos elementos que o compõem (uma condensadora). Pedir os elementos do todo é pedir os elementos de todos os seus kinds componentes, que por sua vez podem ter kinds componentes."@pt-br ,
+                    "Liga un kind del AECO que nombra un todo hecho de elementos distintos (un sistema de aire acondicionado) a un kind de los elementos que lo componen (una condensadora). Pedir los elementos del todo es pedir los elementos de todos sus kinds componentes, que a su vez pueden tener kinds componentes."@es-ES .
 
 :hasIfcElementBinding rdf:type owl:ObjectProperty ;
     rdfs:range :IfcElementBinding ;
     rdfs:label "has IFC element binding"@en ,
-               "tem vinculação de elemento IFC"@pt-br ;
+               "tem vinculação de elemento IFC"@pt-br , "tiene vinculación de elemento IFC"@es-ES ;
     skos:definition "Links an AECO kind to the declarative IFC element binding (DUL Description) that specifies its IFC element type, predefined type, material associations and other non-visual engineering attributes."@en ,
-                    "Liga um kind do AECO à vinculação declarativa de elemento IFC (DUL Description) que especifica seu tipo de elemento IFC, tipo predefinido, associações de material e demais atributos de engenharia não visuais."@pt-br .
+                    "Liga um kind do AECO à vinculação declarativa de elemento IFC (DUL Description) que especifica seu tipo de elemento IFC, tipo predefinido, associações de material e demais atributos de engenharia não visuais."@pt-br , "Liga un kind del AECO a la vinculación declarativa de elemento IFC (DUL Description) que especifica su tipo de elemento IFC, tipo predefinido, asociaciones de material y demás atributos de ingeniería no visuales."@es-ES .
 
 
 #################################################################
@@ -238,30 +261,30 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
 :FileEncoding rdf:type owl:Class ;
     rdfs:subClassOf dcterms:MediaType ;
     rdfs:label "File encoding"@en ,
-               "Codificação de arquivo"@pt-br ;
+               "Codificação de arquivo"@pt-br , "Codificación de archivo"@es-ES ;
     skos:definition "A way AECO information is encoded in a file (e.g. IFC in a STEP physical file, a DXF drawing), identified by its file extension and described by its media type."@en ,
-                    "Forma como a informação AECO é codificada em um arquivo (ex.: IFC em arquivo físico STEP, desenho DXF), identificada pela extensão do arquivo e descrita pelo seu tipo de mídia."@pt-br .
+                    "Forma como a informação AECO é codificada em um arquivo (ex.: IFC em arquivo físico STEP, desenho DXF), identificada pela extensão do arquivo e descrita pelo seu tipo de mídia."@pt-br , "Forma en que la información AECO se codifica en un archivo (p. ej.: IFC en archivo físico STEP, dibujo DXF), identificada por la extensión del archivo y descrita por su tipo de medio."@es-ES .
 
 :fileExtension rdf:type owl:DatatypeProperty ;
     rdfs:domain :FileEncoding ;
     rdfs:range xsd:string ;
     rdfs:label "file extension"@en ,
-               "extensão de arquivo"@pt-br ;
+               "extensão de arquivo"@pt-br , "extensión de archivo"@es-ES ;
     skos:definition "File name extension that identifies the encoding, in lower case and without the leading dot (e.g. \"ifc\")."@en ,
-                    "Extensão do nome do arquivo que identifica a codificação, em minúsculas e sem o ponto inicial (ex.: \"ifc\")."@pt-br .
+                    "Extensão do nome do arquivo que identifica a codificação, em minúsculas e sem o ponto inicial (ex.: \"ifc\")."@pt-br , "Extensión del nombre del archivo que identifica la codificación, en minúsculas y sin el punto inicial (p. ej.: \"ifc\")."@es-ES .
 
 :mediaType rdf:type owl:DatatypeProperty ;
     rdfs:domain :FileEncoding ;
     rdfs:range xsd:string ;
     rdfs:label "media type"@en ,
-               "tipo de mídia"@pt-br ;
+               "tipo de mídia"@pt-br , "tipo de medio"@es-ES ;
     skos:definition "Media type (type/subtype, as in RFC 6838) recorded for files of this encoding, e.g. as the encodingFormat of a file in an RO-Crate."@en ,
-                    "Tipo de mídia (tipo/subtipo, como na RFC 6838) registrado para arquivos desta codificação, por exemplo como o encodingFormat de um arquivo em um RO-Crate."@pt-br .
+                    "Tipo de mídia (tipo/subtipo, como na RFC 6838) registrado para arquivos desta codificação, por exemplo como o encodingFormat de um arquivo em um RO-Crate."@pt-br , "Tipo de medio (tipo/subtipo, como en la RFC 6838) registrado para los archivos de esta codificación, por ejemplo como el encodingFormat de un archivo en un RO-Crate."@es-ES .
 
 # Surface geometry for simplified elements such as protection fences.
 :FaceBasedSurface3DRepresentation rdf:type owl:Class ;
     rdfs:subClassOf :ModelElement3DRepresentation ;
     rdfs:label "Face-based 3D surface representation"@en ,
-        "Representação de superfície 3D por faces"@pt-br ;
+        "Representação de superfície 3D por faces"@pt-br , "Representación de superficie 3D por caras"@es-ES ;
     skos:definition "Three-dimensional surface representation composed of one or more face sets, suitable for a simplified fence envelope following its plan path and height. In IFC4 it can be encoded as IfcFaceBasedSurfaceModel."@en ,
-        "Representação de superfície tridimensional composta por um ou mais conjuntos de faces, adequada à envoltória simplificada de um gradil conforme seu traçado em planta e sua altura. No IFC4 pode ser codificada como IfcFaceBasedSurfaceModel."@pt-br .
+        "Representação de superfície tridimensional composta por um ou mais conjuntos de faces, adequada à envoltória simplificada de um gradil conforme seu traçado em planta e sua altura. No IFC4 pode ser codificada como IfcFaceBasedSurfaceModel."@pt-br , "Representación de superficie tridimensional compuesta por uno o más conjuntos de caras, adecuada para la envolvente simplificada de una valla según su trazado en planta y su altura. En IFC4 puede codificarse como IfcFaceBasedSurfaceModel."@es-ES .

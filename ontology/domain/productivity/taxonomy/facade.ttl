@@ -34,6 +34,9 @@
     schema:name "Task"@en ,
         "Tarefa"@pt-br ,
         "Tarea"@es ;
+    schema:alternateName "Tasks"@en ;
+    schema:alternateName "Tarefas"@pt-br ;
+    schema:alternateName "Tareas"@es ;
     facade:isFacadeOf productivity:Task ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -54,6 +57,9 @@
     schema:name "Action"@en ,
         "Ação"@pt-br ,
         "Acción"@es ;
+    schema:alternateName "Actions"@en ;
+    schema:alternateName "Ações"@pt-br ;
+    schema:alternateName "Acciones"@es ;
     facade:isFacadeOf productivity:Action ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -78,6 +84,13 @@
     schema:name "Step"@en ,
         "Etapa"@pt-br ,
         "Etapa"@es ;
+    schema:alternateName "Steps"@en ;
+    schema:alternateName "Etapas"@pt-br ;
+    schema:alternateName "Passos"@pt-br ;
+    schema:alternateName "Etapas"@es ;
+    schema:alternateName "Pasos"@es ;
+    schema:alternateName "Passo"@pt-br ;
+    schema:alternateName "Paso"@es ;
     facade:isFacadeOf productivity:Step ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -96,6 +109,9 @@
     schema:name "Milestone"@en ,
         "Marco"@pt-br ,
         "Hito"@es ;
+    schema:alternateName "Milestones"@en ;
+    schema:alternateName "Marcos"@pt-br ;
+    schema:alternateName "Hitos"@es ;
     facade:isFacadeOf productivity:Milestone ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -113,6 +129,15 @@
     schema:name "Goal"@en ,
         "Objetivo"@pt-br ,
         "Objetivo"@es ;
+    schema:alternateName "Goals"@en ;
+    schema:alternateName "Objectives"@en ;
+    schema:alternateName "Objetivos"@pt-br ;
+    schema:alternateName "Metas"@pt-br ;
+    schema:alternateName "Objetivos"@es ;
+    schema:alternateName "Metas"@es ;
+    schema:alternateName "Objective"@en ;
+    schema:alternateName "Meta"@pt-br ;
+    schema:alternateName "Meta"@es ;
     facade:isFacadeOf productivity:Goal ;
     facade:hasTreeViewChild [
         rdf:type facade:TreeViewChild ;
@@ -136,6 +161,9 @@
     schema:name "Plan"@en ,
         "Plano"@pt-br ,
         "Plan"@es ;
+    schema:alternateName "Plans"@en ;
+    schema:alternateName "Planos"@pt-br ;
+    schema:alternateName "Planes"@es ;
     facade:isFacadeOf productivity:Plan ;
     facade:hasTreeViewChild [
         rdf:type facade:TreeViewChild ;
@@ -158,6 +186,9 @@
     schema:name "Task constraint"@en ,
         "Restrição de tarefa"@pt-br ,
         "Restricción de tarea"@es ;
+    schema:alternateName "Task constraints"@en ;
+    schema:alternateName "Restrições de tarefa"@pt-br ;
+    schema:alternateName "Restricciones de tarea"@es ;
     facade:isFacadeOf productivity:TaskConstraint ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -183,6 +214,7 @@
 
 :TitleField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "title" ;
     schema:name "Title"@en ,
         "Título"@pt-br ,
@@ -196,6 +228,7 @@
 
 :DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,
@@ -403,6 +436,15 @@
     schema:name "Work Stream"@en ,
         "Frente de trabalho"@pt-br ,
         "Frente de trabajo"@es ;
+    schema:alternateName "Work Streams"@en ;
+    schema:alternateName "Workstreams"@en ;
+    schema:alternateName "Frentes de trabalho"@pt-br ;
+    schema:alternateName "Frentes"@pt-br ;
+    schema:alternateName "Frentes de trabajo"@es ;
+    schema:alternateName "Frentes"@es ;
+    schema:alternateName "Workstream"@en ;
+    schema:alternateName "Frente"@pt-br ;
+    schema:alternateName "Frente"@es ;
     facade:isFacadeOf productivity:WorkStream ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -447,6 +489,7 @@
 
 :FiveWTwoHTitleField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "title" ;
     schema:name "Title"@en ,
         "Título"@pt-br ,

@@ -773,7 +773,16 @@ skos:prefLabel
         "Ar condicionado"@pt-br ;
     skos:altLabel "AirConditioningSystem"@en,
         "ArCondicionado",
-        "ArCondicionado"@pt-br .
+        "ArCondicionado"@pt-br ;
+    aeco:hasComponentKind :Condensadora ,
+        :Evaporadora ,
+        :Ventilador ,
+        :DifusorDeAr ,
+        :GrelhaDeAr ,
+        :DutoDeAr ,
+        :Chiller ,
+        :TorreDeResfriamento ,
+        :Compressor .
 
 :AreaPrivativa
     rdf:type owl:Class ;
@@ -1879,6 +1888,15 @@ skos:prefLabel
     skos:prefLabel "Caderno de encargos"@pt-br ;
     skos:altLabel "CadernoDeEncargo"@pt-br,
         "CadernoDeEncargos" .
+
+:Cadeira
+    rdf:type owl:Class ;
+    dcterms:identifier "Cadeira" ;
+    skos:prefLabel "Chair"@en,
+        "Cadeira"@pt-br ;
+    skos:altLabel "Cadeira",
+        "Cadeira"@pt-br,
+        "Chair"@en .
 
 :CadeiraDeEscritorio
     rdf:type owl:Class ;
@@ -5941,6 +5959,16 @@ skos:prefLabel
     skos:altLabel "Jirau",
         "Jirau"@pt-br .
 
+:Joelho
+    rdf:type owl:Class ;
+    owl:equivalentClass :Elbow ;
+    dcterms:identifier "Joelho" ;
+    skos:prefLabel "Elbow"@en,
+        "Joelho"@pt-br ;
+    skos:altLabel "Joelho",
+        "Joelho"@pt-br,
+        "Elbow"@en .
+
 :Jorramento
     rdf:type owl:Class ;
     dcterms:identifier "Jorramento" ;
@@ -8029,6 +8057,20 @@ skos:prefLabel
         "Porta",
         "Porta"@pt-br ;
     skos:definition "Elemento de abertura que permite ou bloqueia o acesso a ambientes, compartimentos ou áreas externas."@pt-br .
+
+:PortaCortaFogo
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Porta ;
+    dcterms:identifier "PortaCortaFogo" ;
+    skos:prefLabel "Porta corta-fogo"@pt-br,
+        "Fire door"@en,
+        "Puerta cortafuego"@es-es ;
+    skos:altLabel "Portas corta-fogo"@pt-br,
+        "Fire doors"@en,
+        "Puertas cortafuego"@es-es ;
+    skos:definition "Porta que tem uma resistência ao fogo declarada (a propriedade FireRating do conjunto de propriedades da porta), própria para impedir a propagação do fogo entre ambientes."@pt-br,
+        "A door that has a declared fire resistance (the FireRating property of the property set of the door), made to stop the spread of fire between rooms."@en,
+        "Puerta que tiene una resistencia al fuego declarada (la propiedad FireRating del conjunto de propiedades de la puerta), destinada a impedir la propagación del fuego entre estancias."@es-es .
 
 :PortaDeCorrer
     rdf:type owl:Class ;
@@ -10574,6 +10616,63 @@ skos:prefLabel
     skos:altLabel "Tampa de caixa de passagem elétrica"@pt-br ;
     skos:definition "Tampa removível de acesso a uma caixa de passagem ou inspeção de instalações elétricas."@pt-br ,
         "Removable access cover for an electrical cable passage or inspection chamber."@en .
+
+# Equipment and terminals of the air conditioning systems.
+:Evaporadora rdf:type owl:Class ;
+    dcterms:identifier "Evaporadora" ;
+    skos:prefLabel "Evaporadora"@pt-br ,
+        "Evaporator"@en ;
+    skos:definition "Equipamento de climatização que absorve calor do ambiente pela evaporação do fluido refrigerante."@pt-br ,
+        "Air-conditioning equipment that absorbs heat from the space by evaporating the refrigerant."@en .
+
+:Ventilador rdf:type owl:Class ;
+    dcterms:identifier "Ventilador" ;
+    skos:prefLabel "Ventilador"@pt-br ,
+        "Fan"@en ;
+    skos:definition "Equipamento que movimenta ar por um sistema de ventilação ou climatização."@pt-br ,
+        "Equipment that moves air through a ventilation or air-conditioning system."@en .
+
+:DifusorDeAr rdf:type owl:Class ;
+    dcterms:identifier "DifusorDeAr" ;
+    skos:prefLabel "Difusor de ar"@pt-br ,
+        "Air diffuser"@en ;
+    skos:definition "Terminal de ar que distribui o ar insuflado no ambiente."@pt-br ,
+        "Air terminal that spreads the supplied air into the space."@en .
+
+:GrelhaDeAr rdf:type owl:Class ;
+    dcterms:identifier "GrelhaDeAr" ;
+    skos:prefLabel "Grelha de ar"@pt-br ,
+        "Air grille"@en ;
+    skos:definition "Terminal de ar em grelha, de insuflamento, retorno ou exaustão do ar do ambiente."@pt-br ,
+        "Grille air terminal, for the supply, return or exhaust of the air of a space."@en .
+
+:DutoDeAr rdf:type owl:Class ;
+    dcterms:identifier "DutoDeAr" ;
+    skos:prefLabel "Duto de ar"@pt-br ,
+        "Air duct"@en ;
+    skos:definition "Trecho de duto que conduz ar em um sistema de ventilação ou climatização."@pt-br ,
+        "Segment of duct that carries air in a ventilation or air-conditioning system."@en .
+
+:Chiller rdf:type owl:Class ;
+    dcterms:identifier "Chiller" ;
+    skos:prefLabel "Chiller"@pt-br ,
+        "Chiller"@en ;
+    skos:definition "Equipamento que resfria a água de um sistema de climatização."@pt-br ,
+        "Equipment that chills the water of an air-conditioning system."@en .
+
+:TorreDeResfriamento rdf:type owl:Class ;
+    dcterms:identifier "TorreDeResfriamento" ;
+    skos:prefLabel "Torre de resfriamento"@pt-br ,
+        "Cooling tower"@en ;
+    skos:definition "Equipamento que rejeita calor da água de condensação ao ar exterior."@pt-br ,
+        "Equipment that rejects the heat of the condensing water to the outdoor air."@en .
+
+:Compressor rdf:type owl:Class ;
+    dcterms:identifier "Compressor" ;
+    skos:prefLabel "Compressor"@pt-br ,
+        "Compressor"@en ;
+    skos:definition "Equipamento que comprime o fluido refrigerante de um sistema de climatização."@pt-br ,
+        "Equipment that compresses the refrigerant of an air-conditioning system."@en .
 
 # Air-cooled condensers and protection fences.
 :Condensadora rdf:type owl:Class ;

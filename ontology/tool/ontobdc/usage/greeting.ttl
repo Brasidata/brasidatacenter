@@ -6,10 +6,10 @@
 @prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
 @base <http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting.ttl#> .
 
-# How a person greets the assistant, in Portuguese for now, and what is offered in return. The vocabulary is in ns.ttl.
+# How a person greets the assistant, in Portuguese, English and Spanish, and what is offered in return. The vocabulary is in ns.ttl.
 
 <http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting.ttl> rdf:type owl:Ontology ;
-                                                                   owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting.ttl/0.1.0> .
+                                                                   owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting.ttl/0.2.0> .
 
 #################################################################
 #    Greetings
@@ -18,7 +18,8 @@
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/greeting.ttl#OpeningGreeting
 :OpeningGreeting rdf:type usage:Greeting ;
     rdfs:label "Greeting when {a_kind} is opened"@en ,
-               "Saudação ao abrir {a_kind}"@pt-BR ;
+               "Saudação ao abrir {a_kind}"@pt-BR ,
+               "Saludo al abrir {a_kind}"@es-ES ;
     usage:offers interpretation:CtHealth ,
                  interpretation:CtInspect ,
                  interpretation:CtUsage ;
@@ -32,4 +33,26 @@
                     "opa, tudo certo?"@pt-BR ,
                     "olá, bom dia"@pt-BR ,
                     "oi, boa tarde"@pt-BR ,
-                    "salve"@pt-BR .
+                    "salve"@pt-BR ,
+                    "good morning"@en ,
+                    "good afternoon"@en ,
+                    "good evening"@en ,
+                    "hi"@en ,
+                    "hello"@en ,
+                    "hi, how are you?"@en ,
+                    "hey there"@en ,
+                    "hey, all good?"@en ,
+                    "hello, good morning"@en ,
+                    "hi, good afternoon"@en ,
+                    "greetings"@en ,
+                    "buenos días"@es-ES ,
+                    "buenas tardes"@es-ES ,
+                    "buenas noches"@es-ES ,
+                    "hola"@es-ES ,
+                    "saludos"@es-ES ,
+                    "hola, ¿cómo estás?"@es-ES ,
+                    "¿qué pasa?"@es-ES ,
+                    "eh, ¿todo bien?"@es-ES ,
+                    "saludos, buenos días"@es-ES ,
+                    "hola, buenas tardes"@es-ES ,
+                    "buenas"@es-ES .

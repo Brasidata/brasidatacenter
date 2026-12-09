@@ -28,6 +28,9 @@
     schema:name "IFC Project"@en ,
         "Projeto IFC"@pt-br ,
         "Proyecto IFC"@es ;
+    schema:alternateName "IFC Projects"@en ;
+    schema:alternateName "Projetos IFC"@pt-br ;
+    schema:alternateName "Proyectos IFC"@es ;
     facade:isFacadeOf ifc4owl:IfcProject ;
     facade:hasFacadeField
         :IfcProjectIfc4GlobalIdField ,
@@ -51,6 +54,7 @@
 
 :IfcProjectIfc4NameField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "name" ;
     schema:name "Name"@en ,
         "Nome"@pt-br ,
@@ -67,6 +71,7 @@
 
 :IfcProjectIfc4DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,
@@ -92,6 +97,9 @@
     schema:name "IFC Project"@en ,
         "Projeto IFC"@pt-br ,
         "Proyecto IFC"@es ;
+    schema:alternateName "IFC Projects"@en ;
+    schema:alternateName "Projetos IFC"@pt-br ;
+    schema:alternateName "Proyectos IFC"@es ;
     facade:isFacadeOf ifc4x3owl:IfcProject ;
     facade:hasFacadeField
         :IfcProjectIfc4x3GlobalIdField ,
@@ -115,6 +123,7 @@
 
 :IfcProjectIfc4x3NameField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "name" ;
     schema:name "Name"@en ,
         "Nome"@pt-br ,
@@ -131,6 +140,7 @@
 
 :IfcProjectIfc4x3DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,
@@ -157,6 +167,9 @@
     schema:name "IFC Element"@en ,
         "Elemento IFC"@pt-br ,
         "Elemento IFC"@es ;
+    schema:alternateName "IFC Elements"@en ;
+    schema:alternateName "Elementos IFC"@pt-br ;
+    schema:alternateName "Elementos IFC"@es ;
     facade:isFacadeOf ifc4owl:IfcElement ;
     facade:hasFacadeField
         :IfcElementIfc4GlobalIdField ,
@@ -200,6 +213,7 @@
 
 :IfcElementIfc4NameField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "name" ;
     schema:name "Name"@en ,
         "Nome"@pt-br ,
@@ -216,6 +230,7 @@
 
 :IfcElementIfc4DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,
@@ -291,6 +306,9 @@
     schema:name "IFC Element"@en ,
         "Elemento IFC"@pt-br ,
         "Elemento IFC"@es ;
+    schema:alternateName "IFC Elements"@en ;
+    schema:alternateName "Elementos IFC"@pt-br ;
+    schema:alternateName "Elementos IFC"@es ;
     facade:isFacadeOf ifc4x3owl:IfcElement ;
     facade:hasFacadeField
         :IfcElementIfc4x3GlobalIdField ,
@@ -334,6 +352,7 @@
 
 :IfcElementIfc4x3NameField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "name" ;
     schema:name "Name"@en ,
         "Nome"@pt-br ,
@@ -350,6 +369,7 @@
 
 :IfcElementIfc4x3DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,

@@ -117,7 +117,7 @@ code:CliCommand rdf:type owl:Class .
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#ParameterSource
 :ParameterSource rdf:type owl:Class ;
                  ontouml:name "Parameter source"@en ;
-                 rdfs:comment "Where the value of a parameter comes from. Its dcterms:identifier is what the application recognizes: typed (the person says it), active_entity (the entity whose tab is open), choice_of_comments (a comment of the open entity, chosen among them) and choice_of_entity_types (a type of entity of the open container, chosen among them)."@en .
+                 rdfs:comment "Where the value of a parameter comes from. Its dcterms:identifier is what the application recognizes: typed (the person says it), active_entity (the entity whose tab is open), choice_of_comments (a comment of the open entity, chosen among them) and choice_of_entity_types (a type of entity of the open container, chosen among them), choice_of_annotation_types (a type of annotation of the open container, chosen among them) named_entity_type (the type of entity an utterance names: an utterance written with {entity_name} is made once for each name, and each alias, that a facade gives in the language, and the type is the one of that facade) and named_creatable_entity_type (the same, with only the facades whose entities can be created)."@en .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#Greeting
 :Greeting rdf:type owl:Class ;

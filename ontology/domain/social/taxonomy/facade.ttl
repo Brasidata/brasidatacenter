@@ -30,6 +30,9 @@
     schema:name "Conversation"@en ,
         "Conversa"@pt-br ,
         "Conversación"@es ;
+    schema:alternateName "Conversations"@en ;
+    schema:alternateName "Conversas"@pt-br ;
+    schema:alternateName "Conversaciones"@es ;
     facade:isFacadeOf social:Conversation ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -57,6 +60,9 @@
     schema:name "Person"@en ,
         "Pessoa"@pt-br ,
         "Persona"@es ;
+    schema:alternateName "People"@en ;
+    schema:alternateName "Pessoas"@pt-br ;
+    schema:alternateName "Personas"@es ;
     facade:isFacadeOf social:Person ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -84,6 +90,9 @@
     schema:name "Social Group"@en ,
         "Grupo social"@pt-br ,
         "Grupo social"@es ;
+    schema:alternateName "Social Groups"@en ;
+    schema:alternateName "Grupos sociais"@pt-br ;
+    schema:alternateName "Grupos sociales"@es ;
     facade:isFacadeOf social:SocialGroup ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -102,6 +111,9 @@
     schema:name "Comment"@en ,
         "Comentário"@pt-br ,
         "Comentario"@es ;
+    schema:alternateName "Comments"@en ;
+    schema:alternateName "Comentários"@pt-br ;
+    schema:alternateName "Comentarios"@es ;
     facade:isFacadeOf social:Comment ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -125,6 +137,7 @@
 
 :TitleField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "title" ;
     schema:name "Title"@en ,
         "Título"@pt-br ,
@@ -138,6 +151,7 @@
 
 :DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,
@@ -151,6 +165,7 @@
 
 :NameField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "name" ;
     schema:name "Name"@en ,
         "Nome"@pt-br ,

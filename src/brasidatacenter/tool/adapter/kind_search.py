@@ -18,9 +18,11 @@ from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 from brasidatacenter.resources import ontology_path
 from brasidatacenter.tool.adapter import ontology_cache
-from brasidatacenter.tool.adapter.class_definition import class_names
+from brasidatacenter.tool.adapter.class_definition import class_names, is_kind_of
 
 _KINDS: tuple[str, ...] = ("domain", "aeco", "taxonomy", "kind.ttl")
+_PLURALS: tuple[str, ...] = ("domain", "aeco", "taxonomy", "kind_plural.ttl")
+_TRANSLATIONS: tuple[str, ...] = ("domain", "aeco", "taxonomy", "kind_translation.ttl")
 _BINDINGS: tuple[str, ...] = ("domain", "aeco", "representation", "bsi_ifc.ttl")
 _AECO = Namespace("http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl#")
 _IFC4 = "https://standards.buildingsmart.org/IFC/DEV/IFC4/FINAL/OWL#"
@@ -47,34 +49,51 @@ def _local(node: Any) -> str:
 
 @lru_cache(maxsize=1)
 def _kinds() -> list[dict[str, Any]]:
-    """Each kind of the taxonomy: its identifier, its names by language, the others it is known by, its definitions."""
+    """
+    Each kind of the taxonomy: its identifier, its names by language, the others it is known by (``others``, every one, and
+    ``alternatives``, the ones written in a language, by language: the plurals of the names among them), the names the
+    supplements give (``kind_plural.ttl``, ``kind_translation.ttl``), its definitions.
+    """
     graph: Graph = ontology_cache.parsed(ontology_path(*_KINDS))
+    supplements: list[Graph] = [ontology_cache.parsed(ontology_path(*path)) for path in (_PLURALS, _TRANSLATIONS)]
     kinds: list[dict[str, Any]] = []
     for subject in graph.subjects(RDF.type, OWL.Class):
         if not isinstance(subject, URIRef):
             continue
         names: dict[str, str] = {}
-        for label in graph.objects(subject, SKOS.prefLabel):
-            names.setdefault(getattr(label, "language", None) or "", str(label))
-        others = sorted({str(label) for label in graph.objects(subject, SKOS.altLabel)})
+        for source in (graph, *supplements):
+            for label in source.objects(subject, SKOS.prefLabel):
+                names.setdefault(getattr(label, "language", None) or "", str(label))
+        labels = [label for source in (graph, *supplements) for label in source.objects(subject, SKOS.altLabel)]
+        others = sorted({str(label) for label in labels})
+        alternatives: dict[str, list[str]] = {}
+        for label in labels:
+            language = getattr(label, "language", None)
+            if language and str(label) not in alternatives.setdefault(language.lower(), []):
+                alternatives[language.lower()].append(str(label))
         definitions: dict[str, str] = {}
         for definition in graph.objects(subject, SKOS.definition):
             definitions.setdefault(getattr(definition, "language", None) or "", str(definition))
         if not names:
             continue
-        kinds.append({"iri": str(subject), "identifier": _local(subject), "names": names, "others": others, "definitions": definitions})
+        kinds.append({"iri": str(subject), "identifier": _local(subject), "names": names, "others": others, "alternatives": alternatives, "definitions": definitions})
     return kinds
 
 
 @lru_cache(maxsize=1)
-def _classes_of_kinds() -> dict[str, list[dict[str, str | None]]]:
-    """The IFC classes each kind is bound to, by the IRI of the kind: the class, and the predefined type when the binding names one."""
+def _classes_of_kinds() -> dict[str, list[dict[str, Any]]]:
+    """
+    The IFC classes each kind is bound to, by the IRI of the kind: the class, the predefined type when the binding names one,
+    and the properties (``Pset_DoorCommon.FireRating``) an element must have, with a value, to be of the kind.
+    """
     graph: Graph = ontology_cache.parsed(ontology_path(*_BINDINGS))
-    bound: dict[str, list[dict[str, str | None]]] = {}
+    bound: dict[str, list[dict[str, Any]]] = {}
     for binding in graph.subjects(RDFS.subClassOf, _AECO.IfcElementBinding):
         classes: list[str] = []
         kinds: list[str] = []
         predefined: str | None = None
+        required: list[str] = []
+        when_undefined = False
         for parent in graph.objects(binding, RDFS.subClassOf):
             if isinstance(parent, URIRef) and str(parent).startswith(_IFC4):
                 classes.append(_local(parent))
@@ -85,12 +104,44 @@ def _classes_of_kinds() -> dict[str, list[dict[str, str | None]]]:
                     kinds.append(str(value))
                 elif prop is not None and _local(prop).startswith("predefinedType_") and value is not None:
                     predefined = _local(value)
+                elif prop == _AECO.requiresIfcProperty and value is not None:
+                    required.append(str(value))
+                elif prop == _AECO.matchesUndefinedPredefinedType and value is not None:
+                    when_undefined = bool(value.toPython())
         for kind in kinds:
             for name in classes:
-                entry = {"class": name, "predefined": predefined}
+                entry = {"class": name, "predefined": predefined, "properties": required, "when_undefined": when_undefined}
                 if entry not in bound.setdefault(kind, []):
                     bound[kind].append(entry)
     return bound
+
+
+@lru_cache(maxsize=1)
+def _component_kinds() -> dict[str, list[str]]:
+    """The kinds each kind is made of (``aeco:hasComponentKind``), by the IRI of the kind: a whole, such as an air conditioning system."""
+    graph: Graph = ontology_cache.parsed(ontology_path(*_KINDS))
+    components: dict[str, list[str]] = {}
+    for whole, part in graph.subject_objects(_AECO.hasComponentKind):
+        components.setdefault(str(whole), []).append(str(part))
+    return components
+
+
+def _bindings_of(iri: str, visited: tuple[str, ...] = ()) -> list[dict[str, Any]]:
+    """
+    The IFC classes the kind is bound to, and those of the kinds it is made of, however deep: the elements of a whole are the
+    elements of its components.
+
+    Raises:
+        ValueError: the kinds are made of one another, so that a kind would be a component of itself.
+    """
+    if iri in visited:
+        raise ValueError(f"The kinds are made of one another: {' -> '.join((*visited, iri))}.")
+    found: list[dict[str, Any]] = list(_classes_of_kinds().get(iri, []))
+    for component in _component_kinds().get(iri, []):
+        for entry in _bindings_of(component, (*visited, iri)):
+            if entry not in found:
+                found.append(entry)
+    return found
 
 
 def _score(query: str, names: list[tuple[str, int]]) -> int:
@@ -152,3 +203,46 @@ def search(term: str, limit: int = 8) -> dict[str, Any]:
         key=lambda name: (_compact(_fold(name)) != "ifc" + compact_query, len(name), name),
     )
     return {"kinds": kinds, "ifc_classes": classes[:limit]}
+
+
+def named_kinds() -> list[dict[str, Any]]:
+    """
+    The kinds a person can ask for the IFC elements of: the ones bound to an IFC class that is an IfcElement or a kind of it
+    (a room is an IfcSpace, which is not one), or made of kinds that are (an air conditioning system). Each is ``{"identifier": str, "names": {language: [str]}}``, ``names`` being
+    the names it is asked for in each language, by the tag of the language: the name of the kind first, then the others it is
+    known by in the language (its plural among them). A kind with no name in a language has no entry for it.
+    """
+    found: list[dict[str, Any]] = []
+    for kind in _kinds():
+        if not any(is_kind_of(binding["class"], "IfcElement") for binding in _bindings_of(kind["iri"])):
+            continue
+        names: dict[str, list[str]] = {}
+        for tag, name in kind["names"].items():
+            if tag:
+                names.setdefault(tag.lower(), []).append(name)
+        for tag, labels in kind["alternatives"].items():
+            for label in labels:
+                if label not in names.setdefault(tag, []):
+                    names[tag].append(label)
+        if names:
+            found.append({"identifier": kind["identifier"], "names": names})
+
+    return sorted(found, key=lambda item: item["identifier"])
+
+
+def kind_bindings(identifier: str) -> list[dict[str, Any]]:
+    """
+    The IFC classes the kind is bound to, each as ``{"class": str, "predefined": str | None, "properties": list[str]}``: the
+    class of IFC4, the predefined type its elements have when the binding names one, and the properties
+    (``Pset_DoorCommon.FireRating``) an element must have, with a value, to be of the kind.
+
+    Raises:
+        LookupError: no kind of the taxonomy has the identifier, or the kind is bound to no IFC class.
+    """
+    for kind in _kinds():
+        if kind["identifier"] == identifier:
+            bindings = _bindings_of(kind["iri"])
+            if not bindings:
+                raise LookupError(f"The kind {identifier} is bound to no IFC class.")
+            return bindings
+    raise LookupError(f"No kind of the taxonomy has the identifier {identifier}.")

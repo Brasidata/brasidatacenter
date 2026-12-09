@@ -19,7 +19,7 @@
 <http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl>
     rdf:type owl:Ontology ;
     rdfs:label "Productivity Types"@en ,
-        "Tipos de Produtividade"@pt-br .
+        "Tipos de Produtividade"@pt-br , "Tipos de Productividad"@es-ES .
 
 #################################################################
 # Classes
@@ -29,91 +29,91 @@
     rdfs:subClassOf obdc:DataEntity , dul:Task ;
     dcterms:identifier "task" ;
     rdfs:label "Task"@en ,
-        "Tarefa"@pt-br ;
+        "Tarefa"@pt-br , "Tarea"@es-ES ;
     skos:definition
         "A type of work that can be executed by one or more actions."@en ,
-        "Um tipo de trabalho que pode ser executado por uma ou mais ações."@pt-br .
+        "Um tipo de trabalho que pode ser executado por uma ou mais ações."@pt-br , "Un tipo de trabajo que puede ser ejecutado por una o más acciones."@es-ES .
 
 :Action rdf:type owl:Class ;
     rdfs:subClassOf obdc:DataEntity , dul:Action ;
     dcterms:identifier "action" ;
     rdfs:label "Action"@en ,
-        "Ação"@pt-br ;
+        "Ação"@pt-br , "Acción"@es-ES ;
     skos:definition
         "An event in which an agent executes one or more defined tasks."@en ,
-        "Um evento no qual um agente executa uma ou mais tarefas definidas."@pt-br .
+        "Um evento no qual um agente executa uma ou mais tarefas definidas."@pt-br , "Un evento en el que un agente ejecuta una o más tareas definidas."@es-ES .
 
 :Milestone rdf:type owl:Class ;
     rdfs:subClassOf obdc:DataEntity , time:Instant ;
     dcterms:identifier "milestone" ;
     rdfs:label "Milestone"@en ,
-        "Marco"@pt-br ;
+        "Marco"@pt-br , "Hito"@es-ES ;
     skos:definition
         "A significant checkpoint representing an event or achievement in a work process."@en ,
-        "Ponto de controle significativo que representa um evento ou uma realização em um processo de trabalho."@pt-br .
+        "Ponto de controle significativo que representa um evento ou uma realização em um processo de trabalho."@pt-br , "Punto de control significativo que representa un evento o un logro en un proceso de trabajo."@es-ES .
 
 :Goal rdf:type owl:Class ;
     rdfs:subClassOf obdc:DataEntity , dul:Goal ;
     dcterms:identifier "goal" ;
     rdfs:label "Goal"@en ,
-        "Objetivo"@pt-br ;
+        "Objetivo"@pt-br , "Objetivo"@es-ES ;
     skos:definition
         "A desired state or outcome to be achieved."@en ,
-        "Estado ou resultado desejado a ser alcançado."@pt-br .
+        "Estado ou resultado desejado a ser alcançado."@pt-br , "Estado o resultado deseado que se debe alcanzar."@es-ES .
 
 :ActivityConstraint rdf:type owl:Class ;
     rdfs:subClassOf ilap:ActivityConstraint ;
     dcterms:identifier "activity_constraint" ;
     rdfs:label "Activity constraint"@en ,
-        "Restrição de atividade"@pt-br ;
+        "Restrição de atividade"@pt-br , "Restricción de actividad"@es-ES ;
     skos:definition
         "A dependency or scheduling constraint between activities."@en ,
-        "Restrição de dependência ou de sequenciamento entre atividades."@pt-br .
+        "Restrição de dependência ou de sequenciamento entre atividades."@pt-br , "Restricción de dependencia o de secuenciación entre actividades."@es-ES .
 
 :TaskConstraint rdf:type owl:Class ;
     rdfs:subClassOf :ActivityConstraint , obdc:DataEntity ;
     dcterms:identifier "task_constraint" ;
     rdfs:label "Task constraint"@en ,
-        "Restrição de tarefa"@pt-br ;
+        "Restrição de tarefa"@pt-br , "Restricción de tarea"@es-ES ;
     skos:definition
         "An activity constraint that defines a dependency between tasks."@en ,
-        "Restrição de atividade que define uma dependência entre tarefas."@pt-br .
+        "Restrição de atividade que define uma dependência entre tarefas."@pt-br , "Restricción de actividad que define una dependencia entre tareas."@es-ES .
 
 :FinishToFinishTaskConstraint rdf:type owl:Class ;
     rdfs:subClassOf :TaskConstraint , ilap:FF ;
     dcterms:identifier "finish_to_finish_task_constraint" ;
     rdfs:label "Finish-to-finish task constraint"@en ,
-        "Restrição tarefa término-término"@pt-br ;
+        "Restrição tarefa término-término"@pt-br , "Restricción tarea fin-fin"@es-ES ;
     skos:definition
         "A task dependency constraint in which the successor cannot finish before the predecessor finishes."@en ,
-        "Restrição entre tarefas na qual a sucessora não pode terminar antes do término da predecessora."@pt-br .
+        "Restrição entre tarefas na qual a sucessora não pode terminar antes do término da predecessora."@pt-br , "Restricción entre tareas en la que la sucesora no puede terminar antes del fin de la predecesora."@es-ES .
 
 :FinishToStartTaskConstraint rdf:type owl:Class ;
     rdfs:subClassOf :TaskConstraint , ilap:FS ;
     dcterms:identifier "finish_to_start_task_constraint" ;
     rdfs:label "Finish-to-start task constraint"@en ,
-        "Restrição tarefa término-início"@pt-br ;
+        "Restrição tarefa término-início"@pt-br , "Restricción tarea fin-inicio"@es-ES ;
     skos:definition
         "A task dependency constraint in which the successor cannot start before the predecessor finishes."@en ,
-        "Restrição entre tarefas na qual a sucessora não pode iniciar antes do término da predecessora."@pt-br .
+        "Restrição entre tarefas na qual a sucessora não pode iniciar antes do término da predecessora."@pt-br , "Restricción entre tareas en la que la sucesora no puede iniciar antes del fin de la predecesora."@es-ES .
 
 :StartToFinishTaskConstraint rdf:type owl:Class ;
     rdfs:subClassOf :TaskConstraint , ilap:SF ;
     dcterms:identifier "start_to_finish_task_constraint" ;
     rdfs:label "Start-to-finish task constraint"@en ,
-        "Restrição tarefa início-término"@pt-br ;
+        "Restrição tarefa início-término"@pt-br , "Restricción tarea inicio-fin"@es-ES ;
     skos:definition
         "A task dependency constraint in which the successor cannot finish before the predecessor starts."@en ,
-        "Restrição entre tarefas na qual a sucessora não pode terminar antes do início da predecessora."@pt-br .
+        "Restrição entre tarefas na qual a sucessora não pode terminar antes do início da predecessora."@pt-br , "Restricción entre tareas en la que la sucesora no puede terminar antes del inicio de la predecesora."@es-ES .
 
 :StartToStartTaskConstraint rdf:type owl:Class ;
     rdfs:subClassOf :TaskConstraint , ilap:SS ;
     dcterms:identifier "start_to_start_task_constraint" ;
     rdfs:label "Start-to-start task constraint"@en ,
-        "Restrição tarefa início-início"@pt-br ;
+        "Restrição tarefa início-início"@pt-br , "Restricción tarea inicio-inicio"@es-ES ;
     skos:definition
         "A task dependency constraint in which the successor cannot start before the predecessor starts."@en ,
-        "Restrição entre tarefas na qual a sucessora não pode iniciar antes do início da predecessora."@pt-br .
+        "Restrição entre tarefas na qual a sucessora não pode iniciar antes do início da predecessora."@pt-br , "Restricción entre tareas en la que la sucesora no puede iniciar antes del inicio de la predecesora."@es-ES .
 
 #################################################################
 # Data Properties
@@ -127,7 +127,7 @@
         "Inicio planificado"@es ;
     skos:definition
         "Date on which the action is planned to start."@en ,
-        "Data prevista para o início da ação."@pt-br .
+        "Data prevista para o início da ação."@pt-br , "Fecha prevista para el inicio de la acción."@es-ES .
 
 :plannedFinish rdf:type owl:DatatypeProperty ;
     rdfs:domain :Action ;
@@ -137,7 +137,7 @@
         "Fin planificado"@es ;
     skos:definition
         "Date on which the action is planned to finish."@en ,
-        "Data prevista para o término da ação."@pt-br .
+        "Data prevista para o término da ação."@pt-br , "Fecha prevista para el fin de la acción."@es-ES .
 
 :actualStart rdf:type owl:DatatypeProperty ;
     rdfs:domain :Action ;
@@ -147,7 +147,7 @@
         "Inicio real"@es ;
     skos:definition
         "Date on which the action actually started."@en ,
-        "Data em que a ação efetivamente começou."@pt-br .
+        "Data em que a ação efetivamente começou."@pt-br , "Fecha en que la acción efectivamente comenzó."@es-ES .
 
 :actualFinish rdf:type owl:DatatypeProperty ;
     rdfs:domain :Action ;
@@ -157,7 +157,7 @@
         "Fin real"@es ;
     skos:definition
         "Date on which the action actually finished."@en ,
-        "Data em que a ação efetivamente terminou."@pt-br .
+        "Data em que a ação efetivamente terminou."@pt-br , "Fecha en que la acción efectivamente terminó."@es-ES .
 
 :completionPercent rdf:type owl:DatatypeProperty ;
     rdfs:domain :Action ;
@@ -167,16 +167,16 @@
         "Porcentaje de finalización"@es ;
     skos:definition
         "Action completion percentage, from 0 to 100."@en ,
-        "Percentual de conclusão da ação, de 0 a 100."@pt-br .
+        "Percentual de conclusão da ação, de 0 a 100."@pt-br , "Porcentaje de finalización de la acción, de 0 a 100."@es-ES .
 
 :Step rdf:type owl:Class ;
     rdfs:subClassOf obdc:DataEntity , pplan:Step ;
     dcterms:identifier "step" ;
     rdfs:label "Step"@en ,
-        "Etapa"@pt-br ;
+        "Etapa"@pt-br , "Etapa"@es-ES ;
     skos:definition
         "A step that makes up a plan."@en ,
-        "Etapa que compõe um plano."@pt-br .
+        "Etapa que compõe um plano."@pt-br , "Etapa que forma parte de un plan."@es-ES .
 
 :Plan rdf:type owl:Class ;
     rdfs:subClassOf
@@ -184,7 +184,7 @@
         pplan:Plan ;
     dcterms:identifier "plan" ;
     rdfs:label "Plan"@en ,
-        "Plano"@pt-br .
+        "Plano"@pt-br , "Plan"@es-ES .
 
 #################################################################
 # Procedure execution strategies
@@ -193,7 +193,7 @@
 :ModelOfComputation rdf:type owl:Class ;
     rdfs:subClassOf pko:ProcedureType ;
     rdfs:label "Model of Computation"@en ,
-        "Modelo de computação"@pt-br ;
+        "Modelo de computação"@pt-br , "Modelo de computación"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/doc/mainVergil.htm> ;
     owl:oneOf (
         code:FiniteStateMachine
@@ -221,65 +221,65 @@
 :SynchronousDataflow rdf:type :ModelOfComputation ;
     dcterms:identifier "synchronous_dataflow" ;
     rdfs:label "Synchronous Dataflow"@en ,
-        "Fluxo de dados síncrono"@pt-br ;
+        "Fluxo de dados síncrono"@pt-br , "Flujo de datos síncrono"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/doc/codeDoc/ptolemy/domains/sdf/kernel/SDFDirector.html> ;
     skos:definition
         "A model with statically known token production and consumption rates and a statically determined schedule."@en ,
-        "Modelo com taxas de produção e consumo de tokens conhecidas estaticamente e escalonamento determinado estaticamente."@pt-br .
+        "Modelo com taxas de produção e consumo de tokens conhecidas estaticamente e escalonamento determinado estaticamente."@pt-br , "Modelo con tasas de producción y consumo de tokens conocidas estáticamente y planificación determinada estáticamente."@es-ES .
 
 :DynamicDataflow rdf:type :ModelOfComputation ;
     dcterms:identifier "dynamic_dataflow" ;
     rdfs:label "Dynamic Dataflow"@en ,
-        "Fluxo de dados dinâmico"@pt-br ;
+        "Fluxo de dados dinâmico"@pt-br , "Flujo de datos dinámico"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/ptolemy/domains/ddf/doc/main.htm> ;
     skos:definition
         "A model in which actors fire according to data-dependent firing rules."@en ,
-        "Modelo no qual os atores executam conforme regras de disparo dependentes dos dados."@pt-br .
+        "Modelo no qual os atores executam conforme regras de disparo dependentes dos dados."@pt-br , "Modelo en el que los actores se ejecutan según reglas de disparo que dependen de los datos."@es-ES .
 
 :DiscreteEvent rdf:type :ModelOfComputation ;
     dcterms:identifier "discrete_event" ;
     rdfs:label "Discrete Event"@en ,
-        "Evento discreto"@pt-br ;
+        "Evento discreto"@pt-br , "Evento discreto"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/ptolemy/domains/de/doc/main.htm> ;
     skos:definition
         "A model in which computation proceeds through events tagged with discrete points in model time."@en ,
-        "Modelo no qual a computação avança por eventos associados a instantes discretos do tempo do modelo."@pt-br .
+        "Modelo no qual a computação avança por eventos associados a instantes discretos do tempo do modelo."@pt-br , "Modelo en el que la computación avanza por eventos asociados a instantes discretos del tiempo del modelo."@es-ES .
 
 :ProcessNetworks rdf:type :ModelOfComputation ;
     dcterms:identifier "process_networks" ;
     rdfs:label "Process Networks"@en ,
-        "Redes de processos"@pt-br ;
+        "Redes de processos"@pt-br , "Redes de procesos"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/publications/papers/99/HMAD/html/pn.html> ;
     skos:definition
         "A model of concurrent processes communicating asynchronously through FIFO channels."@en ,
-        "Modelo de processos concorrentes que se comunicam assincronamente por canais FIFO."@pt-br .
+        "Modelo de processos concorrentes que se comunicam assincronamente por canais FIFO."@pt-br , "Modelo de procesos concurrentes que se comunican de forma asíncrona por canales FIFO."@es-ES .
 
 :SynchronousReactive rdf:type :ModelOfComputation ;
     dcterms:identifier "synchronous_reactive" ;
     rdfs:label "Synchronous Reactive"@en ,
-        "Síncrono reativo"@pt-br ;
+        "Síncrono reativo"@pt-br , "Síncrono reactivo"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/ptolemy/domains/sr/doc/main.htm> ;
     skos:definition
         "A model in which components react synchronously at logical instants."@en ,
-        "Modelo no qual os componentes reagem sincronicamente em instantes lógicos."@pt-br .
+        "Modelo no qual os componentes reagem sincronicamente em instantes lógicos."@pt-br , "Modelo en el que los componentes reaccionan de forma síncrona en instantes lógicos."@es-ES .
 
 :ContinuousTime rdf:type :ModelOfComputation ;
     dcterms:identifier "continuous_time" ;
     rdfs:label "Continuous Time"@en ,
-        "Tempo contínuo"@pt-br ;
+        "Tempo contínuo"@pt-br , "Tiempo continuo"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/ptolemy/domains/continuous/doc/main.htm> ;
     skos:definition
         "A model in which continuous dynamics evolve over model time."@en ,
-        "Modelo no qual dinâmicas contínuas evoluem ao longo do tempo do modelo."@pt-br .
+        "Modelo no qual dinâmicas contínuas evoluem ao longo do tempo do modelo."@pt-br , "Modelo en el que dinámicas continuas evolucionan a lo largo del tiempo del modelo."@es-ES .
 
 :Rendezvous rdf:type :ModelOfComputation ;
     dcterms:identifier "rendezvous" ;
     rdfs:label "Rendezvous"@en ,
-        "Rendezvous"@pt-br ;
+        "Rendezvous"@pt-br , "Rendezvous"@es-ES ;
     dcterms:source <https://ptolemy.berkeley.edu/ptolemyII/ptII11.0/ptII11.0.1/ptolemy/domains/rendezvous/doc/main.htm> ;
     skos:definition
         "A model of concurrent processes communicating by synchronized message transfers."@en ,
-        "Modelo de processos concorrentes que se comunicam por transferências sincronizadas de mensagens."@pt-br .
+        "Modelo de processos concorrentes que se comunicam por transferências sincronizadas de mensagens."@pt-br , "Modelo de procesos concurrentes que se comunican por transferencias sincronizadas de mensajes."@es-ES .
 
 #################################################################
 # Object Properties
@@ -289,10 +289,10 @@
     rdfs:domain :Goal ;
     rdfs:range :Plan ;
     rdfs:label "Has plan"@en ,
-        "Tem plano"@pt-br ;
+        "Tem plano"@pt-br , "Tiene plan"@es-ES ;
     skos:definition
         "Links a goal to a plan intended to achieve it. Multiple plans can address the same goal."@en ,
-        "Relaciona um objetivo a um plano destinado a alcançá-lo. Vários planos podem atender ao mesmo objetivo."@pt-br .
+        "Relaciona um objetivo a um plano destinado a alcançá-lo. Vários planos podem atender ao mesmo objetivo."@pt-br , "Relaciona un objetivo con un plan destinado a alcanzarlo. Varios planes pueden atender el mismo objetivo."@es-ES .
 
 :hasStep rdf:type owl:ObjectProperty ;
     owl:inverseOf pplan:isStepOfPlan ;
@@ -303,7 +303,7 @@
         "Tiene etapa"@es ;
     skos:definition
         "Links a plan to a step belonging to it, as the inverse of pplan:isStepOfPlan."@en ,
-        "Relaciona um plano a uma etapa que lhe pertence, como inversa de pplan:isStepOfPlan."@pt-br .
+        "Relaciona um plano a uma etapa que lhe pertence, como inversa de pplan:isStepOfPlan."@pt-br , "Relaciona un plan con una etapa que le pertenece, como inversa de pplan:isStepOfPlan."@es-ES .
 
 :canBeRealizedBy rdf:type owl:ObjectProperty ;
     rdfs:domain :Step ;
@@ -317,10 +317,10 @@
         )
     ] ;
     rdfs:label "Can be realized by"@en ,
-        "Pode ser realizada por"@pt-br ;
+        "Pode ser realizada por"@pt-br , "Puede ser realizada por"@es-ES ;
     skos:definition
         "Links a step to an alternative means of realizing it. Each linked capability, procedure or reusable human task is a candidate for execution to produce the step's outputs."@en ,
-        "Relaciona uma etapa a uma forma alternativa de realizá-la. Cada capacidade, procedimento ou tarefa humana reutilizável associada é uma opção de execução para produzir as saídas da etapa."@pt-br .
+        "Relaciona uma etapa a uma forma alternativa de realizá-la. Cada capacidade, procedimento ou tarefa humana reutilizável associada é uma opção de execução para produzir as saídas da etapa."@pt-br , "Relaciona una etapa con una forma alternativa de realizarla. Cada capacidad, procedimiento o tarea humana reutilizable asociada es una opción de ejecución para producir las salidas de la etapa."@es-ES .
 
 #################################################################
 # Variables and requirements of procedure steps
@@ -329,142 +329,142 @@
 :hasRequiredInputVar rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf pplan:hasInputVar ;
     rdfs:label "Has required input variable"@en ,
-        "Tem variável de entrada obrigatória"@pt-br ;
+        "Tem variável de entrada obrigatória"@pt-br , "Tiene variable de entrada obligatoria"@es-ES ;
     skos:definition
         "Links a step to a variable it reads and that must hold at least one value for the step to start."@en ,
-        "Relaciona uma etapa a uma variável que ela lê e que precisa ter pelo menos um valor para a etapa começar."@pt-br .
+        "Relaciona uma etapa a uma variável que ela lê e que precisa ter pelo menos um valor para a etapa começar."@pt-br , "Relaciona una etapa con una variable que lee y que debe tener al menos un valor para que la etapa comience."@es-ES .
 
 :hasOptionalInputVar rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf pplan:hasInputVar ;
     rdfs:label "Has optional input variable"@en ,
-        "Tem variável de entrada opcional"@pt-br ;
+        "Tem variável de entrada opcional"@pt-br , "Tiene variable de entrada opcional"@es-ES ;
     skos:definition
         "Links a step to a variable it reads when the variable holds a value, and that may hold none."@en ,
-        "Relaciona uma etapa a uma variável que ela lê quando a variável tem valor, e que pode não ter nenhum."@pt-br .
+        "Relaciona uma etapa a uma variável que ela lê quando a variável tem valor, e que pode não ter nenhum."@pt-br , "Relaciona una etapa con una variable que lee cuando la variable tiene valor, y que puede no tener ninguno."@es-ES .
 
 :hasRequiredOutputVar rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf pplan:hasOutputVar ;
     rdfs:label "Has required output variable"@en ,
-        "Tem variável de saída obrigatória"@pt-br ;
+        "Tem variável de saída obrigatória"@pt-br , "Tiene variable de salida obligatoria"@es-ES ;
     skos:definition
         "Links a step to a variable it produces and that must hold at least one value for the step to complete."@en ,
-        "Relaciona uma etapa a uma variável que ela produz e que precisa ter pelo menos um valor para a etapa terminar."@pt-br .
+        "Relaciona uma etapa a uma variável que ela produz e que precisa ter pelo menos um valor para a etapa terminar."@pt-br , "Relaciona una etapa con una variable que produce y que debe tener al menos un valor para que la etapa termine."@es-ES .
 
 :hasOptionalOutputVar rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf pplan:hasOutputVar ;
     rdfs:label "Has optional output variable"@en ,
-        "Tem variável de saída opcional"@pt-br ;
+        "Tem variável de saída opcional"@pt-br , "Tiene variable de salida opcional"@es-ES ;
     skos:definition
         "Links a step to a variable it produces and that may hold no value when the step completes. A requirement of a transition tells the outcomes apart."@en ,
-        "Relaciona uma etapa a uma variável que ela produz e que pode ficar sem valor quando a etapa termina. Um requisito de uma transição distingue os resultados."@pt-br .
+        "Relaciona uma etapa a uma variável que ela produz e que pode ficar sem valor quando a etapa termina. Um requisito de uma transição distingue os resultados."@pt-br , "Relaciona una etapa con una variable que produce y que puede quedar sin valor cuando la etapa termina. Un requisito de una transición distingue los resultados."@es-ES .
 
 :valueType rdf:type owl:ObjectProperty ;
     rdfs:domain pplan:Variable ;
     rdfs:range rdfs:Class ;
     rdfs:label "Value type"@en ,
-        "Tipo do valor"@pt-br ;
+        "Tipo do valor"@pt-br , "Tipo del valor"@es-ES ;
     skos:definition
         "The class or datatype of the values of a variable."@en ,
-        "A classe ou o tipo de dado dos valores de uma variável."@pt-br .
+        "A classe ou o tipo de dado dos valores de uma variável."@pt-br , "La clase o el tipo de dato de los valores de una variable."@es-ES .
 
 :onVariable rdf:type owl:ObjectProperty ;
     rdfs:domain pko:Requirement ;
     rdfs:range pplan:Variable ;
     rdfs:label "On variable"@en ,
-        "Sobre a variável"@pt-br ;
+        "Sobre a variável"@pt-br , "Sobre la variable"@es-ES ;
     skos:definition
         "The variable whose values a requirement evaluates."@en ,
-        "A variável cujos valores um requisito avalia."@pt-br .
+        "A variável cujos valores um requisito avalia."@pt-br , "La variable cuyos valores evalúa un requisito."@es-ES .
 
 :minValues rdf:type owl:DatatypeProperty ;
     rdfs:domain pko:Requirement ;
     rdfs:range xsd:nonNegativeInteger ;
     rdfs:label "Minimum number of values"@en ,
-        "Número mínimo de valores"@pt-br ;
+        "Número mínimo de valores"@pt-br , "Número mínimo de valores"@es-ES ;
     skos:definition
         "A requirement holds only if its variable has at least this many values. It has the meaning of sh:minCount."@en ,
-        "Um requisito só é satisfeito se sua variável tem pelo menos esta quantidade de valores. Tem o significado de sh:minCount."@pt-br .
+        "Um requisito só é satisfeito se sua variável tem pelo menos esta quantidade de valores. Tem o significado de sh:minCount."@pt-br , "Un requisito solo se cumple si su variable tiene al menos esta cantidad de valores. Tiene el significado de sh:minCount."@es-ES .
 
 :maxValues rdf:type owl:DatatypeProperty ;
     rdfs:domain pko:Requirement ;
     rdfs:range xsd:nonNegativeInteger ;
     rdfs:label "Maximum number of values"@en ,
-        "Número máximo de valores"@pt-br ;
+        "Número máximo de valores"@pt-br , "Número máximo de valores"@es-ES ;
     skos:definition
         "A requirement holds only if its variable has at most this many values. It has the meaning of sh:maxCount."@en ,
-        "Um requisito só é satisfeito se sua variável tem no máximo esta quantidade de valores. Tem o significado de sh:maxCount."@pt-br .
+        "Um requisito só é satisfeito se sua variável tem no máximo esta quantidade de valores. Tem o significado de sh:maxCount."@pt-br , "Un requisito solo se cumple si su variable tiene como máximo esta cantidad de valores. Tiene el significado de sh:maxCount."@es-ES .
 
 :requiredValue rdf:type owl:DatatypeProperty ;
     rdfs:domain pko:Requirement ;
     rdfs:range rdfs:Literal ;
     rdfs:label "Required value"@en ,
-        "Valor exigido"@pt-br ;
+        "Valor exigido"@pt-br , "Valor exigido"@es-ES ;
     skos:definition
         "A requirement holds only if its variable has this value among its values. It has the meaning of sh:hasValue. A requirement with more than one condition holds when all of them do."@en ,
-        "Um requisito só é satisfeito se sua variável tem este valor entre seus valores. Tem o significado de sh:hasValue. Um requisito com mais de uma condição é satisfeito quando todas o são."@pt-br .
+        "Um requisito só é satisfeito se sua variável tem este valor entre seus valores. Tem o significado de sh:hasValue. Um requisito com mais de uma condição é satisfeito quando todas o são."@pt-br , "Un requisito solo se cumple si su variable tiene este valor entre sus valores. Tiene el significado de sh:hasValue. Un requisito con más de una condición se cumple cuando todas se cumplen."@es-ES .
 
 :dependsOn rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf ilap:hasConstraint ;
     rdfs:domain :Task ;
     rdfs:range :TaskConstraint ;
     rdfs:label "Depends on"@en ,
-        "Depende de"@pt-br ;
+        "Depende de"@pt-br , "Depende de"@es-ES ;
     skos:definition
         "Links a dependent task to an activity constraint defining its dependency on another task."@en ,
-        "Relaciona uma tarefa dependente a uma restrição de atividade que define sua dependência de outra tarefa."@pt-br .
+        "Relaciona uma tarefa dependente a uma restrição de atividade que define sua dependência de outra tarefa."@pt-br , "Relaciona una tarea dependiente con una restricción de actividad que define su dependencia de otra tarea."@es-ES .
 
 :predecessorTask rdf:type owl:ObjectProperty ;
     rdfs:domain :TaskConstraint ;
     rdfs:range :Task ;
     rdfs:label "Predecessor task"@en ,
-        "Tarefa predecessora"@pt-br ;
+        "Tarefa predecessora"@pt-br , "Tarea predecesora"@es-ES ;
     skos:definition
         "Identifies the predecessor task referenced by a task dependency constraint."@en ,
-        "Identifica a tarefa predecessora referenciada por uma restrição de dependência entre tarefas."@pt-br .
+        "Identifica a tarefa predecessora referenciada por uma restrição de dependência entre tarefas."@pt-br , "Identifica la tarea predecesora referenciada por una restricción de dependencia entre tareas."@es-ES .
 
 :dependsOnFinishToFinish rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :dependsOn ;
     rdfs:range :FinishToFinishTaskConstraint ;
     rdfs:comment "Based on RFC 9253, Section 4 (RELTYPE=FINISHTOFINISH): https://www.rfc-editor.org/rfc/rfc9253.html#section-4. Links the successor task to a FinishToFinishTaskConstraint instance; the constraint refers to its predecessor via predecessorTask."@en ,
-        "Baseada na RFC 9253, seção 4 (RELTYPE=FINISHTOFINISH). Relaciona a tarefa sucessora a uma instância de FinishToFinishTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br ;
+        "Baseada na RFC 9253, seção 4 (RELTYPE=FINISHTOFINISH). Relaciona a tarefa sucessora a uma instância de FinishToFinishTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br , "Basada en la RFC 9253, sección 4 (RELTYPE=FINISHTOFINISH). Relaciona la tarea sucesora con una instancia de FinishToFinishTaskConstraint; la restricción referencia a la predecesora por predecessorTask."@es-ES ;
     rdfs:label "Depends on (finish-to-finish)"@en ,
-        "Depende de (término-término)"@pt-br ;
+        "Depende de (término-término)"@pt-br , "Depende de (fin-fin)"@es-ES ;
     skos:definition
         "The dependent task cannot finish before the predecessor task finishes."@en ,
-        "A tarefa dependente não pode terminar antes do término da tarefa predecessora."@pt-br .
+        "A tarefa dependente não pode terminar antes do término da tarefa predecessora."@pt-br , "La tarea dependiente no puede terminar antes del fin de la tarea predecesora."@es-ES .
 
 :dependsOnFinishToStart rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :dependsOn ;
     rdfs:range :FinishToStartTaskConstraint ;
     rdfs:comment "Based on RFC 9253, Section 4 (RELTYPE=FINISHTOSTART): https://www.rfc-editor.org/rfc/rfc9253.html#section-4. Links the successor task to a FinishToStartTaskConstraint instance; the constraint refers to its predecessor via predecessorTask."@en ,
-        "Baseada na RFC 9253, seção 4 (RELTYPE=FINISHTOSTART). Relaciona a tarefa sucessora a uma instância de FinishToStartTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br ;
+        "Baseada na RFC 9253, seção 4 (RELTYPE=FINISHTOSTART). Relaciona a tarefa sucessora a uma instância de FinishToStartTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br , "Basada en la RFC 9253, sección 4 (RELTYPE=FINISHTOSTART). Relaciona la tarea sucesora con una instancia de FinishToStartTaskConstraint; la restricción referencia a la predecesora por predecessorTask."@es-ES ;
     rdfs:label "Depends on (finish-to-start)"@en ,
-        "Depende de (término-início)"@pt-br ;
+        "Depende de (término-início)"@pt-br , "Depende de (fin-inicio)"@es-ES ;
     skos:definition
         "The dependent task cannot start before the predecessor task finishes."@en ,
-        "A tarefa dependente não pode iniciar antes do término da tarefa predecessora."@pt-br .
+        "A tarefa dependente não pode iniciar antes do término da tarefa predecessora."@pt-br , "La tarea dependiente no puede iniciar antes del fin de la tarea predecesora."@es-ES .
 
 :dependsOnStartToFinish rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :dependsOn ;
     rdfs:range :StartToFinishTaskConstraint ;
     rdfs:comment "Based on RFC 9253, Section 4 (RELTYPE=STARTTOFINISH): https://www.rfc-editor.org/rfc/rfc9253.html#section-4. Links the successor task to a StartToFinishTaskConstraint instance; the constraint refers to its predecessor via predecessorTask."@en ,
-        "Baseada na RFC 9253, seção 4 (RELTYPE=STARTTOFINISH). Relaciona a tarefa sucessora a uma instância de StartToFinishTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br ;
+        "Baseada na RFC 9253, seção 4 (RELTYPE=STARTTOFINISH). Relaciona a tarefa sucessora a uma instância de StartToFinishTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br , "Basada en la RFC 9253, sección 4 (RELTYPE=STARTTOFINISH). Relaciona la tarea sucesora con una instancia de StartToFinishTaskConstraint; la restricción referencia a la predecesora por predecessorTask."@es-ES ;
     rdfs:label "Depends on (start-to-finish)"@en ,
-        "Depende de (início-término)"@pt-br ;
+        "Depende de (início-término)"@pt-br , "Depende de (inicio-fin)"@es-ES ;
     skos:definition
         "The dependent task cannot finish before the predecessor task starts."@en ,
-        "A tarefa dependente não pode terminar antes do início da tarefa predecessora."@pt-br .
+        "A tarefa dependente não pode terminar antes do início da tarefa predecessora."@pt-br , "La tarea dependiente no puede terminar antes del inicio de la tarea predecesora."@es-ES .
 
 :dependsOnStartToStart rdf:type owl:ObjectProperty ;
     rdfs:subPropertyOf :dependsOn ;
     rdfs:range :StartToStartTaskConstraint ;
     rdfs:comment "Based on RFC 9253, Section 4 (RELTYPE=STARTTOSTART): https://www.rfc-editor.org/rfc/rfc9253.html#section-4. Links the successor task to a StartToStartTaskConstraint instance; the constraint refers to its predecessor via predecessorTask."@en ,
-        "Baseada na RFC 9253, seção 4 (RELTYPE=STARTTOSTART). Relaciona a tarefa sucessora a uma instância de StartToStartTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br ;
+        "Baseada na RFC 9253, seção 4 (RELTYPE=STARTTOSTART). Relaciona a tarefa sucessora a uma instância de StartToStartTaskConstraint; a restrição referencia a predecessora por predecessorTask."@pt-br , "Basada en la RFC 9253, sección 4 (RELTYPE=STARTTOSTART). Relaciona la tarea sucesora con una instancia de StartToStartTaskConstraint; la restricción referencia a la predecesora por predecessorTask."@es-ES ;
     rdfs:label "Depends on (start-to-start)"@en ,
-        "Depende de (início-início)"@pt-br ;
+        "Depende de (início-início)"@pt-br , "Depende de (inicio-inicio)"@es-ES ;
     skos:definition
         "The dependent task cannot start before the predecessor task starts."@en ,
-        "A tarefa dependente não pode iniciar antes do início da tarefa predecessora."@pt-br .
+        "A tarefa dependente não pode iniciar antes do início da tarefa predecessora."@pt-br , "La tarea dependiente no puede iniciar antes del inicio de la tarea predecesora."@es-ES .
 
 #################################################################
 #    Classes
@@ -475,7 +475,7 @@
     rdfs:subClassOf obdc:DataEntity ;
     dcterms:identifier "work_stream" ;
     rdfs:label "Work Stream"@en ,
-        "Frente de trabalho"@pt-BR ;
+        "Frente de trabalho"@pt-BR , "Frente de trabajo"@es-ES ;
     rdfs:comment "Coherent scope of coordinated work within a project."@en ;
     schema:description "Project work scope that may be organized and managed through one or more project management frameworks. 5W2H is one supported framework."@en .
 
@@ -487,49 +487,49 @@
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "what"@en ,
-        "o que"@pt-BR ;
+        "o que"@pt-BR , "qué"@es-ES ;
     schema:description "Scope or work content associated with the 5W2H."@en .
 
 :why rdf:type owl:ObjectProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "why"@en ,
-        "por que"@pt-BR ;
+        "por que"@pt-BR , "por qué"@es-ES ;
     schema:description "Purpose, need, or justification associated with the 5W2H."@en .
 
 :who rdf:type owl:ObjectProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "who"@en ,
-        "quem"@pt-BR ;
+        "quem"@pt-BR , "quién"@es-ES ;
     schema:description "Person, organization, team, role, or other data entity involved in the WorkStream."@en .
 
 :where rdf:type owl:ObjectProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "where"@en ,
-        "onde"@pt-BR ;
+        "onde"@pt-BR , "dónde"@es-ES ;
     schema:description "Place, facility, building, storey, zone, or other spatial data entity associated with the 5W2H."@en .
 
 :when rdf:type owl:ObjectProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "when"@en ,
-        "quando"@pt-BR ;
+        "quando"@pt-BR , "cuándo"@es-ES ;
     schema:description "Temporal context, milestone, period, schedule, or other data entity associated with the 5W2H."@en .
 
 :how rdf:type owl:ObjectProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "how"@en ,
-        "como"@pt-BR ;
+        "como"@pt-BR , "cómo"@es-ES ;
     schema:description "Method, procedure, execution strategy, or other data entity describing how the work is performed."@en .
 
 :howMuch rdf:type owl:ObjectProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range obdc:DataEntity ;
     rdfs:label "how much"@en ,
-        "quanto"@pt-BR ;
+        "quanto"@pt-BR , "cuánto"@es-ES ;
     schema:description "Cost, quantity, effort, or other magnitude represented by a data entity associated with the 5W2H."@en .
 
 #################################################################
@@ -540,49 +540,49 @@
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "what (text)"@en ,
-        "o que (texto)"@pt-BR ;
+        "o que (texto)"@pt-BR , "qué (texto)"@es-ES ;
     schema:description "Free text that answers what in the 5W2H, beside the entities that also answer it."@en .
 
 :whyText rdf:type owl:DatatypeProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "why (text)"@en ,
-        "por que (texto)"@pt-BR ;
+        "por que (texto)"@pt-BR , "por qué (texto)"@es-ES ;
     schema:description "Free text that answers why in the 5W2H, beside the entities that also answer it."@en .
 
 :whoText rdf:type owl:DatatypeProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "who (text)"@en ,
-        "quem (texto)"@pt-BR ;
+        "quem (texto)"@pt-BR , "quién (texto)"@es-ES ;
     schema:description "Free text that answers who in the 5W2H, beside the entities that also answer it."@en .
 
 :whereText rdf:type owl:DatatypeProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "where (text)"@en ,
-        "onde (texto)"@pt-BR ;
+        "onde (texto)"@pt-BR , "dónde (texto)"@es-ES ;
     schema:description "Free text that answers where in the 5W2H, beside the entities that also answer it."@en .
 
 :whenText rdf:type owl:DatatypeProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "when (text)"@en ,
-        "quando (texto)"@pt-BR ;
+        "quando (texto)"@pt-BR , "cuándo (texto)"@es-ES ;
     schema:description "Free text that answers when in the 5W2H, beside the entities that also answer it."@en .
 
 :howText rdf:type owl:DatatypeProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "how (text)"@en ,
-        "como (texto)"@pt-BR ;
+        "como (texto)"@pt-BR , "cómo (texto)"@es-ES ;
     schema:description "Free text that answers how in the 5W2H, beside the entities that also answer it."@en .
 
 :howMuchText rdf:type owl:DatatypeProperty ;
     rdfs:domain :FiveWTwoH ;
     rdfs:range xsd:string ;
     rdfs:label "how much (text)"@en ,
-        "quanto (texto)"@pt-BR ;
+        "quanto (texto)"@pt-BR , "cuánto (texto)"@es-ES ;
     schema:description "Free text that answers how much in the 5W2H, beside the entities that also answer it."@en .
 
 #################################################################
@@ -594,8 +594,8 @@
         obdc:ProjectManagementFramework ;
     dcterms:identifier "5w2h" ;
     skos:prefLabel "5W2H"@en ,
-        "5W2H"@pt-BR ;
+        "5W2H"@pt-BR , "5W2H"@es-ES ;
     rdfs:label "5W2H"@en ,
-        "5W2H"@pt-BR ;
+        "5W2H"@pt-BR , "5W2H"@es-ES ;
     schema:identifier "5w2h" ;
     schema:description "Project management framework that structures a work scope through What, Why, Who, Where, When, How, and How Much dimensions."@en .

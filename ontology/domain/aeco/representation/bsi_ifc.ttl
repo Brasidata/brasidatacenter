@@ -305,6 +305,11 @@
         ] ,
         [
             rdf:type owl:Restriction ;
+            owl:onProperty aeco:matchesUndefinedPredefinedType ;
+            owl:hasValue true
+        ] ,
+        [
+            rdf:type owl:Restriction ;
             owl:onProperty ifc4owl:predefinedType_IfcBeam ;
             owl:hasValue ifc4owl:BEAM
         ] .
@@ -710,6 +715,11 @@
         ] ,
         [
             rdf:type owl:Restriction ;
+            owl:onProperty aeco:matchesUndefinedPredefinedType ;
+            owl:hasValue true
+        ] ,
+        [
+            rdf:type owl:Restriction ;
             owl:onProperty ifc4owl:predefinedType_IfcColumn ;
             owl:hasValue ifc4owl:COLUMN
         ] .
@@ -1048,6 +1058,11 @@
         ] ,
         [
             rdf:type owl:Restriction ;
+            owl:onProperty aeco:matchesUndefinedPredefinedType ;
+            owl:hasValue true
+        ] ,
+        [
+            rdf:type owl:Restriction ;
             owl:onProperty ifc4owl:predefinedType_IfcDoor ;
             owl:hasValue ifc4owl:DOOR
         ] ,
@@ -1068,6 +1083,21 @@
 # Sapata de Concreto (Concrete Pad Footing)
 # -----------------------------------------------------------------------------
 
+
+
+:FireDoorIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcDoor ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:PortaCortaFogo
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:requiresIfcProperty ;
+            owl:hasValue "Pset_DoorCommon.FireRating"
+        ] .
 
 
 :DoorFrameArchitraveIfcBinding rdf:type owl:Class ;
@@ -4028,6 +4058,11 @@
         ] ,
         [
             rdf:type owl:Restriction ;
+            owl:onProperty aeco:matchesUndefinedPredefinedType ;
+            owl:hasValue true
+        ] ,
+        [
+            rdf:type owl:Restriction ;
             owl:onProperty ifc4owl:predefinedType_IfcWindow ;
             owl:hasValue ifc4owl:WINDOW
         ] ,
@@ -4361,3 +4396,126 @@
     rdf:type dcterms:BibliographicResource ;
     dcterms:title "IfcRailing — IFC4 documentation"@en ;
     dcterms:publisher <https://www.buildingsmart.org/> .
+
+:EvaporadoraIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcEvaporator ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Evaporadora
+        ] .
+
+:VentiladorIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcFan ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Ventilador
+        ] .
+
+:DifusorDeArIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcAirTerminal ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:DifusorDeAr
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcAirTerminal ;
+            owl:hasValue ifc4owl:DIFFUSER
+        ] .
+
+:GrelhaDeArIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcAirTerminal ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:GrelhaDeAr
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcAirTerminal ;
+            owl:hasValue ifc4owl:GRILLE
+        ] .
+
+:DutoDeArIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcDuctSegment ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:DutoDeAr
+        ] .
+
+:ChillerIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcChiller ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Chiller
+        ] .
+
+:TorreDeResfriamentoIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcCoolingTower ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:TorreDeResfriamento
+        ] .
+
+:CompressorIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcCompressor ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Compressor
+        ] .
+
+:OutletIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcOutlet ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Tomada
+        ] .
+
+:LampIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcLamp ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Lampada
+        ] .
+
+:ChairIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcFurniture ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Cadeira
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcFurniture ;
+            owl:hasValue ifc4owl:CHAIR
+        ] .
+
+:ElbowIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcPipeFitting ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Joelho
+        ] .

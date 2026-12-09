@@ -32,6 +32,9 @@
     facade:isCommentable true ;
     schema:identifier "day" ;
     schema:name "Day"@en , "Dia"@pt-br , "Día"@es ;
+    schema:alternateName "Days"@en ;
+    schema:alternateName "Dias"@pt-br ;
+    schema:alternateName "Días"@es ;
     facade:isFacadeOf calendar:Day ;
     facade:hasFacadeField :GlobalIdField , :DateField , :RelatedDocumentsField ,
         reference:RelatedEntitiesField , socialfacade:TagsField .

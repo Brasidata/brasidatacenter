@@ -32,6 +32,9 @@
     schema:name "Job"@en ,
         "Job"@pt-br ,
         "Job"@es ;
+    schema:alternateName "Jobs"@en ;
+    schema:alternateName "Jobs"@pt-br ;
+    schema:alternateName "Jobs"@es ;
     facade:isFacadeOf obdc:Job ;
     facade:hasFacadeField
         :GlobalIdField ,
@@ -59,6 +62,7 @@
 
 :TitleField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
     schema:identifier "title" ;
     schema:name "Title"@en ,
         "Título"@pt-br ,
@@ -72,6 +76,7 @@
 
 :DescriptionField
     rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
     schema:identifier "description" ;
     schema:name "Description"@en ,
         "Descrição"@pt-br ,
