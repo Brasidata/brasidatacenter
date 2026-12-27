@@ -1,0 +1,111 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/individual/typification.ttl#> .
+@prefix typ: <http://datacenter.app.br/ontology/tool/ontobdc/core/typification.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+
+<http://datacenter.app.br/ontology/tool/ontobdc/individual/typification.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports <http://datacenter.app.br/ontology/tool/ontobdc/core/typification.ttl> ;
+    rdfs:label "OntoBDC File Typification Individuals"@en , "Indivíduos da tipificação de arquivos do OntoBDC"@pt-br ;
+    dcterms:description
+        "The file extensions OntoBDC types, each with its artifact type."@en ,
+        "As extensões de arquivo que o OntoBDC tipifica, cada uma com seu tipo de artefato."@pt-br .
+
+:EngineeringDrawing rdf:type typ:ArtifactType ;
+    schema:identifier "engineering-drawing" ;
+    rdfs:label "Engineering drawing"@en , "Desenho de engenharia"@pt-br .
+
+:format_dwg rdf:type typ:FileFormat ;
+    schema:identifier "dwg" ;
+    typ:isTypeOf :EngineeringDrawing .
+
+:format_dxf rdf:type typ:FileFormat ;
+    schema:identifier "dxf" ;
+    typ:isTypeOf :EngineeringDrawing .
+
+:IfcModel rdf:type typ:ArtifactType ;
+    schema:identifier "ifc-model" ;
+    rdfs:label "IFC model"@en , "Modelo IFC"@pt-br .
+
+:format_ifc rdf:type typ:FileFormat ;
+    schema:identifier "ifc" ;
+    typ:isTypeOf :IfcModel .
+
+:BimModel rdf:type typ:ArtifactType ;
+    schema:identifier "bim-model" ;
+    rdfs:label "BIM model"@en , "Modelo BIM"@pt-br .
+
+:format_rvt rdf:type typ:FileFormat ;
+    schema:identifier "rvt" ;
+    typ:isTypeOf :BimModel .
+
+:ThreeDimensionalModel rdf:type typ:ArtifactType ;
+    schema:identifier "3d-model" ;
+    rdfs:label "3D model"@en , "Modelo 3D"@pt-br .
+
+:format_skp rdf:type typ:FileFormat ;
+    schema:identifier "skp" ;
+    typ:isTypeOf :ThreeDimensionalModel .
+
+:Document rdf:type typ:ArtifactType ;
+    schema:identifier "document" ;
+    rdfs:label "Document"@en , "Documento"@pt-br .
+
+:format_pdf rdf:type typ:FileFormat ;
+    schema:identifier "pdf" ;
+    typ:isTypeOf :Document .
+
+:format_doc rdf:type typ:FileFormat ;
+    schema:identifier "doc" ;
+    typ:isTypeOf :Document .
+
+:format_docx rdf:type typ:FileFormat ;
+    schema:identifier "docx" ;
+    typ:isTypeOf :Document .
+
+:format_odt rdf:type typ:FileFormat ;
+    schema:identifier "odt" ;
+    typ:isTypeOf :Document .
+
+:Spreadsheet rdf:type typ:ArtifactType ;
+    schema:identifier "spreadsheet" ;
+    rdfs:label "Spreadsheet"@en , "Planilha"@pt-br .
+
+:format_xls rdf:type typ:FileFormat ;
+    schema:identifier "xls" ;
+    typ:isTypeOf :Spreadsheet .
+
+:format_xlsx rdf:type typ:FileFormat ;
+    schema:identifier "xlsx" ;
+    typ:isTypeOf :Spreadsheet .
+
+:format_csv rdf:type typ:FileFormat ;
+    schema:identifier "csv" ;
+    typ:isTypeOf :Spreadsheet .
+
+:Image rdf:type typ:ArtifactType ;
+    schema:identifier "image" ;
+    rdfs:label "Image"@en , "Imagem"@pt-br .
+
+:format_jpg rdf:type typ:FileFormat ;
+    schema:identifier "jpg" ;
+    typ:isTypeOf :Image .
+
+:format_jpeg rdf:type typ:FileFormat ;
+    schema:identifier "jpeg" ;
+    typ:isTypeOf :Image .
+
+:format_png rdf:type typ:FileFormat ;
+    schema:identifier "png" ;
+    typ:isTypeOf :Image .
+
+:format_tif rdf:type typ:FileFormat ;
+    schema:identifier "tif" ;
+    typ:isTypeOf :Image .
+
+:format_tiff rdf:type typ:FileFormat ;
+    schema:identifier "tiff" ;
+    typ:isTypeOf :Image .

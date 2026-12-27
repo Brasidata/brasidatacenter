@@ -1,0 +1,652 @@
+@prefix : <http://datacenter.app.br/ontology/domain/finance/taxonomy/type.ttl#> .
+@prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/finance/taxonomy/type.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "Finance Types"@en ,
+        "Tipos de Finanças"@pt-br ,
+        "Tipos de Finanzas"@es .
+
+#################################################################
+# Classes
+#################################################################
+
+:Account rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:FinancialProduct ;
+    dcterms:identifier "account" ;
+    rdfs:label "Account"@en ,
+        "Conta"@pt-br ,
+        "Cuenta"@es ;
+    skos:definition "Where money sits or flows. Its current balance is computed from the initial balance plus the settled transactions of the account."@en ,
+        "Onde o dinheiro fica ou circula. O saldo atual é calculado a partir do saldo inicial mais as transações liquidadas da conta."@pt-br ,
+        "Donde el dinero está o circula. El saldo actual se calcula a partir del saldo inicial más las transacciones liquidadas de la cuenta."@es .
+
+:CostCenter rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity ;
+    dcterms:identifier "cost_center" ;
+    rdfs:label "Cost center"@en ,
+        "Centro de custo"@pt-br ,
+        "Centro de costo"@es ;
+    skos:definition "A named grouping of income and expenses, such as Home, Personal, Company or Project, kept beside the default cost center."@en ,
+        "Um agrupamento nomeado de receitas e despesas, como Casa, Pessoal, Empresa ou Projeto, mantido ao lado do centro de custo padrão."@pt-br ,
+        "Una agrupación con nombre de ingresos y gastos, como Casa, Personal, Empresa o Proyecto, junto al centro de costo predeterminado."@es .
+
+:FixedBill rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Invoice ;
+    dcterms:identifier "fixed_bill" ;
+    rdfs:label "Fixed bill"@en ,
+        "Conta fixa"@pt-br ,
+        "Factura fija"@es ;
+    skos:definition "A recurring monthly fixed expense, such as rent, internet or electricity."@en ,
+        "Uma despesa fixa mensal recorrente, como aluguel, internet ou eletricidade."@pt-br ,
+        "Un gasto fijo mensual recurrente, como el alquiler, internet o la electricidad."@es .
+
+:Payable rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Invoice ;
+    dcterms:identifier "payable" ;
+    rdfs:label "Payable"@en ,
+        "Conta a pagar"@pt-br ,
+        "Cuenta por pagar"@es ;
+    skos:definition "A variable, future or installment expense that is still to be paid."@en ,
+        "Uma despesa variável, futura ou parcelada que ainda está por pagar."@pt-br ,
+        "Un gasto variable, futuro o en cuotas que aún está por pagar."@es .
+
+:Receivable rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Invoice ;
+    dcterms:identifier "receivable" ;
+    rdfs:label "Receivable"@en ,
+        "Conta a receber"@pt-br ,
+        "Cuenta por cobrar"@es ;
+    skos:definition "Expected income that is still to be received."@en ,
+        "Receita esperada que ainda está por receber."@pt-br ,
+        "Ingreso esperado que aún está por cobrar."@es .
+
+:Transaction rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:MoneyTransfer ;
+    dcterms:identifier "transaction" ;
+    rdfs:label "Transaction"@en ,
+        "Transação"@pt-br ,
+        "Transacción"@es ;
+    skos:definition "An actual settled payment or receipt, kept in History. It may settle a fixed bill, a payable or a receivable."@en ,
+        "Um pagamento ou recebimento efetivamente liquidado, guardado no Histórico. Pode liquidar uma conta fixa, uma conta a pagar ou uma conta a receber."@pt-br ,
+        "Un pago o cobro efectivamente liquidado, guardado en el Historial. Puede liquidar una factura fija, una cuenta por pagar o una cuenta por cobrar."@es .
+
+#################################################################
+# Closed value lists
+#################################################################
+
+:AccountType rdf:type owl:Class ;
+    dcterms:identifier "account_type" ;
+    rdfs:label "Account type"@en ,
+        "Tipo de conta"@pt-br ,
+        "Tipo de cuenta"@es ;
+    skos:definition "The kind of an account. Its direct subclasses are the values the type of an account takes."@en ,
+        "O tipo de uma conta. Suas subclasses diretas são os valores que o tipo de uma conta aceita."@pt-br ,
+        "El tipo de una cuenta. Sus subclases directas son los valores que acepta el tipo de una cuenta."@es .
+
+:Checking rdf:type owl:Class ;
+    rdfs:subClassOf :AccountType ;
+    dcterms:identifier "checking" ;
+    skos:prefLabel "Checking"@en ,
+        "Corrente"@pt-br ,
+        "Corriente"@es ;
+    skos:definition "A checking account."@en ,
+        "Uma conta corrente."@pt-br ,
+        "Una cuenta corriente."@es .
+
+:Savings rdf:type owl:Class ;
+    rdfs:subClassOf :AccountType ;
+    dcterms:identifier "savings" ;
+    skos:prefLabel "Savings"@en ,
+        "Poupança"@pt-br ,
+        "Ahorro"@es ;
+    skos:definition "A savings account."@en ,
+        "Uma conta poupança."@pt-br ,
+        "Una cuenta de ahorro."@es .
+
+:Cash rdf:type owl:Class ;
+    rdfs:subClassOf :AccountType ;
+    dcterms:identifier "cash" ;
+    skos:prefLabel "Cash"@en ,
+        "Dinheiro"@pt-br ,
+        "Efectivo"@es ;
+    skos:definition "Cash held outside a bank or a wallet."@en ,
+        "Dinheiro em espécie, fora de um banco ou de uma carteira."@pt-br ,
+        "Efectivo fuera de un banco o de una billetera."@es .
+
+:CreditCard rdf:type owl:Class ;
+    rdfs:subClassOf :AccountType ;
+    dcterms:identifier "credit_card" ;
+    skos:prefLabel "Credit card"@en ,
+        "Cartão de crédito"@pt-br ,
+        "Tarjeta de crédito"@es ;
+    skos:definition "A credit card account."@en ,
+        "Uma conta de cartão de crédito."@pt-br ,
+        "Una cuenta de tarjeta de crédito."@es .
+
+:Investment rdf:type owl:Class ;
+    rdfs:subClassOf :AccountType ;
+    dcterms:identifier "investment" ;
+    skos:prefLabel "Investment"@en ,
+        "Investimento"@pt-br ,
+        "Inversión"@es ;
+    skos:definition "An investment account."@en ,
+        "Uma conta de investimento."@pt-br ,
+        "Una cuenta de inversión."@es .
+
+:DigitalWallet rdf:type owl:Class ;
+    rdfs:subClassOf :AccountType ;
+    dcterms:identifier "digital_wallet" ;
+    skos:prefLabel "Digital wallet"@en ,
+        "Carteira digital"@pt-br ,
+        "Billetera digital"@es ;
+    skos:definition "A digital wallet."@en ,
+        "Uma carteira digital."@pt-br ,
+        "Una billetera digital."@es .
+
+:TransactionDirection rdf:type owl:Class ;
+    dcterms:identifier "transaction_direction" ;
+    rdfs:label "Transaction direction"@en ,
+        "Direção da transação"@pt-br ,
+        "Dirección de la transacción"@es ;
+    skos:definition "Whether a transaction brings money in or takes money out. Its direct subclasses are the values the direction of a transaction takes."@en ,
+        "Se uma transação traz dinheiro ou tira dinheiro. Suas subclasses diretas são os valores que a direção de uma transação aceita."@pt-br ,
+        "Si una transacción trae dinero o saca dinero. Sus subclases directas son los valores que acepta la dirección de una transacción."@es .
+
+:In rdf:type owl:Class ;
+    rdfs:subClassOf :TransactionDirection ;
+    dcterms:identifier "in" ;
+    skos:prefLabel "In"@en ,
+        "Entrada"@pt-br ,
+        "Entrada"@es ;
+    skos:definition "Money comes into the account."@en ,
+        "O dinheiro entra na conta."@pt-br ,
+        "El dinero entra en la cuenta."@es .
+
+:Out rdf:type owl:Class ;
+    rdfs:subClassOf :TransactionDirection ;
+    dcterms:identifier "out" ;
+    skos:prefLabel "Out"@en ,
+        "Saída"@pt-br ,
+        "Salida"@es ;
+    skos:definition "Money leaves the account."@en ,
+        "O dinheiro sai da conta."@pt-br ,
+        "El dinero sale de la cuenta."@es .
+
+:EntryStatus rdf:type owl:Class ;
+    dcterms:identifier "entry_status" ;
+    rdfs:label "Entry status"@en ,
+        "Situação do lançamento"@pt-br ,
+        "Estado del asiento"@es ;
+    skos:definition "The situation of a fixed bill, a payable or a receivable. Its direct subclasses are the values the status of an entry takes."@en ,
+        "A situação de uma conta fixa, de uma conta a pagar ou de uma conta a receber. Suas subclasses diretas são os valores que a situação de um lançamento aceita."@pt-br ,
+        "La situación de una factura fija, de una cuenta por pagar o de una cuenta por cobrar. Sus subclases directas son los valores que acepta el estado de un asiento."@es .
+
+:Pending rdf:type owl:Class ;
+    rdfs:subClassOf :EntryStatus ;
+    dcterms:identifier "pending" ;
+    skos:prefLabel "Pending"@en ,
+        "Pendente"@pt-br ,
+        "Pendiente"@es ;
+    skos:definition "The entry is still open and not yet due, or due and not yet settled."@en ,
+        "O lançamento ainda está em aberto e ainda não venceu, ou venceu e ainda não foi liquidado."@pt-br ,
+        "El asiento sigue abierto y aún no ha vencido, o venció y aún no se liquidó."@es .
+
+:Settled rdf:type owl:Class ;
+    rdfs:subClassOf :EntryStatus ;
+    dcterms:identifier "settled" ;
+    skos:prefLabel "Settled"@en ,
+        "Liquidado"@pt-br ,
+        "Liquidado"@es ;
+    skos:definition "The entry has been paid or received."@en ,
+        "O lançamento foi pago ou recebido."@pt-br ,
+        "El asiento fue pagado o cobrado."@es .
+
+:Overdue rdf:type owl:Class ;
+    rdfs:subClassOf :EntryStatus ;
+    dcterms:identifier "overdue" ;
+    skos:prefLabel "Overdue"@en ,
+        "Vencido"@pt-br ,
+        "Vencido"@es ;
+    skos:definition "The entry is past its due date and not settled."@en ,
+        "O lançamento passou da data de vencimento e não foi liquidado."@pt-br ,
+        "El asiento pasó de su fecha de vencimiento y no se liquidó."@es .
+
+:Canceled rdf:type owl:Class ;
+    rdfs:subClassOf :EntryStatus ;
+    dcterms:identifier "canceled" ;
+    skos:prefLabel "Canceled"@en ,
+        "Cancelado"@pt-br ,
+        "Cancelado"@es ;
+    skos:definition "The entry will not be paid or received."@en ,
+        "O lançamento não será pago nem recebido."@pt-br ,
+        "El asiento no se pagará ni se cobrará."@es .
+
+:PayableKind rdf:type owl:Class ;
+    dcterms:identifier "payable_kind" ;
+    rdfs:label "Payable kind"@en ,
+        "Tipo de conta a pagar"@pt-br ,
+        "Tipo de cuenta por pagar"@es ;
+    skos:definition "The kind of a payable. Its direct subclasses are the values the kind of a payable takes."@en ,
+        "O tipo de uma conta a pagar. Suas subclasses diretas são os valores que o tipo de uma conta a pagar aceita."@pt-br ,
+        "El tipo de una cuenta por pagar. Sus subclases directas son los valores que acepta el tipo de una cuenta por pagar."@es .
+
+:FixedPayable rdf:type owl:Class ;
+    rdfs:subClassOf :PayableKind ;
+    dcterms:identifier "fixed" ;
+    skos:prefLabel "Fixed"@en ,
+        "Fixa"@pt-br ,
+        "Fija"@es ;
+    skos:definition "A payable of a fixed amount."@en ,
+        "Uma conta a pagar de valor fixo."@pt-br ,
+        "Una cuenta por pagar de importe fijo."@es .
+
+:VariablePayable rdf:type owl:Class ;
+    rdfs:subClassOf :PayableKind ;
+    dcterms:identifier "variable" ;
+    skos:prefLabel "Variable"@en ,
+        "Variável"@pt-br ,
+        "Variable"@es ;
+    skos:definition "A payable whose amount may change."@en ,
+        "Uma conta a pagar cujo valor pode mudar."@pt-br ,
+        "Una cuenta por pagar cuyo importe puede cambiar."@es .
+
+:InstallmentPayable rdf:type owl:Class ;
+    rdfs:subClassOf :PayableKind ;
+    dcterms:identifier "installment" ;
+    skos:prefLabel "Installment"@en ,
+        "Parcela"@pt-br ,
+        "Cuota"@es ;
+    skos:definition "One installment of a payable that is paid in parts."@en ,
+        "Uma parcela de uma conta a pagar paga em partes."@pt-br ,
+        "Una cuota de una cuenta por pagar que se paga en partes."@es .
+
+:ReceivableKind rdf:type owl:Class ;
+    dcterms:identifier "receivable_kind" ;
+    rdfs:label "Receivable kind"@en ,
+        "Tipo de conta a receber"@pt-br ,
+        "Tipo de cuenta por cobrar"@es ;
+    skos:definition "The kind of a receivable. Its direct subclasses are the values the kind of a receivable takes."@en ,
+        "O tipo de uma conta a receber. Suas subclasses diretas são os valores que o tipo de uma conta a receber aceita."@pt-br ,
+        "El tipo de una cuenta por cobrar. Sus subclases directas son los valores que acepta el tipo de una cuenta por cobrar."@es .
+
+:Salary rdf:type owl:Class ;
+    rdfs:subClassOf :ReceivableKind ;
+    dcterms:identifier "salary" ;
+    skos:prefLabel "Salary"@en ,
+        "Salário"@pt-br ,
+        "Salario"@es ;
+    skos:definition "Income from a salary."@en ,
+        "Receita de salário."@pt-br ,
+        "Ingreso de salario."@es .
+
+:Service rdf:type owl:Class ;
+    rdfs:subClassOf :ReceivableKind ;
+    dcterms:identifier "service" ;
+    skos:prefLabel "Service"@en ,
+        "Serviço"@pt-br ,
+        "Servicio"@es ;
+    skos:definition "Income from a service."@en ,
+        "Receita de um serviço."@pt-br ,
+        "Ingreso de un servicio."@es .
+
+:RecurringReceivable rdf:type owl:Class ;
+    rdfs:subClassOf :ReceivableKind ;
+    dcterms:identifier "recurring" ;
+    skos:prefLabel "Recurring"@en ,
+        "Recorrente"@pt-br ,
+        "Recurrente"@es ;
+    skos:definition "Income that repeats."@en ,
+        "Receita que se repete."@pt-br ,
+        "Ingreso que se repite."@es .
+
+:OtherReceivable rdf:type owl:Class ;
+    rdfs:subClassOf :ReceivableKind ;
+    dcterms:identifier "other" ;
+    skos:prefLabel "Other"@en ,
+        "Outro"@pt-br ,
+        "Otro"@es ;
+    skos:definition "Income of another kind."@en ,
+        "Receita de outro tipo."@pt-br ,
+        "Ingreso de otro tipo."@es .
+
+:PaymentMethod rdf:type owl:Class ;
+    dcterms:identifier "payment_method" ;
+    rdfs:label "Payment method"@en ,
+        "Forma de pagamento"@pt-br ,
+        "Forma de pago"@es ;
+    skos:definition "How money is paid or received. Its direct subclasses are the values a payment method takes."@en ,
+        "Como o dinheiro é pago ou recebido. Suas subclasses diretas são os valores que uma forma de pagamento aceita."@pt-br ,
+        "Cómo se paga o se cobra el dinero. Sus subclases directas son los valores que acepta una forma de pago."@es .
+
+:Pix rdf:type owl:Class ;
+    rdfs:subClassOf :PaymentMethod ;
+    dcterms:identifier "pix" ;
+    skos:prefLabel "Pix"@en ,
+        "Pix"@pt-br ,
+        "Pix"@es ;
+    skos:definition "Payment or receipt by Pix."@en ,
+        "Pagamento ou recebimento por Pix."@pt-br ,
+        "Pago o cobro por Pix."@es .
+
+:CreditCardPayment rdf:type owl:Class ;
+    rdfs:subClassOf :PaymentMethod ;
+    dcterms:identifier "credit_card" ;
+    skos:prefLabel "Credit card"@en ,
+        "Cartão de crédito"@pt-br ,
+        "Tarjeta de crédito"@es ;
+    skos:definition "Payment or receipt by credit card."@en ,
+        "Pagamento ou recebimento com cartão de crédito."@pt-br ,
+        "Pago o cobro con tarjeta de crédito."@es .
+
+:DebitCard rdf:type owl:Class ;
+    rdfs:subClassOf :PaymentMethod ;
+    dcterms:identifier "debit_card" ;
+    skos:prefLabel "Debit card"@en ,
+        "Cartão de débito"@pt-br ,
+        "Tarjeta de débito"@es ;
+    skos:definition "Payment or receipt by debit card."@en ,
+        "Pagamento ou recebimento com cartão de débito."@pt-br ,
+        "Pago o cobro con tarjeta de débito."@es .
+
+:Boleto rdf:type owl:Class ;
+    rdfs:subClassOf :PaymentMethod ;
+    dcterms:identifier "boleto" ;
+    skos:prefLabel "Boleto"@en ,
+        "Boleto"@pt-br ,
+        "Boleto"@es ;
+    skos:definition "Payment or receipt by boleto."@en ,
+        "Pagamento ou recebimento por boleto."@pt-br ,
+        "Pago o cobro por boleto."@es .
+
+:BankTransfer rdf:type owl:Class ;
+    rdfs:subClassOf :PaymentMethod ;
+    dcterms:identifier "bank_transfer" ;
+    skos:prefLabel "Bank transfer"@en ,
+        "Transferência bancária"@pt-br ,
+        "Transferencia bancaria"@es ;
+    skos:definition "Payment or receipt by bank transfer."@en ,
+        "Pagamento ou recebimento por transferência bancária."@pt-br ,
+        "Pago o cobro por transferencia bancaria."@es .
+
+:CashPayment rdf:type owl:Class ;
+    rdfs:subClassOf :PaymentMethod ;
+    dcterms:identifier "cash" ;
+    skos:prefLabel "Cash"@en ,
+        "Dinheiro"@pt-br ,
+        "Efectivo"@es ;
+    skos:definition "Payment or receipt in cash."@en ,
+        "Pagamento ou recebimento em dinheiro."@pt-br ,
+        "Pago o cobro en efectivo."@es .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:account rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :FixedBill
+            :Payable
+            :Receivable
+            :Transaction
+        )
+    ] ;
+    rdfs:range :Account ;
+    rdfs:label "Account"@en ,
+        "Conta"@pt-br ,
+        "Cuenta"@es ;
+    skos:definition "Links a fixed bill, a payable, a receivable or a transaction to the account the money sits in or flows through."@en ,
+        "Relaciona uma conta fixa, uma conta a pagar, uma conta a receber ou uma transação à conta em que o dinheiro fica ou por onde circula."@pt-br ,
+        "Relaciona una factura fija, una cuenta por pagar, una cuenta por cobrar o una transacción con la cuenta en la que está o por la que circula el dinero."@es .
+
+:costCenter rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :FixedBill
+            :Payable
+            :Receivable
+            :Transaction
+        )
+    ] ;
+    rdfs:range :CostCenter ;
+    rdfs:label "Cost center"@en ,
+        "Centro de custo"@pt-br ,
+        "Centro de costo"@es ;
+    skos:definition "Links a fixed bill, a payable, a receivable or a transaction to the cost center it belongs to."@en ,
+        "Relaciona uma conta fixa, uma conta a pagar, uma conta a receber ou uma transação ao centro de custo a que pertence."@pt-br ,
+        "Relaciona una factura fija, una cuenta por pagar, una cuenta por cobrar o una transacción con el centro de costo al que pertenece."@es .
+
+:settledFixedBill rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Transaction ;
+    rdfs:range :FixedBill ;
+    rdfs:label "Settled fixed bill"@en ,
+        "Conta fixa liquidada"@pt-br ,
+        "Factura fija liquidada"@es ;
+    skos:definition "Links a transaction to the fixed bill it settled."@en ,
+        "Relaciona uma transação à conta fixa que ela liquidou."@pt-br ,
+        "Relaciona una transacción con la factura fija que liquidó."@es .
+
+:settledPayable rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Transaction ;
+    rdfs:range :Payable ;
+    rdfs:label "Settled payable"@en ,
+        "Conta a pagar liquidada"@pt-br ,
+        "Cuenta por pagar liquidada"@es ;
+    skos:definition "Links a transaction to the payable it settled."@en ,
+        "Relaciona uma transação à conta a pagar que ela liquidou."@pt-br ,
+        "Relaciona una transacción con la cuenta por pagar que liquidó."@es .
+
+:settledReceivable rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Transaction ;
+    rdfs:range :Receivable ;
+    rdfs:label "Settled receivable"@en ,
+        "Conta a receber liquidada"@pt-br ,
+        "Cuenta por cobrar liquidada"@es ;
+    skos:definition "Links a transaction to the receivable it settled."@en ,
+        "Relaciona uma transação à conta a receber que ela liquidou."@pt-br ,
+        "Relaciona una transacción con la cuenta por cobrar que liquidó."@es .
+
+#################################################################
+# Data Properties
+#################################################################
+
+:accountType rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Account ;
+    rdfs:range xsd:string ;
+    rdfs:label "Account type"@en ,
+        "Tipo de conta"@pt-br ,
+        "Tipo de cuenta"@es ;
+    skos:definition "The type of the account: the dcterms:identifier of a direct subclass of AccountType."@en ,
+        "O tipo da conta: o dcterms:identifier de uma subclasse direta de AccountType."@pt-br ,
+        "El tipo de la cuenta: el dcterms:identifier de una subclase directa de AccountType."@es .
+
+:initialBalance rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Account ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Initial balance"@en ,
+        "Saldo inicial"@pt-br ,
+        "Saldo inicial"@es ;
+    skos:definition "The balance of the account before any settled transaction. The current balance is this value plus the settled transactions of the account."@en ,
+        "O saldo da conta antes de qualquer transação liquidada. O saldo atual é este valor mais as transações liquidadas da conta."@pt-br ,
+        "El saldo de la cuenta antes de cualquier transacción liquidada. El saldo actual es este valor más las transacciones liquidadas de la cuenta."@es .
+
+:dueDay rdf:type owl:DatatypeProperty ;
+    rdfs:domain :FixedBill ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Due day"@en ,
+        "Dia de vencimento"@pt-br ,
+        "Día de vencimiento"@es ;
+    skos:definition "The day of the month, from 1 to 31, on which the fixed bill is due."@en ,
+        "O dia do mês, de 1 a 31, em que a conta fixa vence."@pt-br ,
+        "El día del mes, de 1 a 31, en que vence la factura fija."@es .
+
+:payableKind rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Payable ;
+    rdfs:range xsd:string ;
+    rdfs:label "Payable kind"@en ,
+        "Tipo de conta a pagar"@pt-br ,
+        "Tipo de cuenta por pagar"@es ;
+    skos:definition "The kind of the payable: the dcterms:identifier of a direct subclass of PayableKind."@en ,
+        "O tipo da conta a pagar: o dcterms:identifier de uma subclasse direta de PayableKind."@pt-br ,
+        "El tipo de la cuenta por pagar: el dcterms:identifier de una subclase directa de PayableKind."@es .
+
+:receivableKind rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Receivable ;
+    rdfs:range xsd:string ;
+    rdfs:label "Receivable kind"@en ,
+        "Tipo de conta a receber"@pt-br ,
+        "Tipo de cuenta por cobrar"@es ;
+    skos:definition "The kind of the receivable: the dcterms:identifier of a direct subclass of ReceivableKind."@en ,
+        "O tipo da conta a receber: o dcterms:identifier de uma subclasse direta de ReceivableKind."@pt-br ,
+        "El tipo de la cuenta por cobrar: el dcterms:identifier de una subclase directa de ReceivableKind."@es .
+
+:entryStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :FixedBill
+            :Payable
+            :Receivable
+        )
+    ] ;
+    rdfs:range xsd:string ;
+    rdfs:label "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    skos:definition "The status of the entry: the dcterms:identifier of a direct subclass of EntryStatus."@en ,
+        "A situação do lançamento: o dcterms:identifier de uma subclasse direta de EntryStatus."@pt-br ,
+        "El estado del asiento: el dcterms:identifier de una subclase directa de EntryStatus."@es .
+
+:paymentMethod rdf:type owl:DatatypeProperty ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :FixedBill
+            :Payable
+            :Receivable
+            :Transaction
+        )
+    ] ;
+    rdfs:range xsd:string ;
+    rdfs:label "Payment method"@en ,
+        "Forma de pagamento"@pt-br ,
+        "Forma de pago"@es ;
+    skos:definition "How the money is paid or received: the dcterms:identifier of a direct subclass of PaymentMethod."@en ,
+        "Como o dinheiro é pago ou recebido: o dcterms:identifier de uma subclasse direta de PaymentMethod."@pt-br ,
+        "Cómo se paga o se cobra el dinero: el dcterms:identifier de una subclase directa de PaymentMethod."@es .
+
+:installmentNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Payable ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Installment number"@en ,
+        "Número da parcela"@pt-br ,
+        "Número de la cuota"@es ;
+    skos:definition "The number of this installment, when the payable is one installment of a group."@en ,
+        "O número desta parcela, quando a conta a pagar é uma parcela de um grupo."@pt-br ,
+        "El número de esta cuota, cuando la cuenta por pagar es una cuota de un grupo."@es .
+
+:installmentTotal rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Payable ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Installment total"@en ,
+        "Total de parcelas"@pt-br ,
+        "Total de cuotas"@es ;
+    skos:definition "How many installments the group of this payable has."@en ,
+        "Quantas parcelas tem o grupo desta conta a pagar."@pt-br ,
+        "Cuántas cuotas tiene el grupo de esta cuenta por pagar."@es .
+
+:installmentGroup rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Payable ;
+    rdfs:range xsd:string ;
+    rdfs:label "Installment group"@en ,
+        "Grupo de parcelas"@pt-br ,
+        "Grupo de cuotas"@es ;
+    skos:definition "The identifier that groups the installments of the same payable."@en ,
+        "O identificador que agrupa as parcelas da mesma conta a pagar."@pt-br ,
+        "El identificador que agrupa las cuotas de la misma cuenta por pagar."@es .
+
+:direction rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Transaction ;
+    rdfs:range xsd:string ;
+    rdfs:label "Direction"@en ,
+        "Direção"@pt-br ,
+        "Dirección"@es ;
+    skos:definition "Whether the transaction brings money in or takes money out: the dcterms:identifier of a direct subclass of TransactionDirection."@en ,
+        "Se a transação traz dinheiro ou tira dinheiro: o dcterms:identifier de uma subclasse direta de TransactionDirection."@pt-br ,
+        "Si la transacción trae dinero o saca dinero: el dcterms:identifier de una subclase directa de TransactionDirection."@es .
+
+:settledAt rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Transaction ;
+    rdfs:range xsd:date ;
+    rdfs:label "Settled at"@en ,
+        "Liquidada em"@pt-br ,
+        "Liquidada el"@es ;
+    skos:definition "The date on which the transaction was settled."@en ,
+        "A data em que a transação foi liquidada."@pt-br ,
+        "La fecha en que se liquidó la transacción."@es .
+
+:referenceMonth rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Transaction ;
+    rdfs:range xsd:gYearMonth ;
+    rdfs:label "reference month"@en ,
+        "mês de referência"@pt-br ,
+        "mes de referencia"@es .
+
+:Settlement rdf:type owl:Class ;
+    dcterms:identifier "settlement" ;
+    rdfs:label "Settlement"@en ,
+        "Quitação"@pt-br ,
+        "Liquidación"@es ;
+    skos:definition "What a payment does to the entry it pays. Its direct subclasses are the values it takes."@en ,
+        "O que um pagamento faz com o lançamento que paga. Suas subclasses diretas são os valores aceitos."@pt-br ,
+        "Lo que un pago hace con el asiento que paga. Sus subclases directas son los valores aceptados."@es .
+
+:FullSettlement rdf:type owl:Class ;
+    rdfs:subClassOf :Settlement ;
+    dcterms:identifier "full" ;
+    skos:prefLabel "Full"@en ,
+        "Total"@pt-br ,
+        "Total"@es ;
+    skos:definition "The payment closes the entry."@en ,
+        "O pagamento encerra o lançamento."@pt-br ,
+        "El pago cierra el asiento."@es .
+
+:PartialSettlement rdf:type owl:Class ;
+    rdfs:subClassOf :Settlement ;
+    dcterms:identifier "partial" ;
+    skos:prefLabel "Partial"@en ,
+        "Parcial"@pt-br ,
+        "Parcial"@es ;
+    skos:definition "The rest of the entry stays open."@en ,
+        "O restante do lançamento continua em aberto."@pt-br ,
+        "El resto del asiento sigue pendiente."@es .
+
+:settlement rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Transaction ;
+    rdfs:range xsd:string ;
+    rdfs:label "settlement"@en ,
+        "quitação"@pt-br ,
+        "liquidación"@es .
+
+:reverses rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Transaction ;
+    rdfs:range :Transaction ;
+    rdfs:label "reverses"@en ,
+        "estorna"@pt-br ,
+        "revierte"@es .

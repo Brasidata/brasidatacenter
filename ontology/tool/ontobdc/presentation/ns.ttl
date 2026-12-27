@@ -13,7 +13,17 @@
 @base <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
 
 <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> rdf:type owl:Ontology ;
-                                                                    owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl/0.1.0> .
+                                                                    owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl/0.2.0> ;
+    rdfs:comment "The vocabulary of the digital dock: panels, dock areas, panel groups and dock addons. An addon catalog imports this file, and presentation/panel.ttl for the core dock areas, and declares its own DockAddon, panels, menus and groups."@en ,
+                 "O vocabulário do dock digital: painéis, áreas do dock, grupos de painel e addons do dock. O catálogo de um addon importa este arquivo, e presentation/panel.ttl pelas áreas do dock do núcleo, e declara o seu DockAddon, os seus painéis, menus e grupos."@pt-BR .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/identifier
+dcterms:identifier rdf:type owl:AnnotationProperty .
+
 
 #################################################################
 #    Classes
@@ -21,7 +31,114 @@
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#DigitalAssistantPanel
 :DigitalAssistantPanel rdf:type owl:Class ;
-                       rdfs:subClassOf sioc:Container .
+                       rdfs:subClassOf :Panel ,
+                                       sioc:Container ;
+                       rdfs:label "Digital assistant panel"@en , "Painel do assistente digital"@pt-BR ;
+                       rdfs:comment "The panel of the conversation with the assistant. It is a sioc:Container, as the presentation events already take it."@en ,
+                                    "O painel da conversa com o assistente. É um sioc:Container, como os eventos de apresentação já o tomam."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#Panel
+:Panel rdf:type owl:Class ;
+       rdfs:subClassOf sioc:Container ;
+       rdfs:label "Panel"@en , "Painel"@pt-BR ;
+       rdfs:comment "A view of the digital dock: what fills a pane or a tab of it. It is registered under a component name, has a default dock area in the catalog, and may be provided by an addon. A perspective may later show it in another area without changing that catalog default."@en ,
+                    "Uma visão do dock digital: o que preenche um painel lateral ou uma aba dele. É registrada sob um nome de componente, tem uma área padrão do dock no catálogo e pode ser fornecida por um addon. Uma perspectiva pode depois exibi-la em outra área sem mudar esse padrão do catálogo."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#SidebarView
+:SidebarView rdf:type owl:Class ;
+             rdfs:subClassOf :Panel ;
+             owl:disjointWith :TabPanel , :ToolPanel , :DigitalAssistantPanel ;
+             rdfs:label "Sidebar view"@en , "Visão da barra lateral"@pt-BR ;
+             rdfs:comment "A panel picked in the activity bar. All such views are mounted once and only the picked one is shown. The kind of panel is the activity-bar view; the catalog places it by default in the left pane, and a perspective may override that placement."@en ,
+                          "Um painel escolhido na barra de atividades. Todas essas visões são montadas uma vez e só a escolhida é exibida. O tipo do painel é a visão da barra de atividades; o catálogo o coloca por padrão no painel esquerdo, e uma perspectiva pode substituir essa colocação."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#TabPanel
+:TabPanel rdf:type owl:Class ;
+          rdfs:subClassOf :Panel ;
+          owl:disjointWith :SidebarView , :ToolPanel , :DigitalAssistantPanel ;
+          rdfs:label "Tab panel"@en , "Painel de aba"@pt-BR ;
+          rdfs:comment "A panel opened as a tab, by a request of the presentation event of opening a panel. The catalog places it by default on the main surface, and a perspective may override that placement."@en ,
+                       "Um painel aberto como aba, por um pedido do evento de apresentação de abrir painel. O catálogo o coloca por padrão na superfície principal, e uma perspectiva pode substituir essa colocação."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#FileViewerPanel
+:FileViewerPanel rdf:type owl:Class ;
+                 rdfs:subClassOf :TabPanel ;
+                 owl:disjointWith :EntityPanel , :ResultPanel ;
+                 rdfs:label "File viewer panel"@en , "Painel de visualização de arquivo"@pt-BR ;
+                 rdfs:comment "A tab that shows a file of the container. The extensions it opens say which files it is for."@en ,
+                              "Uma aba que mostra um arquivo do container. As extensões que abre dizem para quais arquivos ela serve."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#EntityPanel
+:EntityPanel rdf:type owl:Class ;
+             rdfs:subClassOf :TabPanel ;
+             owl:disjointWith :FileViewerPanel , :ResultPanel ;
+             rdfs:label "Entity panel"@en , "Painel de entidade"@pt-BR ;
+             rdfs:comment "A tab that shows or edits entities of the container: an entity, a new entity, a table of them or the ones that carry a tag."@en ,
+                          "Uma aba que mostra ou edita entidades do container: uma entidade, uma nova entidade, uma tabela delas ou as que têm uma etiqueta."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#ResultPanel
+:ResultPanel rdf:type owl:Class ;
+             rdfs:subClassOf :TabPanel ;
+             owl:disjointWith :FileViewerPanel , :EntityPanel ;
+             rdfs:label "Result panel"@en , "Painel de resultado"@pt-BR ;
+             rdfs:comment "A tab that keeps what a command answered when the answer is too large for the conversation: a listing or any other large result."@en ,
+                          "Uma aba que guarda o que um comando respondeu quando a resposta é grande demais para a conversa: uma listagem ou outro resultado grande."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#ToolPanel
+:ToolPanel rdf:type owl:Class ;
+           rdfs:subClassOf :Panel ;
+           owl:disjointWith :SidebarView , :TabPanel , :DigitalAssistantPanel ;
+           rdfs:label "Tool panel"@en , "Painel de ferramenta"@pt-BR ;
+           rdfs:comment "A tool panel of the dock, such as the terminal, the debug log and the queue. The kind of panel is the tool; the catalog places it by default in the bottom area, and a perspective may override that placement."@en ,
+                        "Um painel de ferramenta do dock, como o terminal, o log de depuração e a fila. O tipo do painel é a ferramenta; o catálogo o coloca por padrão na área inferior, e uma perspectiva pode substituir essa colocação."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#PanelGroup
+:PanelGroup rdf:type owl:Class ;
+            rdfs:subClassOf sioc:Container ;
+            rdfs:label "Panel group"@en , "Grupo de painel"@pt-BR ;
+            rdfs:comment "A part of a panel with a tree of its own, with a header that opens it and a menu of its actions. The identifier of a group is unique inside its owning panel, so two panels may both have a group named history."@en ,
+                         "Uma parte de um painel com uma árvore própria, com um cabeçalho que a abre e um menu de ações. O identificador de um grupo é único dentro do painel que o possui, de modo que dois painéis podem ter ambos um grupo chamado history."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#FixedPanelGroup
+:FixedPanelGroup rdf:type owl:Class ;
+                 rdfs:subClassOf :PanelGroup ;
+                 owl:disjointWith :DynamicPanelGroup ;
+                 rdfs:label "Fixed panel group"@en , "Grupo fixo de painel"@pt-BR ;
+                 rdfs:comment "A group the catalog knows beforehand, such as the files, the tags and the history of the explorer. It has one group identifier."@en ,
+                              "Um grupo que o catálogo conhece de antemão, como os arquivos, as etiquetas e o histórico do explorador. Tem um identificador de grupo."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#DynamicPanelGroup
+:DynamicPanelGroup rdf:type owl:Class ;
+                   rdfs:subClassOf :PanelGroup ;
+                   owl:disjointWith :FixedPanelGroup ;
+                   rdfs:label "Dynamic panel group"@en , "Grupo dinâmico de painel"@pt-BR ;
+                   rdfs:comment "A group that appears from the data of the open container, such as one dataset of the database or one annotation type. The catalog declares the kind of group; each runtime group takes its identifier from that data."@en ,
+                                "Um grupo que surge dos dados do container aberto, como um dataset do banco de dados ou um tipo de anotação. O catálogo declara o tipo de grupo; cada grupo em execução toma o identificador desses dados."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#DockArea
+:DockArea rdf:type owl:Class ;
+          rdfs:subClassOf sioc:Container ;
+          rdfs:label "Dock area"@en , "Área do dock"@pt-BR ;
+          rdfs:comment "A region of the dock that holds panels: the left pane, the main surface, the bottom area and the assistant pane."@en ,
+                       "Uma região do dock que guarda painéis: o painel esquerdo, a superfície principal, a área inferior e o painel do assistente."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#DockAddon
+:DockAddon rdf:type owl:Class ;
+           rdfs:label "Dock addon"@en , "Addon do dock"@pt-BR ;
+           rdfs:comment "A package that adds panels, file actions and capabilities to the dock without the dock knowing it beforehand. Each addon declares its own DockAddon individual in its own catalog."@en ,
+                        "Um pacote que acrescenta painéis, ações de arquivo e capacidades ao dock sem que o dock o conheça de antemão. Cada addon declara o seu próprio indivíduo DockAddon no seu próprio catálogo."@pt-BR .
 
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#DigitalDock
@@ -55,22 +172,104 @@
 :enabledAfter a owl:ObjectProperty ;
     rdfs:domain ewe:Action ;
     rdfs:range :PresentationEvent ;
+    rdfs:label "Enabled after"@en , "Habilitada depois de"@pt-BR ;
     rdfs:comment "The action is enabled when one of these events occurs. Between the events that enable and the ones that disable it, the one that occurred last decides."@en ,
                  "A ação é habilitada quando um destes eventos ocorre. Entre os eventos que a habilitam e os que a desabilitam, vale o que ocorreu por último."@pt-BR .
 
 :disabledAfter a owl:ObjectProperty ;
     rdfs:domain ewe:Action ;
     rdfs:range :PresentationEvent ;
+    rdfs:label "Disabled after"@en , "Desabilitada depois de"@pt-BR ;
     rdfs:comment "The action is disabled when one of these events occurs. Between the events that enable and the ones that disable it, the one that occurred last decides."@en ,
                  "A ação é desabilitada quando um destes eventos ocorre. Entre os eventos que a habilitam e os que a desabilitam, vale o que ocorreu por último."@pt-BR .
 
 :dispatchesEvent a owl:ObjectProperty ;
     rdfs:domain ewe:Action ;
-    rdfs:range :PresentationEvent .
+    rdfs:range :PresentationEvent ;
+    rdfs:label "Dispatches event"@en , "Dispara evento"@pt-BR .
+
+:hostedIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Panel ;
+    rdfs:range :DockArea ;
+    rdfs:label "Hosted in"@en , "Hospedado em"@pt-BR ;
+    rdfs:comment "The default area of the dock where the catalog places the panel. A perspective may show the panel in another area without changing this catalog value."@en ,
+                 "A área padrão do dock onde o catálogo coloca o painel. Uma perspectiva pode exibir o painel em outra área sem mudar este valor do catálogo."@pt-BR .
+
+:hasGroup a owl:ObjectProperty ;
+    rdfs:domain :Panel ;
+    rdfs:range :PanelGroup ;
+    owl:inverseOf :groupOf ;
+    rdfs:label "Has group"@en , "Tem grupo"@pt-BR ;
+    rdfs:comment "A group the panel is made of."@en ,
+                 "Um grupo de que o painel é feito."@pt-BR .
+
+:groupOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :PanelGroup ;
+    rdfs:range :Panel ;
+    owl:inverseOf :hasGroup ;
+    rdfs:label "Group of"@en , "Grupo de"@pt-BR ;
+    rdfs:comment "The panel that owns the group. Groups of different panels may share an identifier."@en ,
+                 "O painel que possui o grupo. Grupos de painéis diferentes podem compartilhar um identificador."@pt-BR .
+
+:providedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Panel ;
+    rdfs:range :DockAddon ;
+    rdfs:label "Provided by"@en , "Fornecido por"@pt-BR ;
+    rdfs:comment "The addon that registers the panel. A panel of the dock itself has none."@en ,
+                 "O addon que registra o painel. Um painel do próprio dock não tem."@pt-BR .
+
+:opensWhen a owl:ObjectProperty ;
+    rdfs:domain :Panel ;
+    rdfs:range :PresentationEvent ;
+    rdfs:label "Opens when"@en , "Abre quando"@pt-BR ;
+    rdfs:comment "The event whose occurrence shows the panel or brings it to the front."@en ,
+                 "O evento cuja ocorrência exibe o painel ou o traz para a frente."@pt-BR .
+
+:activatedBy a owl:ObjectProperty ;
+    rdfs:domain :PanelGroup ;
+    rdfs:range :PresentationEvent ;
+    rdfs:label "Activated by"@en , "Ativado por"@pt-BR ;
+    rdfs:comment "The event the dock publishes when the group is opened."@en ,
+                 "O evento que o dock publica quando o grupo é aberto."@pt-BR .
 
 #################################################################
 #    Datatype Properties
 #################################################################
+
+:componentName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Panel ;
+    rdfs:range xsd:string ;
+    rdfs:label "Component name"@en , "Nome do componente"@pt-BR ;
+    rdfs:comment "The name the panel is registered under, which is the name of its file (panel/home.ts registers home), and the one a request to open it names."@en ,
+                 "O nome sob o qual o painel é registrado, que é o nome do seu arquivo (panel/home.ts registra home), e o que um pedido para abri-lo cita."@pt-BR .
+
+:menuIdentifier a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :SidebarView ;
+    rdfs:range xsd:string ;
+    rdfs:label "Menu identifier"@en , "Identificador do menu"@pt-BR ;
+    rdfs:comment "The identifier of the activity-bar button that picks the sidebar view. It is given when it differs from the component name, as data_environment differs from data-environment, and may be given when they are the same."@en ,
+                 "O identificador do botão da barra de atividades que escolhe a visão da barra lateral. É dado quando difere do nome do componente, como data_environment difere de data-environment, e pode ser dado quando são iguais."@pt-BR .
+
+:groupIdentifier a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :PanelGroup ;
+    rdfs:range xsd:string ;
+    rdfs:label "Group identifier"@en , "Identificador do grupo"@pt-BR ;
+    rdfs:comment "The identifier of the group inside its owning panel, such as files, tags or history. A fixed group has one in the catalog. A dynamic group takes it at runtime from the data, such as the path of a dataset."@en ,
+                 "O identificador do grupo dentro do painel que o possui, como files, tags ou history. Um grupo fixo tem um no catálogo. Um grupo dinâmico o toma em execução a partir dos dados, como o caminho de um dataset."@pt-BR .
+
+:opensFileExtension a owl:DatatypeProperty ;
+    rdfs:domain :FileViewerPanel ;
+    rdfs:range xsd:string ;
+    rdfs:label "Opens file extension"@en , "Abre extensão de arquivo"@pt-BR ;
+    rdfs:comment "An extension, in lower case and without the dot, of the files the panel opens."@en ,
+                 "Uma extensão, em minúsculas e sem o ponto, dos arquivos que o painel abre."@pt-BR .
+
+:addonIdentifier a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :DockAddon ;
+    rdfs:range xsd:string ;
+    rdfs:label "Addon identifier"@en , "Identificador do addon"@pt-BR ;
+    rdfs:comment "The identifier of the addon, which is the name of its folder."@en ,
+                 "O identificador do addon, que é o nome da sua pasta."@pt-BR .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#parameterName
 :initiallyEnabled a owl:DatatypeProperty ;

@@ -1,0 +1,23 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/core/typification.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://datacenter.app.br/ontology/tool/ontobdc/core/typification.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "OntoBDC File Typification"@en , "Tipificação de arquivos do OntoBDC"@pt-br ;
+    dcterms:description
+        "The types of artifact a file can be, and the file format that types a file as one of them."@en ,
+        "Os tipos de artefato que um arquivo pode ser, e o formato de arquivo que tipifica um arquivo como um deles."@pt-br .
+
+:ArtifactType rdf:type owl:Class ;
+    rdfs:label "Artifact type"@en , "Tipo de artefato"@pt-br .
+
+:FileFormat rdf:type owl:Class ;
+    rdfs:label "File format"@en , "Formato de arquivo"@pt-br .
+
+:isTypeOf rdf:type owl:ObjectProperty ;
+    rdfs:label "types files as"@en , "tipifica arquivos como"@pt-br ;
+    rdfs:domain :FileFormat ;
+    rdfs:range :ArtifactType .

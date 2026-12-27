@@ -39,7 +39,8 @@
         :TitleField ,
         :DescriptionField ,
         :RelatedDocumentsField ,
-        reference:RelatedEntitiesField .
+        reference:RelatedEntitiesField ,
+        :TagsField .
 
 :RelatedDocumentFacade
     rdf:type facade:ResourceFacade ;
@@ -74,7 +75,9 @@
         :ParticipatesField ,
         :RelatedDocumentsField ,
         :NicknameField ,
-        reference:RelatedEntitiesField .
+        :PhotoField ,
+        reference:RelatedEntitiesField ,
+        :TagsField .
 
 :PersonReferenceFacade
     rdf:type facade:ResourceFacade ;
@@ -101,7 +104,8 @@
         :HasConversationField ,
         :MembershipField ,
         :RelatedDocumentsField ,
-        reference:RelatedEntitiesField .
+        reference:RelatedEntitiesField ,
+        :TagsField .
 
 :CommentFacade
     rdf:type facade:DataEntityFacade ;
@@ -378,6 +382,23 @@
     facade:isMultivalued false ;
     facade:mapsToResource sioc:reply_of .
 
+:PhotoField
+    rdf:type facade:FacadeField ;
+    schema:identifier "photo" ;
+    schema:name "Photo"@en ,
+        "Foto"@pt-br ,
+        "Foto"@es ;
+    schema:description "The photo of the person, kept in the field itself as a data: URI of a small image, with no file in the container."@en ,
+        "A foto da pessoa, guardada no próprio campo como URI data: de uma imagem pequena, sem arquivo no container."@pt-br ,
+        "La foto de la persona, guardada en el propio campo como URI data: de una imagen pequeña, sin archivo en el contenedor."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 10 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:image ;
+    facade:hasAlternativeVisualization facade:SerializedImage .
+
 # The tags of an entity. The field is shared: the facade of every entity that can be tagged lists it.
 :TagsField
     rdf:type facade:FacadeField ;
@@ -411,3 +432,66 @@
     facade:isMultivalued false ;
     facade:isEditable true ;
     facade:mapsToResource schema:url .
+
+#################################################################
+# Organization
+#################################################################
+
+:OrganizationFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "organization" ;
+    schema:name "Organization"@en ,
+        "Organização"@pt-br ,
+        "Organización"@es ;
+    schema:alternateName "Organizations"@en ;
+    schema:alternateName "Organizações"@pt-br ;
+    schema:alternateName "Organizaciones"@es ;
+    facade:isFacadeOf social:Organization ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :NameField ,
+        :DescriptionField ,
+        :TaxIdField ,
+        :EmailField ,
+        :TelephoneField ,
+        :RelationshipField ,
+        reference:RelatedEntitiesField ,
+        :TagsField .
+
+:OrganizationReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf social:Organization ;
+    facade:hasFacadeField :NameField .
+
+:TaxIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "tax_id" ;
+    schema:name "Tax ID"@en ,
+        "CNPJ"@pt-br ,
+        "Identificación fiscal"@es ;
+    schema:description "The number the organization is registered under with the tax authority, such as the CNPJ in Brazil."@en ,
+        "O número com que a organização é registrada no fisco, como o CNPJ no Brasil."@pt-br ,
+        "El número con el que la organización está registrada ante el fisco, como el CNPJ en Brasil."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 3 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:taxID .
+
+:RelationshipField
+    rdf:type facade:FacadeField ;
+    schema:identifier "relationship" ;
+    schema:name "Relationship"@en ,
+        "Relação"@pt-br ,
+        "Relación"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued true ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf social:BusinessRelationship ;
+    facade:mapsToResource social:relationship .

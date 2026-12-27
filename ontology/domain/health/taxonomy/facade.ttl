@@ -1,0 +1,879 @@
+@prefix : <http://datacenter.app.br/ontology/domain/health/taxonomy/facade.ttl#> .
+@prefix health: <http://datacenter.app.br/ontology/domain/health/taxonomy/type.ttl#> .
+@prefix reference: <http://datacenter.app.br/ontology/tool/ontobdc/facade/reference.ttl#> .
+@prefix facade: <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#> .
+@prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/health/taxonomy/facade.ttl>
+    rdf:type owl:Ontology ;
+    schema:name "Health Facade"@en ,
+        "Fachada de Saúde"@pt-br ,
+        "Fachada de Salud"@es ;
+    schema:description "The public fields of a patient, a practitioner, an appointment, a clinical encounter, a clinical exam and a prescription."@en ,
+        "Os campos públicos de um paciente, de um profissional de saúde, de um agendamento, de um atendimento clínico, de um exame clínico e de uma prescrição."@pt-br ,
+        "Los campos públicos de un paciente, de un profesional de la salud, de una cita, de un encuentro clínico, de un examen clínico y de una prescripción."@es .
+
+#################################################################
+# Facades
+#################################################################
+
+:PatientFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "patient" ;
+    schema:name "Patient"@en ,
+        "Paciente"@pt-br ,
+        "Paciente"@es ;
+    schema:alternateName "Patients"@en ;
+    schema:alternateName "Pacientes"@pt-br ;
+    schema:alternateName "Pacientes"@es ;
+    facade:isFacadeOf health:Patient ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :BirthDateField ,
+        :SexField ,
+        :EmailField ,
+        :TelephoneField ,
+        :HealthIdField ,
+        :HealthPlanField ,
+        :BloodTypeField ,
+        :AllergyField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:PractitionerFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "practitioner" ;
+    schema:name "Practitioner"@en ,
+        "Profissional de saúde"@pt-br ,
+        "Profesional de la salud"@es ;
+    schema:alternateName "Practitioners"@en ;
+    schema:alternateName "Profissionais de saúde"@pt-br ;
+    schema:alternateName "Profesionales de la salud"@es ;
+    facade:isFacadeOf health:Practitioner ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :SpecialtyField ,
+        :ProfessionalLicenseField ,
+        :EmailField ,
+        :TelephoneField ,
+        :PractitionerStatusField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:AppointmentFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "appointment" ;
+    schema:name "Appointment"@en ,
+        "Agendamento"@pt-br ,
+        "Cita"@es ;
+    schema:alternateName "Appointments"@en ;
+    schema:alternateName "Agendamentos"@pt-br ;
+    schema:alternateName "Citas"@es ;
+    facade:isFacadeOf health:Appointment ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :PatientField ,
+        :PractitionerField ,
+        :ScheduledAtField ,
+        :AppointmentDurationField ,
+        :LocationField ,
+        :AppointmentKindField ,
+        :AppointmentStatusField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ClinicalEncounterFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "clinical_encounter" ;
+    schema:name "Clinical encounter"@en ,
+        "Atendimento clínico"@pt-br ,
+        "Encuentro clínico"@es ;
+    schema:alternateName "Clinical encounters"@en ;
+    schema:alternateName "Atendimentos clínicos"@pt-br ;
+    schema:alternateName "Encuentros clínicos"@es ;
+    facade:isFacadeOf health:ClinicalEncounter ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :PatientField ,
+        :PractitionerField ,
+        :AppointmentField ,
+        :EncounterDateField ,
+        :ChiefComplaintField ,
+        :AssessmentField ,
+        :IcdCodeField ,
+        :ClinicalPlanField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ClinicalExamFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "clinical_exam" ;
+    schema:name "Clinical exam"@en ,
+        "Exame clínico"@pt-br ,
+        "Examen clínico"@es ;
+    schema:alternateName "Clinical exams"@en ;
+    schema:alternateName "Exames clínicos"@pt-br ;
+    schema:alternateName "Exámenes clínicos"@es ;
+    facade:isFacadeOf health:ClinicalExam ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :PatientField ,
+        :PractitionerField ,
+        :RequestingPractitionerField ,
+        :ExamClinicalEncounterField ,
+        :ExamKindField ,
+        :ExamStatusField ,
+        :PerformedDateField ,
+        :FindingsField ,
+        :ConclusionField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:PrescriptionFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "prescription" ;
+    schema:name "Prescription"@en ,
+        "Prescrição"@pt-br ,
+        "Prescripción"@es ;
+    schema:alternateName "Prescriptions"@en ;
+    schema:alternateName "Prescrições"@pt-br ;
+    schema:alternateName "Prescripciones"@es ;
+    facade:isFacadeOf health:Prescription ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :PatientField ,
+        :PractitionerField ,
+        :PrescriptionClinicalEncounterField ,
+        :IssuedDateField ,
+        :MedicationField ,
+        :DosageField ,
+        :FrequencyField ,
+        :PrescriptionDurationField ,
+        :PrescriptionStatusField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:PatientReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf health:Patient ;
+    facade:hasFacadeField :TitleField .
+
+:PractitionerReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf health:Practitioner ;
+    facade:hasFacadeField :TitleField .
+
+:AppointmentReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf health:Appointment ;
+    facade:hasFacadeField :TitleField .
+
+:ClinicalEncounterReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf health:ClinicalEncounter ;
+    facade:hasFacadeField :TitleField .
+
+#################################################################
+# Fields
+#################################################################
+
+:GlobalIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "global_id" ;
+    schema:name "Global ID"@en ,
+        "Identificador global"@pt-br ,
+        "Identificador global"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 0 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:hasDefault facade:UuidGenerator ;
+    facade:mapsToResource dcterms:identifier .
+
+:TitleField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
+    schema:identifier "title" ;
+    schema:name "Title"@en ,
+        "Título"@pt-br ,
+        "Título"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 1 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:title .
+
+:DescriptionField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
+    schema:identifier "description" ;
+    schema:name "Description"@en ,
+        "Descrição"@pt-br ,
+        "Descripción"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 2 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:description .
+
+:CreatedAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "created_at" ;
+    schema:name "Created at"@en ,
+        "Criado em"@pt-br ,
+        "Creado el"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    facade:fieldOrder 3 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:hasDefault facade:CurrentDateTimeGenerator ;
+    facade:mapsToResource dcterms:created .
+
+:BirthDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "birth_date" ;
+    schema:name "Birth date"@en ,
+        "Data de nascimento"@pt-br ,
+        "Fecha de nacimiento"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 4 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:birthDate .
+
+:SexField
+    rdf:type facade:FacadeField ;
+    schema:identifier "sex" ;
+    schema:name "Sex"@en ,
+        "Sexo"@pt-br ,
+        "Sexo"@es ;
+    schema:description "The sex of the patient (dcterms:identifier of a subclass of PatientSex): female, male, other or unknown."@en ,
+        "O sexo do paciente (dcterms:identifier de uma subclasse de PatientSex): female, male, other ou unknown."@pt-br ,
+        "El sexo del paciente (dcterms:identifier de una subclase de PatientSex): female, male, other o unknown."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 5 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:PatientSex ;
+    facade:mapsToResource health:sex .
+
+:EmailField
+    rdf:type facade:FacadeField ;
+    schema:identifier "email" ;
+    schema:name "Email"@en ,
+        "E-mail"@pt-br ,
+        "Correo electrónico"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:email .
+
+:TelephoneField
+    rdf:type facade:FacadeField ;
+    schema:identifier "telephone" ;
+    schema:name "Telephone"@en ,
+        "Telefone"@pt-br ,
+        "Teléfono"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:telephone .
+
+:HealthIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "health_id" ;
+    schema:name "Health ID"@en ,
+        "Identificador de saúde"@pt-br ,
+        "Identificador de salud"@es ;
+    schema:description "The health identifier or identity document of the patient."@en ,
+        "O identificador de saúde ou o documento de identidade do paciente."@pt-br ,
+        "El identificador de salud o el documento de identidad del paciente."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:healthId .
+
+:HealthPlanField
+    rdf:type facade:FacadeField ;
+    schema:identifier "health_plan" ;
+    schema:name "Health plan"@en ,
+        "Plano de saúde"@pt-br ,
+        "Plan de salud"@es ;
+    schema:description "The health plan or insurance of the patient."@en ,
+        "O plano de saúde ou o seguro do paciente."@pt-br ,
+        "El plan de salud o el seguro del paciente."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:healthPlan .
+
+:BloodTypeField
+    rdf:type facade:FacadeField ;
+    schema:identifier "blood_type" ;
+    schema:name "Blood type"@en ,
+        "Tipo sanguíneo"@pt-br ,
+        "Tipo de sangre"@es ;
+    schema:description "The blood type of the patient (dcterms:identifier of a subclass of BloodType): a_positive, a_negative, b_positive, b_negative, ab_positive, ab_negative, o_positive, o_negative or unknown."@en ,
+        "O tipo sanguíneo do paciente (dcterms:identifier de uma subclasse de BloodType): a_positive, a_negative, b_positive, b_negative, ab_positive, ab_negative, o_positive, o_negative ou unknown."@pt-br ,
+        "El tipo de sangre del paciente (dcterms:identifier de una subclase de BloodType): a_positive, a_negative, b_positive, b_negative, ab_positive, ab_negative, o_positive, o_negative o unknown."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 10 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:BloodType ;
+    facade:mapsToResource health:bloodType .
+
+:AllergyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "allergies" ;
+    schema:name "Allergies and alerts"@en ,
+        "Alergias e alertas"@pt-br ,
+        "Alergias y alertas"@es ;
+    schema:description "The allergies and clinical alerts of the patient."@en ,
+        "As alergias e os alertas clínicos do paciente."@pt-br ,
+        "Las alergias y las alertas clínicas del paciente."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 11 ;
+    facade:isRequired false ;
+    facade:isMultivalued true ;
+    facade:isEditable true ;
+    facade:mapsToResource health:allergy .
+
+:SpecialtyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "specialty" ;
+    schema:name "Specialty"@en ,
+        "Especialidade"@pt-br ,
+        "Especialidad"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 4 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:specialty .
+
+:ProfessionalLicenseField
+    rdf:type facade:FacadeField ;
+    schema:identifier "professional_license" ;
+    schema:name "Professional license"@en ,
+        "Registro profissional"@pt-br ,
+        "Licencia profesional"@es ;
+    schema:description "The professional license of the practitioner, such as a CRM or a COREN."@en ,
+        "O registro profissional do profissional, como um CRM ou um COREN."@pt-br ,
+        "La licencia profesional del profesional, como un CRM o un COREN."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 5 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:professionalLicense .
+
+:PractitionerStatusField
+    rdf:type facade:FacadeField ;
+    schema:identifier "status" ;
+    schema:name "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    schema:description "The status of the practitioner (dcterms:identifier of a subclass of PractitionerStatus): active or inactive."@en ,
+        "A situação do profissional (dcterms:identifier de uma subclasse de PractitionerStatus): active ou inactive."@pt-br ,
+        "El estado del profesional (dcterms:identifier de una subclase de PractitionerStatus): active o inactive."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:PractitionerStatus ;
+    facade:mapsToResource health:practitionerStatus .
+
+:PatientField
+    rdf:type facade:FacadeField ;
+    schema:identifier "patient" ;
+    schema:name "Patient"@en ,
+        "Paciente"@pt-br ,
+        "Paciente"@es ;
+    schema:description "The IRI, in the container graph, of the patient this record is of."@en ,
+        "O IRI, no grafo do container, do paciente de que este registro é."@pt-br ,
+        "El IRI, en el grafo del contenedor, del paciente del que es este registro."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :PatientReferenceFacade ;
+    sh:class health:Patient ;
+    facade:mapsToResource health:patient .
+
+:PractitionerField
+    rdf:type facade:FacadeField ;
+    schema:identifier "practitioner" ;
+    schema:name "Practitioner"@en ,
+        "Profissional de saúde"@pt-br ,
+        "Profesional de la salud"@es ;
+    schema:description "The IRI, in the container graph, of the practitioner who attends, performs or issues this record."@en ,
+        "O IRI, no grafo do container, do profissional que atende, realiza ou emite este registro."@pt-br ,
+        "El IRI, en el grafo del contenedor, del profesional que atiende, realiza o emite este registro."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :PractitionerReferenceFacade ;
+    sh:class health:Practitioner ;
+    facade:mapsToResource health:practitioner .
+
+:ScheduledAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "scheduled_at" ;
+    schema:name "Scheduled at"@en ,
+        "Agendado para"@pt-br ,
+        "Programada para"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:mapsToResource health:scheduledAt .
+
+:AppointmentDurationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "duration" ;
+    schema:name "Duration"@en ,
+        "Duração"@pt-br ,
+        "Duración"@es ;
+    schema:description "The duration of the appointment, in minutes."@en ,
+        "A duração do agendamento, em minutos."@pt-br ,
+        "La duración de la cita, en minutos."@es ;
+    facade:fieldDatatype xsd:integer ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:minExclusive 0 ;
+    facade:mapsToResource health:appointmentDuration .
+
+:LocationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "location" ;
+    schema:name "Location"@en ,
+        "Local"@pt-br ,
+        "Lugar"@es ;
+    schema:description "The room or the location of the appointment."@en ,
+        "A sala ou o local do agendamento."@pt-br ,
+        "La sala o el lugar de la cita."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:location .
+
+:AppointmentKindField
+    rdf:type facade:FacadeField ;
+    schema:identifier "kind" ;
+    schema:name "Kind"@en ,
+        "Tipo"@pt-br ,
+        "Tipo"@es ;
+    schema:description "The kind of the appointment (dcterms:identifier of a subclass of AppointmentKind): consultation, exam, procedure or other."@en ,
+        "O tipo do agendamento (dcterms:identifier de uma subclasse de AppointmentKind): consultation, exam, procedure ou other."@pt-br ,
+        "El tipo de la cita (dcterms:identifier de una subclase de AppointmentKind): consultation, exam, procedure o other."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 9 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:AppointmentKind ;
+    facade:mapsToResource health:appointmentKind .
+
+:AppointmentStatusField
+    rdf:type facade:FacadeField ;
+    schema:identifier "status" ;
+    schema:name "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    schema:description "The status of the appointment (dcterms:identifier of a subclass of AppointmentStatus): scheduled, confirmed, completed, canceled or no_show."@en ,
+        "A situação do agendamento (dcterms:identifier de uma subclasse de AppointmentStatus): scheduled, confirmed, completed, canceled ou no_show."@pt-br ,
+        "El estado de la cita (dcterms:identifier de una subclase de AppointmentStatus): scheduled, confirmed, completed, canceled o no_show."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 10 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:AppointmentStatus ;
+    facade:mapsToResource health:appointmentStatus .
+
+:AppointmentField
+    rdf:type facade:FacadeField ;
+    schema:identifier "appointment" ;
+    schema:name "Appointment"@en ,
+        "Agendamento"@pt-br ,
+        "Cita"@es ;
+    schema:description "The IRI, in the container graph, of the appointment this clinical encounter fulfills."@en ,
+        "O IRI, no grafo do container, do agendamento que este atendimento clínico cumpre."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la cita que cumple este encuentro clínico."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :AppointmentReferenceFacade ;
+    sh:class health:Appointment ;
+    facade:mapsToResource health:appointment .
+
+:EncounterDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "encounter_date" ;
+    schema:name "Encounter date"@en ,
+        "Data do atendimento"@pt-br ,
+        "Fecha del encuentro"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource health:encounterDate .
+
+:ChiefComplaintField
+    rdf:type facade:FacadeField ;
+    schema:identifier "chief_complaint" ;
+    schema:name "Chief complaint"@en ,
+        "Queixa principal"@pt-br ,
+        "Motivo de consulta"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:chiefComplaint .
+
+:AssessmentField
+    rdf:type facade:FacadeField ;
+    schema:identifier "assessment" ;
+    schema:name "Assessment"@en ,
+        "Avaliação"@pt-br ,
+        "Evaluación"@es ;
+    schema:description "The assessment or the diagnosis of the clinical encounter."@en ,
+        "A avaliação ou o diagnóstico do atendimento clínico."@pt-br ,
+        "La evaluación o el diagnóstico del encuentro clínico."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:assessment .
+
+:IcdCodeField
+    rdf:type facade:FacadeField ;
+    schema:identifier "icd_code" ;
+    schema:name "ICD code"@en ,
+        "Código CID"@pt-br ,
+        "Código CIE"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 10 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:icdCode .
+
+:ClinicalPlanField
+    rdf:type facade:FacadeField ;
+    schema:identifier "clinical_plan" ;
+    schema:name "Clinical plan"@en ,
+        "Plano clínico"@pt-br ,
+        "Plan clínico"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 11 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:clinicalPlan .
+
+:RequestingPractitionerField
+    rdf:type facade:FacadeField ;
+    schema:identifier "requesting_practitioner" ;
+    schema:name "Requesting practitioner"@en ,
+        "Profissional solicitante"@pt-br ,
+        "Profesional solicitante"@es ;
+    schema:description "The IRI, in the container graph, of the practitioner who requested this clinical exam."@en ,
+        "O IRI, no grafo do container, do profissional que solicitou este exame clínico."@pt-br ,
+        "El IRI, en el grafo del contenedor, del profesional que solicitó este examen clínico."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :PractitionerReferenceFacade ;
+    sh:class health:Practitioner ;
+    facade:mapsToResource health:requestingPractitioner .
+
+:ExamClinicalEncounterField
+    rdf:type facade:FacadeField ;
+    schema:identifier "clinical_encounter" ;
+    schema:name "Clinical encounter"@en ,
+        "Atendimento clínico"@pt-br ,
+        "Encuentro clínico"@es ;
+    schema:description "The IRI, in the container graph, of the clinical encounter this exam belongs to."@en ,
+        "O IRI, no grafo do container, do atendimento clínico a que este exame pertence."@pt-br ,
+        "El IRI, en el grafo del contenedor, del encuentro clínico al que pertenece este examen."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :ClinicalEncounterReferenceFacade ;
+    sh:class health:ClinicalEncounter ;
+    facade:mapsToResource health:clinicalEncounter .
+
+:ExamKindField
+    rdf:type facade:FacadeField ;
+    schema:identifier "exam_kind" ;
+    schema:name "Exam kind"@en ,
+        "Tipo de exame"@pt-br ,
+        "Tipo de examen"@es ;
+    schema:description "The kind of the clinical exam (dcterms:identifier of a subclass of ExamKind): ultrasound, imaging, laboratory, cardiology, pathology or other."@en ,
+        "O tipo do exame clínico (dcterms:identifier de uma subclasse de ExamKind): ultrasound, imaging, laboratory, cardiology, pathology ou other."@pt-br ,
+        "El tipo del examen clínico (dcterms:identifier de una subclase de ExamKind): ultrasound, imaging, laboratory, cardiology, pathology o other."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:ExamKind ;
+    facade:mapsToResource health:examKind .
+
+:ExamStatusField
+    rdf:type facade:FacadeField ;
+    schema:identifier "exam_status" ;
+    schema:name "Exam status"@en ,
+        "Situação do exame"@pt-br ,
+        "Estado del examen"@es ;
+    schema:description "The status of the clinical exam (dcterms:identifier of a subclass of ExamStatus): requested, scheduled, performed, reported, delivered or canceled."@en ,
+        "A situação do exame clínico (dcterms:identifier de uma subclasse de ExamStatus): requested, scheduled, performed, reported, delivered ou canceled."@pt-br ,
+        "El estado del examen clínico (dcterms:identifier de una subclase de ExamStatus): requested, scheduled, performed, reported, delivered o canceled."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 9 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:ExamStatus ;
+    facade:mapsToResource health:examStatus .
+
+:PerformedDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "performed_date" ;
+    schema:name "Performed date"@en ,
+        "Data de realização"@pt-br ,
+        "Fecha de realización"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 10 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource health:performedDate .
+
+:FindingsField
+    rdf:type facade:FacadeField ;
+    schema:identifier "findings" ;
+    schema:name "Findings"@en ,
+        "Achados"@pt-br ,
+        "Hallazgos"@es ;
+    schema:description "The findings or the clinical report of the exam."@en ,
+        "Os achados ou o laudo do exame."@pt-br ,
+        "Los hallazgos o el informe clínico del examen."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 11 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:findings .
+
+:ConclusionField
+    rdf:type facade:FacadeField ;
+    schema:identifier "conclusion" ;
+    schema:name "Conclusion"@en ,
+        "Conclusão"@pt-br ,
+        "Conclusión"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 12 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:conclusion .
+
+:PrescriptionClinicalEncounterField
+    rdf:type facade:FacadeField ;
+    schema:identifier "clinical_encounter" ;
+    schema:name "Clinical encounter"@en ,
+        "Atendimento clínico"@pt-br ,
+        "Encuentro clínico"@es ;
+    schema:description "The IRI, in the container graph, of the clinical encounter this prescription belongs to."@en ,
+        "O IRI, no grafo do container, do atendimento clínico a que esta prescrição pertence."@pt-br ,
+        "El IRI, en el grafo del contenedor, del encuentro clínico al que pertenece esta prescripción."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :ClinicalEncounterReferenceFacade ;
+    sh:class health:ClinicalEncounter ;
+    facade:mapsToResource health:clinicalEncounter .
+
+:IssuedDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "issued_date" ;
+    schema:name "Issued date"@en ,
+        "Data de emissão"@pt-br ,
+        "Fecha de emisión"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource health:issuedDate .
+
+:MedicationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "medication" ;
+    schema:name "Medication or therapy"@en ,
+        "Medicamento ou terapia"@pt-br ,
+        "Medicamento o terapia"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:medication .
+
+:DosageField
+    rdf:type facade:FacadeField ;
+    schema:identifier "dosage" ;
+    schema:name "Dosage"@en ,
+        "Dose"@pt-br ,
+        "Dosis"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:dosage .
+
+:FrequencyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "frequency" ;
+    schema:name "Frequency"@en ,
+        "Frequência"@pt-br ,
+        "Frecuencia"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 10 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:frequency .
+
+:PrescriptionDurationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "duration" ;
+    schema:name "Duration"@en ,
+        "Duração"@pt-br ,
+        "Duración"@es ;
+    schema:description "How long the medication or the therapy lasts."@en ,
+        "Por quanto tempo dura o medicamento ou a terapia."@pt-br ,
+        "Durante cuánto tiempo dura el medicamento o la terapia."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 11 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource health:prescriptionDuration .
+
+:PrescriptionStatusField
+    rdf:type facade:FacadeField ;
+    schema:identifier "status" ;
+    schema:name "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    schema:description "The status of the prescription (dcterms:identifier of a subclass of PrescriptionStatus): active, completed or canceled."@en ,
+        "A situação da prescrição (dcterms:identifier de uma subclasse de PrescriptionStatus): active, completed ou canceled."@pt-br ,
+        "El estado de la prescripción (dcterms:identifier de una subclase de PrescriptionStatus): active, completed o canceled."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 12 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf health:PrescriptionStatus ;
+    facade:mapsToResource health:prescriptionStatus .

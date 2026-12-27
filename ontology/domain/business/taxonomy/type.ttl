@@ -1,0 +1,77 @@
+@prefix : <http://datacenter.app.br/ontology/domain/business/taxonomy/type.ttl#> .
+@prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
+@prefix social: <http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/business/taxonomy/type.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "Business Types"@en ,
+        "Tipos de Negócio"@pt-br ,
+        "Tipos de Negocio"@es .
+
+#################################################################
+# Classes
+#################################################################
+
+:Contract rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity ;
+    dcterms:identifier "contract" ;
+    rdfs:label "Contract"@en ,
+        "Contrato"@pt-br ,
+        "Contrato"@es ;
+    skos:definition "An agreement with an organization, which holds from a date and may end on another."@en ,
+        "Um acordo com uma organização, que vale a partir de uma data e pode terminar em outra."@pt-br ,
+        "Un acuerdo con una organización, que rige desde una fecha y puede terminar en otra."@es .
+
+:Document rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:DigitalDocument ;
+    dcterms:identifier "document" ;
+    rdfs:label "Document"@en ,
+        "Documento"@pt-br ,
+        "Documento"@es ;
+    skos:definition "A file that is kept on record, such as a certificate, which may be of an organization or of a contract and may expire."@en ,
+        "Um arquivo mantido em registro, como uma certidão, que pode ser de uma organização ou de um contrato e pode vencer."@pt-br ,
+        "Un archivo que se conserva en registro, como un certificado, que puede ser de una organización o de un contrato y puede vencer."@es .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:counterparty rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Contract ;
+    rdfs:range social:Organization ;
+    rdfs:label "Counterparty"@en ,
+        "Contraparte"@pt-br ,
+        "Contraparte"@es ;
+    skos:definition "Links a contract to the organization it is made with."@en ,
+        "Relaciona um contrato à organização com que é firmado."@pt-br ,
+        "Relaciona un contrato con la organización con la que se firma."@es .
+
+:documentOrganization rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Document ;
+    rdfs:range social:Organization ;
+    rdfs:label "Organization of the document"@en ,
+        "Organização do documento"@pt-br ,
+        "Organización del documento"@es ;
+    skos:definition "Links a document to the organization it is of."@en ,
+        "Relaciona um documento à organização de que é."@pt-br ,
+        "Relaciona un documento con la organización a la que pertenece."@es .
+
+:documentContract rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Document ;
+    rdfs:range :Contract ;
+    rdfs:label "Contract of the document"@en ,
+        "Contrato do documento"@pt-br ,
+        "Contrato del documento"@es ;
+    skos:definition "Links a document to the contract it belongs to."@en ,
+        "Relaciona um documento ao contrato a que pertence."@pt-br ,
+        "Relaciona un documento con el contrato al que pertenece."@es .

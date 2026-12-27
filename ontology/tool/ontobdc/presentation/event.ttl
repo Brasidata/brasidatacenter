@@ -120,6 +120,33 @@ sioc:UserAccount rdf:type owl:Class .
                    sioc:has_subscriber :AssistantTab .
 
 
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/event.ttl#SidebarViewActivatedEvent
+:SidebarViewActivatedEvent rdf:type owl:NamedIndividual ,
+                                    feat:PresentationEvent ;
+                           dcterms:identifier "presentation.sidebar.view.activated" ;
+                           rdfs:label "Sidebar view activated"@en , "Visão da barra lateral ativada"@pt-BR ;
+                           rdfs:comment "A view of the left pane became the one shown, by the button of the activity bar."@en ,
+                                        "Uma visão do painel esquerdo passou a ser a exibida, pelo botão da barra de atividades."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/event.ttl#ExplorerGroupActivatedEvent
+:ExplorerGroupActivatedEvent rdf:type owl:NamedIndividual ,
+                                      feat:PresentationEvent ;
+                             dcterms:identifier "presentation.explorer.group.activated" ;
+                             rdfs:label "Explorer group activated"@en , "Grupo do explorador ativado"@pt-BR ;
+                             rdfs:comment "The person opened a group of the explorer: files, tags or history."@en ,
+                                          "A pessoa abriu um grupo do explorador: arquivos, etiquetas ou histórico."@pt-BR .
+
+
+###  http://datacenter.app.br/ontology/tool/ontobdc/presentation/event.ttl#DatabaseGroupActivatedEvent
+:DatabaseGroupActivatedEvent rdf:type owl:NamedIndividual ,
+                                      feat:PresentationEvent ;
+                             dcterms:identifier "presentation.database.group.activated" ;
+                             rdfs:label "Database group activated"@en , "Grupo do banco de dados ativado"@pt-BR ;
+                             rdfs:comment "A group of the database, one dataset of the container, became the active one."@en ,
+                                          "Um grupo do banco de dados, um dataset do container, passou a ser o ativo."@pt-BR .
+
+
 :NoProjectLoaded a dul:Description .
 
 :Desktop a dul:Concept .

@@ -1,0 +1,258 @@
+@prefix : <http://datacenter.app.br/ontology/domain/business/taxonomy/facade.ttl#> .
+@prefix business: <http://datacenter.app.br/ontology/domain/business/taxonomy/type.ttl#> .
+@prefix social: <http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#> .
+@prefix reference: <http://datacenter.app.br/ontology/tool/ontobdc/facade/reference.ttl#> .
+@prefix facade: <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#> .
+@prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/business/taxonomy/facade.ttl>
+    rdf:type owl:Ontology ;
+    schema:name "Business Facade"@en ,
+        "Fachada de Negócio"@pt-br ,
+        "Fachada de Negocio"@es ;
+    schema:description "The public fields of a contract and of a document."@en ,
+        "Os campos públicos de um contrato e de um documento."@pt-br ,
+        "Los campos públicos de un contrato y de un documento."@es .
+
+#################################################################
+# Facades
+#################################################################
+
+:ContractFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "contract" ;
+    schema:name "Contract"@en ,
+        "Contrato"@pt-br ,
+        "Contrato"@es ;
+    schema:alternateName "Contracts"@en ;
+    schema:alternateName "Contratos"@pt-br ;
+    schema:alternateName "Contratos"@es ;
+    facade:isFacadeOf business:Contract ;
+    facade:hasFacadeField
+        socialfacade:GlobalIdField ,
+        socialfacade:TitleField ,
+        socialfacade:DescriptionField ,
+        :ContractNumberField ,
+        :CounterpartyField ,
+        :StartDateField ,
+        :EndDateField ,
+        :ValueField ,
+        :CurrencyField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:DocumentFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "document" ;
+    schema:name "Document"@en ,
+        "Documento"@pt-br ,
+        "Documento"@es ;
+    schema:alternateName "Documents"@en ;
+    schema:alternateName "Documentos"@pt-br ;
+    schema:alternateName "Documentos"@es ;
+    facade:isFacadeOf business:Document ;
+    facade:hasFacadeField
+        socialfacade:GlobalIdField ,
+        socialfacade:TitleField ,
+        socialfacade:DescriptionField ,
+        :CategoryField ,
+        :FileField ,
+        :DocumentOrganizationField ,
+        :DocumentContractField ,
+        :ValidUntilField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ContractReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf business:Contract ;
+    facade:hasFacadeField socialfacade:TitleField .
+
+#################################################################
+# Fields
+#################################################################
+
+:ContractNumberField
+    rdf:type facade:FacadeField ;
+    schema:identifier "number" ;
+    schema:name "Number"@en ,
+        "Número"@pt-br ,
+        "Número"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 3 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:identifier .
+
+:CounterpartyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "counterparty" ;
+    schema:name "Counterparty"@en ,
+        "Contraparte"@pt-br ,
+        "Contraparte"@es ;
+    schema:description "The IRI, in the container graph, of the organization the contract is made with."@en ,
+        "O IRI, no grafo do container, da organização com que o contrato é firmado."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la organización con la que se firma el contrato."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade socialfacade:OrganizationReferenceFacade ;
+    facade:mapsToResource business:counterparty .
+
+:StartDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "start_date" ;
+    schema:name "Start date"@en ,
+        "Início"@pt-br ,
+        "Inicio"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:startDate .
+
+:EndDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "end_date" ;
+    schema:name "End date"@en ,
+        "Fim"@pt-br ,
+        "Fin"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:endDate .
+
+:ValueField
+    rdf:type facade:FacadeField ;
+    schema:identifier "value" ;
+    schema:name "Value"@en ,
+        "Valor"@pt-br ,
+        "Valor"@es ;
+    facade:fieldDatatype xsd:decimal ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:price .
+
+:CurrencyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "currency" ;
+    schema:name "Currency"@en ,
+        "Moeda"@pt-br ,
+        "Moneda"@es ;
+    schema:description "The ISO 4217 code of the currency of the value, such as BRL."@en ,
+        "O código ISO 4217 da moeda do valor, como BRL."@pt-br ,
+        "El código ISO 4217 de la moneda del valor, como BRL."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:priceCurrency .
+
+:CategoryField
+    rdf:type facade:FacadeField ;
+    schema:identifier "category" ;
+    schema:name "Category"@en ,
+        "Categoria"@pt-br ,
+        "Categoría"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 3 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:genre .
+
+:FileField
+    rdf:type facade:FacadeField ;
+    schema:identifier "file" ;
+    schema:name "File"@en ,
+        "Arquivo"@pt-br ,
+        "Archivo"@es ;
+    schema:description "The IRI, in the container graph, of the file of the document."@en ,
+        "O IRI, no grafo do container, do arquivo do documento."@pt-br ,
+        "El IRI, en el grafo del contenedor, del archivo del documento."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade socialfacade:RelatedDocumentFacade ;
+    facade:mapsToResource schema:associatedMedia .
+
+:DocumentOrganizationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "organization" ;
+    schema:name "Organization"@en ,
+        "Organização"@pt-br ,
+        "Organización"@es ;
+    schema:description "The IRI, in the container graph, of the organization the document is of."@en ,
+        "O IRI, no grafo do container, da organização de que é o documento."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la organización a la que pertenece el documento."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 5 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade socialfacade:OrganizationReferenceFacade ;
+    facade:mapsToResource business:documentOrganization .
+
+:DocumentContractField
+    rdf:type facade:FacadeField ;
+    schema:identifier "contract" ;
+    schema:name "Contract"@en ,
+        "Contrato"@pt-br ,
+        "Contrato"@es ;
+    schema:description "The IRI, in the container graph, of the contract the document belongs to."@en ,
+        "O IRI, no grafo do container, do contrato a que o documento pertence."@pt-br ,
+        "El IRI, en el grafo del contenedor, del contrato al que pertenece el documento."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :ContractReferenceFacade ;
+    facade:mapsToResource business:documentContract .
+
+:ValidUntilField
+    rdf:type facade:FacadeField ;
+    schema:identifier "valid_until" ;
+    schema:name "Valid until"@en ,
+        "Validade"@pt-br ,
+        "Válido hasta"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:expires .

@@ -1,0 +1,920 @@
+@prefix : <http://datacenter.app.br/ontology/domain/health/taxonomy/type.ttl#> .
+@prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/health/taxonomy/type.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "Health Types"@en ,
+        "Tipos de Saúde"@pt-br ,
+        "Tipos de Salud"@es .
+
+#################################################################
+# Classes
+#################################################################
+
+:Patient rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Patient ;
+    dcterms:identifier "patient" ;
+    rdfs:label "Patient"@en ,
+        "Paciente"@pt-br ,
+        "Paciente"@es ;
+    skos:definition "A person who receives care. The record holds demographics, contact, a health identifier, the health plan, the blood type and the allergies or alerts."@en ,
+        "Uma pessoa que recebe cuidado. O registro guarda a demografia, o contato, um identificador de saúde, o plano de saúde, o tipo sanguíneo e as alergias ou alertas."@pt-br ,
+        "Una persona que recibe atención. El registro guarda la demografía, el contacto, un identificador de salud, el plan de salud, el tipo de sangre y las alergias o alertas."@es .
+
+:Practitioner rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Person ;
+    dcterms:identifier "practitioner" ;
+    rdfs:label "Practitioner"@en ,
+        "Profissional de saúde"@pt-br ,
+        "Profesional de la salud"@es ;
+    skos:definition "A healthcare professional who provides care, known by specialty, professional license, contact and status."@en ,
+        "Um profissional de saúde que presta cuidado, conhecido pela especialidade, pelo registro profissional, pelo contato e pela situação."@pt-br ,
+        "Un profesional de la salud que presta atención, conocido por la especialidad, la licencia profesional, el contacto y el estado."@es .
+
+:Appointment rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Event ;
+    dcterms:identifier "appointment" ;
+    rdfs:label "Appointment"@en ,
+        "Agendamento"@pt-br ,
+        "Cita"@es ;
+    skos:definition "A scheduled visit, consultation, exam or procedure that links a patient and a practitioner, with a date and time, a duration, a room or location, a kind and a status."@en ,
+        "Uma visita, consulta, exame ou procedimento agendado que relaciona um paciente e um profissional, com data e hora, duração, sala ou local, tipo e situação."@pt-br ,
+        "Una visita, consulta, examen o procedimiento programado que relaciona a un paciente y a un profesional, con fecha y hora, duración, sala o lugar, tipo y estado."@es .
+
+:ClinicalEncounter rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Event ;
+    dcterms:identifier "clinical_encounter" ;
+    rdfs:label "Clinical encounter"@en ,
+        "Atendimento clínico"@pt-br ,
+        "Encuentro clínico"@es ;
+    skos:definition "A clinical attendance or medical record entry that links a patient and a practitioner, and may link an appointment, with the encounter date, the chief complaint, the assessment or diagnosis, the ICD code and the clinical plan."@en ,
+        "Um atendimento clínico ou lançamento de prontuário que relaciona um paciente e um profissional, e pode relacionar um agendamento, com a data do atendimento, a queixa principal, a avaliação ou o diagnóstico, o código CID e o plano clínico."@pt-br ,
+        "Una atención clínica o asiento de historia clínica que relaciona a un paciente y a un profesional, y puede relacionar una cita, con la fecha del encuentro, el motivo de consulta, la evaluación o el diagnóstico, el código CIE y el plan clínico."@es .
+
+:ClinicalExam rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:MedicalTest ;
+    dcterms:identifier "clinical_exam" ;
+    rdfs:label "Clinical exam"@en ,
+        "Exame clínico"@pt-br ,
+        "Examen clínico"@es ;
+    skos:definition "A diagnostic exam and its clinical report, linking a patient and a practitioner, and optionally the requesting practitioner or the encounter, with the exam kind, the exam status, the performed date, the findings and the conclusion."@en ,
+        "Um exame diagnóstico e o seu laudo, relacionando um paciente e um profissional, e opcionalmente o profissional solicitante ou o atendimento, com o tipo de exame, a situação do exame, a data de realização, os achados e a conclusão."@pt-br ,
+        "Un examen diagnóstico y su informe clínico, que relaciona a un paciente y a un profesional, y opcionalmente al profesional solicitante o al encuentro, con el tipo de examen, el estado del examen, la fecha de realización, los hallazgos y la conclusión."@es .
+
+:Prescription rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity ;
+    dcterms:identifier "prescription" ;
+    rdfs:label "Prescription"@en ,
+        "Prescrição"@pt-br ,
+        "Prescripción"@es ;
+    skos:definition "A medical prescription or treatment order that links a patient and a practitioner, and may link an encounter, with the issued date, the medication or therapy, the dosage, the frequency, the duration and the status."@en ,
+        "Uma prescrição médica ou ordem de tratamento que relaciona um paciente e um profissional, e pode relacionar um atendimento, com a data de emissão, o medicamento ou a terapia, a dose, a frequência, a duração e a situação."@pt-br ,
+        "Una prescripción médica u orden de tratamiento que relaciona a un paciente y a un profesional, y puede relacionar un encuentro, con la fecha de emisión, el medicamento o la terapia, la dosis, la frecuencia, la duración y el estado."@es .
+
+#################################################################
+# Closed value lists
+#################################################################
+
+:PatientSex rdf:type owl:Class ;
+    dcterms:identifier "patient_sex" ;
+    rdfs:label "Patient sex"@en ,
+        "Sexo do paciente"@pt-br ,
+        "Sexo del paciente"@es ;
+    skos:definition "The sex recorded for a patient. Its direct subclasses are the values the sex of a patient takes."@en ,
+        "O sexo registrado de um paciente. Suas subclasses diretas são os valores que o sexo de um paciente aceita."@pt-br ,
+        "El sexo registrado de un paciente. Sus subclases directas son los valores que acepta el sexo de un paciente."@es .
+
+:Female rdf:type owl:Class ;
+    rdfs:subClassOf :PatientSex ;
+    dcterms:identifier "female" ;
+    skos:prefLabel "Female"@en ,
+        "Feminino"@pt-br ,
+        "Femenino"@es ;
+    skos:definition "The patient is recorded as female."@en ,
+        "O paciente está registrado como feminino."@pt-br ,
+        "El paciente está registrado como femenino."@es .
+
+:Male rdf:type owl:Class ;
+    rdfs:subClassOf :PatientSex ;
+    dcterms:identifier "male" ;
+    skos:prefLabel "Male"@en ,
+        "Masculino"@pt-br ,
+        "Masculino"@es ;
+    skos:definition "The patient is recorded as male."@en ,
+        "O paciente está registrado como masculino."@pt-br ,
+        "El paciente está registrado como masculino."@es .
+
+:OtherSex rdf:type owl:Class ;
+    rdfs:subClassOf :PatientSex ;
+    dcterms:identifier "other" ;
+    skos:prefLabel "Other"@en ,
+        "Outro"@pt-br ,
+        "Otro"@es ;
+    skos:definition "The patient is recorded with another sex."@en ,
+        "O paciente está registrado com outro sexo."@pt-br ,
+        "El paciente está registrado con otro sexo."@es .
+
+:UnknownSex rdf:type owl:Class ;
+    rdfs:subClassOf :PatientSex ;
+    dcterms:identifier "unknown" ;
+    skos:prefLabel "Unknown"@en ,
+        "Não informado"@pt-br ,
+        "No informado"@es ;
+    skos:definition "The sex of the patient is not known."@en ,
+        "O sexo do paciente não é conhecido."@pt-br ,
+        "El sexo del paciente no se conoce."@es .
+
+:BloodType rdf:type owl:Class ;
+    dcterms:identifier "blood_type" ;
+    rdfs:label "Blood type"@en ,
+        "Tipo sanguíneo"@pt-br ,
+        "Tipo de sangre"@es ;
+    skos:definition "The blood type of a patient. Its direct subclasses are the values the blood type of a patient takes."@en ,
+        "O tipo sanguíneo de um paciente. Suas subclasses diretas são os valores que o tipo sanguíneo de um paciente aceita."@pt-br ,
+        "El tipo de sangre de un paciente. Sus subclases directas son los valores que acepta el tipo de sangre de un paciente."@es .
+
+:APositive rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "a_positive" ;
+    skos:prefLabel "A+"@en ,
+        "A+"@pt-br ,
+        "A+"@es ;
+    skos:definition "Blood type A positive."@en ,
+        "Tipo sanguíneo A positivo."@pt-br ,
+        "Tipo de sangre A positivo."@es .
+
+:ANegative rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "a_negative" ;
+    skos:prefLabel "A-"@en ,
+        "A-"@pt-br ,
+        "A-"@es ;
+    skos:definition "Blood type A negative."@en ,
+        "Tipo sanguíneo A negativo."@pt-br ,
+        "Tipo de sangre A negativo."@es .
+
+:BPositive rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "b_positive" ;
+    skos:prefLabel "B+"@en ,
+        "B+"@pt-br ,
+        "B+"@es ;
+    skos:definition "Blood type B positive."@en ,
+        "Tipo sanguíneo B positivo."@pt-br ,
+        "Tipo de sangre B positivo."@es .
+
+:BNegative rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "b_negative" ;
+    skos:prefLabel "B-"@en ,
+        "B-"@pt-br ,
+        "B-"@es ;
+    skos:definition "Blood type B negative."@en ,
+        "Tipo sanguíneo B negativo."@pt-br ,
+        "Tipo de sangre B negativo."@es .
+
+:AbPositive rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "ab_positive" ;
+    skos:prefLabel "AB+"@en ,
+        "AB+"@pt-br ,
+        "AB+"@es ;
+    skos:definition "Blood type AB positive."@en ,
+        "Tipo sanguíneo AB positivo."@pt-br ,
+        "Tipo de sangre AB positivo."@es .
+
+:AbNegative rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "ab_negative" ;
+    skos:prefLabel "AB-"@en ,
+        "AB-"@pt-br ,
+        "AB-"@es ;
+    skos:definition "Blood type AB negative."@en ,
+        "Tipo sanguíneo AB negativo."@pt-br ,
+        "Tipo de sangre AB negativo."@es .
+
+:OPositive rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "o_positive" ;
+    skos:prefLabel "O+"@en ,
+        "O+"@pt-br ,
+        "O+"@es ;
+    skos:definition "Blood type O positive."@en ,
+        "Tipo sanguíneo O positivo."@pt-br ,
+        "Tipo de sangre O positivo."@es .
+
+:ONegative rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "o_negative" ;
+    skos:prefLabel "O-"@en ,
+        "O-"@pt-br ,
+        "O-"@es ;
+    skos:definition "Blood type O negative."@en ,
+        "Tipo sanguíneo O negativo."@pt-br ,
+        "Tipo de sangre O negativo."@es .
+
+:UnknownBloodType rdf:type owl:Class ;
+    rdfs:subClassOf :BloodType ;
+    dcterms:identifier "unknown" ;
+    skos:prefLabel "Unknown"@en ,
+        "Não informado"@pt-br ,
+        "No informado"@es ;
+    skos:definition "The blood type of the patient is not known."@en ,
+        "O tipo sanguíneo do paciente não é conhecido."@pt-br ,
+        "El tipo de sangre del paciente no se conoce."@es .
+
+:PractitionerStatus rdf:type owl:Class ;
+    dcterms:identifier "practitioner_status" ;
+    rdfs:label "Practitioner status"@en ,
+        "Situação do profissional"@pt-br ,
+        "Estado del profesional"@es ;
+    skos:definition "Whether a practitioner is available to provide care. Its direct subclasses are the values the status of a practitioner takes."@en ,
+        "Se um profissional está disponível para prestar cuidado. Suas subclasses diretas são os valores que a situação de um profissional aceita."@pt-br ,
+        "Si un profesional está disponible para prestar atención. Sus subclases directas son los valores que acepta el estado de un profesional."@es .
+
+:PractitionerActive rdf:type owl:Class ;
+    rdfs:subClassOf :PractitionerStatus ;
+    dcterms:identifier "active" ;
+    skos:prefLabel "Active"@en ,
+        "Ativo"@pt-br ,
+        "Activo"@es ;
+    skos:definition "The practitioner is available to provide care."@en ,
+        "O profissional está disponível para prestar cuidado."@pt-br ,
+        "El profesional está disponible para prestar atención."@es .
+
+:PractitionerInactive rdf:type owl:Class ;
+    rdfs:subClassOf :PractitionerStatus ;
+    dcterms:identifier "inactive" ;
+    skos:prefLabel "Inactive"@en ,
+        "Inativo"@pt-br ,
+        "Inactivo"@es ;
+    skos:definition "The practitioner is not available to provide care."@en ,
+        "O profissional não está disponível para prestar cuidado."@pt-br ,
+        "El profesional no está disponible para prestar atención."@es .
+
+:AppointmentKind rdf:type owl:Class ;
+    dcterms:identifier "appointment_kind" ;
+    rdfs:label "Appointment kind"@en ,
+        "Tipo de agendamento"@pt-br ,
+        "Tipo de cita"@es ;
+    skos:definition "The kind of an appointment. Its direct subclasses are the values the kind of an appointment takes."@en ,
+        "O tipo de um agendamento. Suas subclasses diretas são os valores que o tipo de um agendamento aceita."@pt-br ,
+        "El tipo de una cita. Sus subclases directas son los valores que acepta el tipo de una cita."@es .
+
+:Consultation rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentKind ;
+    dcterms:identifier "consultation" ;
+    skos:prefLabel "Consultation"@en ,
+        "Consulta"@pt-br ,
+        "Consulta"@es ;
+    skos:definition "A scheduled consultation."@en ,
+        "Uma consulta agendada."@pt-br ,
+        "Una consulta programada."@es .
+
+:ExamAppointment rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentKind ;
+    dcterms:identifier "exam" ;
+    skos:prefLabel "Exam"@en ,
+        "Exame"@pt-br ,
+        "Examen"@es ;
+    skos:definition "A scheduled exam."@en ,
+        "Um exame agendado."@pt-br ,
+        "Un examen programado."@es .
+
+:ProcedureAppointment rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentKind ;
+    dcterms:identifier "procedure" ;
+    skos:prefLabel "Procedure"@en ,
+        "Procedimento"@pt-br ,
+        "Procedimiento"@es ;
+    skos:definition "A scheduled procedure."@en ,
+        "Um procedimento agendado."@pt-br ,
+        "Un procedimiento programado."@es .
+
+:OtherAppointment rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentKind ;
+    dcterms:identifier "other" ;
+    skos:prefLabel "Other"@en ,
+        "Outro"@pt-br ,
+        "Otro"@es ;
+    skos:definition "An appointment of another kind."@en ,
+        "Um agendamento de outro tipo."@pt-br ,
+        "Una cita de otro tipo."@es .
+
+:AppointmentStatus rdf:type owl:Class ;
+    dcterms:identifier "appointment_status" ;
+    rdfs:label "Appointment status"@en ,
+        "Situação do agendamento"@pt-br ,
+        "Estado de la cita"@es ;
+    skos:definition "The situation of an appointment. Its direct subclasses are the values the status of an appointment takes."@en ,
+        "A situação de um agendamento. Suas subclasses diretas são os valores que a situação de um agendamento aceita."@pt-br ,
+        "La situación de una cita. Sus subclases directas son los valores que acepta el estado de una cita."@es .
+
+:AppointmentScheduled rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentStatus ;
+    dcterms:identifier "scheduled" ;
+    skos:prefLabel "Scheduled"@en ,
+        "Agendado"@pt-br ,
+        "Programada"@es ;
+    skos:definition "The appointment is booked and has not yet taken place."@en ,
+        "O agendamento está marcado e ainda não ocorreu."@pt-br ,
+        "La cita está reservada y aún no ha ocurrido."@es .
+
+:AppointmentConfirmed rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentStatus ;
+    dcterms:identifier "confirmed" ;
+    skos:prefLabel "Confirmed"@en ,
+        "Confirmado"@pt-br ,
+        "Confirmada"@es ;
+    skos:definition "The appointment has been confirmed."@en ,
+        "O agendamento foi confirmado."@pt-br ,
+        "La cita fue confirmada."@es .
+
+:AppointmentCompleted rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentStatus ;
+    dcterms:identifier "completed" ;
+    skos:prefLabel "Completed"@en ,
+        "Concluído"@pt-br ,
+        "Completada"@es ;
+    skos:definition "The appointment has taken place."@en ,
+        "O agendamento ocorreu."@pt-br ,
+        "La cita ocurrió."@es .
+
+:AppointmentCanceled rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentStatus ;
+    dcterms:identifier "canceled" ;
+    skos:prefLabel "Canceled"@en ,
+        "Cancelado"@pt-br ,
+        "Cancelada"@es ;
+    skos:definition "The appointment will not take place."@en ,
+        "O agendamento não ocorrerá."@pt-br ,
+        "La cita no ocurrirá."@es .
+
+:AppointmentNoShow rdf:type owl:Class ;
+    rdfs:subClassOf :AppointmentStatus ;
+    dcterms:identifier "no_show" ;
+    skos:prefLabel "No show"@en ,
+        "Não compareceu"@pt-br ,
+        "No se presentó"@es ;
+    skos:definition "The patient did not attend the appointment."@en ,
+        "O paciente não compareceu ao agendamento."@pt-br ,
+        "El paciente no se presentó a la cita."@es .
+
+:ExamKind rdf:type owl:Class ;
+    dcterms:identifier "exam_kind" ;
+    rdfs:label "Exam kind"@en ,
+        "Tipo de exame"@pt-br ,
+        "Tipo de examen"@es ;
+    skos:definition "The kind of a clinical exam. Its direct subclasses are the values the kind of a clinical exam takes."@en ,
+        "O tipo de um exame clínico. Suas subclasses diretas são os valores que o tipo de um exame clínico aceita."@pt-br ,
+        "El tipo de un examen clínico. Sus subclases directas son los valores que acepta el tipo de un examen clínico."@es .
+
+:Ultrasound rdf:type owl:Class ;
+    rdfs:subClassOf :ExamKind ;
+    dcterms:identifier "ultrasound" ;
+    skos:prefLabel "Ultrasound"@en ,
+        "Ultrassom"@pt-br ,
+        "Ultrasonido"@es ;
+    skos:definition "An ultrasound exam."@en ,
+        "Um exame de ultrassom."@pt-br ,
+        "Un examen de ultrasonido."@es .
+
+:Imaging rdf:type owl:Class ;
+    rdfs:subClassOf :ExamKind ;
+    dcterms:identifier "imaging" ;
+    skos:prefLabel "Imaging"@en ,
+        "Imagem"@pt-br ,
+        "Imagen"@es ;
+    skos:definition "An imaging exam, such as radiography, tomography or magnetic resonance."@en ,
+        "Um exame de imagem, como radiografia, tomografia ou ressonância magnética."@pt-br ,
+        "Un examen de imagen, como radiografía, tomografía o resonancia magnética."@es .
+
+:Laboratory rdf:type owl:Class ;
+    rdfs:subClassOf :ExamKind ;
+    dcterms:identifier "laboratory" ;
+    skos:prefLabel "Laboratory"@en ,
+        "Laboratório"@pt-br ,
+        "Laboratorio"@es ;
+    skos:definition "A laboratory exam."@en ,
+        "Um exame de laboratório."@pt-br ,
+        "Un examen de laboratorio."@es .
+
+:Cardiology rdf:type owl:Class ;
+    rdfs:subClassOf :ExamKind ;
+    dcterms:identifier "cardiology" ;
+    skos:prefLabel "Cardiology"@en ,
+        "Cardiologia"@pt-br ,
+        "Cardiología"@es ;
+    skos:definition "A cardiology exam."@en ,
+        "Um exame de cardiologia."@pt-br ,
+        "Un examen de cardiología."@es .
+
+:Pathology rdf:type owl:Class ;
+    rdfs:subClassOf :ExamKind ;
+    dcterms:identifier "pathology" ;
+    skos:prefLabel "Pathology"@en ,
+        "Patologia"@pt-br ,
+        "Patología"@es ;
+    skos:definition "A pathology exam."@en ,
+        "Um exame de patologia."@pt-br ,
+        "Un examen de patología."@es .
+
+:OtherExam rdf:type owl:Class ;
+    rdfs:subClassOf :ExamKind ;
+    dcterms:identifier "other" ;
+    skos:prefLabel "Other"@en ,
+        "Outro"@pt-br ,
+        "Otro"@es ;
+    skos:definition "A clinical exam of another kind."@en ,
+        "Um exame clínico de outro tipo."@pt-br ,
+        "Un examen clínico de otro tipo."@es .
+
+:ExamStatus rdf:type owl:Class ;
+    dcterms:identifier "exam_status" ;
+    rdfs:label "Exam status"@en ,
+        "Situação do exame"@pt-br ,
+        "Estado del examen"@es ;
+    skos:definition "The situation of a clinical exam. Its direct subclasses are the values the status of a clinical exam takes."@en ,
+        "A situação de um exame clínico. Suas subclasses diretas são os valores que a situação de um exame clínico aceita."@pt-br ,
+        "La situación de un examen clínico. Sus subclases directas son los valores que acepta el estado de un examen clínico."@es .
+
+:ExamRequested rdf:type owl:Class ;
+    rdfs:subClassOf :ExamStatus ;
+    dcterms:identifier "requested" ;
+    skos:prefLabel "Requested"@en ,
+        "Solicitado"@pt-br ,
+        "Solicitado"@es ;
+    skos:definition "The exam has been requested and is not yet scheduled."@en ,
+        "O exame foi solicitado e ainda não foi agendado."@pt-br ,
+        "El examen fue solicitado y aún no se ha programado."@es .
+
+:ExamScheduled rdf:type owl:Class ;
+    rdfs:subClassOf :ExamStatus ;
+    dcterms:identifier "scheduled" ;
+    skos:prefLabel "Scheduled"@en ,
+        "Agendado"@pt-br ,
+        "Programado"@es ;
+    skos:definition "The exam is scheduled and has not yet been performed."@en ,
+        "O exame está agendado e ainda não foi realizado."@pt-br ,
+        "El examen está programado y aún no se ha realizado."@es .
+
+:ExamPerformed rdf:type owl:Class ;
+    rdfs:subClassOf :ExamStatus ;
+    dcterms:identifier "performed" ;
+    skos:prefLabel "Performed"@en ,
+        "Realizado"@pt-br ,
+        "Realizado"@es ;
+    skos:definition "The exam has been performed and the report is not yet written."@en ,
+        "O exame foi realizado e o laudo ainda não foi escrito."@pt-br ,
+        "El examen se realizó y el informe aún no se ha escrito."@es .
+
+:ExamReported rdf:type owl:Class ;
+    rdfs:subClassOf :ExamStatus ;
+    dcterms:identifier "reported" ;
+    skos:prefLabel "Reported"@en ,
+        "Laudado"@pt-br ,
+        "Informado"@es ;
+    skos:definition "The clinical report of the exam has been written."@en ,
+        "O laudo do exame foi escrito."@pt-br ,
+        "El informe clínico del examen fue escrito."@es .
+
+:ExamDelivered rdf:type owl:Class ;
+    rdfs:subClassOf :ExamStatus ;
+    dcterms:identifier "delivered" ;
+    skos:prefLabel "Delivered"@en ,
+        "Entregue"@pt-br ,
+        "Entregado"@es ;
+    skos:definition "The clinical report of the exam has been delivered."@en ,
+        "O laudo do exame foi entregue."@pt-br ,
+        "El informe clínico del examen fue entregado."@es .
+
+:ExamCanceled rdf:type owl:Class ;
+    rdfs:subClassOf :ExamStatus ;
+    dcterms:identifier "canceled" ;
+    skos:prefLabel "Canceled"@en ,
+        "Cancelado"@pt-br ,
+        "Cancelado"@es ;
+    skos:definition "The exam will not be performed."@en ,
+        "O exame não será realizado."@pt-br ,
+        "El examen no se realizará."@es .
+
+:PrescriptionStatus rdf:type owl:Class ;
+    dcterms:identifier "prescription_status" ;
+    rdfs:label "Prescription status"@en ,
+        "Situação da prescrição"@pt-br ,
+        "Estado de la prescripción"@es ;
+    skos:definition "The situation of a prescription. Its direct subclasses are the values the status of a prescription takes."@en ,
+        "A situação de uma prescrição. Suas subclasses diretas são os valores que a situação de uma prescrição aceita."@pt-br ,
+        "La situación de una prescripción. Sus subclases directas son los valores que acepta el estado de una prescripción."@es .
+
+:PrescriptionActive rdf:type owl:Class ;
+    rdfs:subClassOf :PrescriptionStatus ;
+    dcterms:identifier "active" ;
+    skos:prefLabel "Active"@en ,
+        "Ativa"@pt-br ,
+        "Activa"@es ;
+    skos:definition "The prescription is in force."@en ,
+        "A prescrição está em vigor."@pt-br ,
+        "La prescripción está vigente."@es .
+
+:PrescriptionCompleted rdf:type owl:Class ;
+    rdfs:subClassOf :PrescriptionStatus ;
+    dcterms:identifier "completed" ;
+    skos:prefLabel "Completed"@en ,
+        "Concluída"@pt-br ,
+        "Completada"@es ;
+    skos:definition "The treatment of the prescription has been completed."@en ,
+        "O tratamento da prescrição foi concluído."@pt-br ,
+        "El tratamiento de la prescripción se completó."@es .
+
+:PrescriptionCanceled rdf:type owl:Class ;
+    rdfs:subClassOf :PrescriptionStatus ;
+    dcterms:identifier "canceled" ;
+    skos:prefLabel "Canceled"@en ,
+        "Cancelada"@pt-br ,
+        "Cancelada"@es ;
+    skos:definition "The prescription will not be carried out."@en ,
+        "A prescrição não será cumprida."@pt-br ,
+        "La prescripción no se llevará a cabo."@es .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:patient rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :Appointment
+            :ClinicalEncounter
+            :ClinicalExam
+            :Prescription
+        )
+    ] ;
+    rdfs:range :Patient ;
+    rdfs:label "Patient"@en ,
+        "Paciente"@pt-br ,
+        "Paciente"@es ;
+    skos:definition "Links an appointment, a clinical encounter, a clinical exam or a prescription to the patient it is of."@en ,
+        "Relaciona um agendamento, um atendimento clínico, um exame clínico ou uma prescrição ao paciente de que é."@pt-br ,
+        "Relaciona una cita, un encuentro clínico, un examen clínico o una prescripción con el paciente del que es."@es .
+
+:practitioner rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :Appointment
+            :ClinicalEncounter
+            :ClinicalExam
+            :Prescription
+        )
+    ] ;
+    rdfs:range :Practitioner ;
+    rdfs:label "Practitioner"@en ,
+        "Profissional de saúde"@pt-br ,
+        "Profesional de la salud"@es ;
+    skos:definition "Links an appointment, a clinical encounter, a clinical exam or a prescription to the practitioner who attends, performs or issues it."@en ,
+        "Relaciona um agendamento, um atendimento clínico, um exame clínico ou uma prescrição ao profissional que atende, realiza ou emite."@pt-br ,
+        "Relaciona una cita, un encuentro clínico, un examen clínico o una prescripción con el profesional que atiende, realiza o emite."@es .
+
+:appointment rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :ClinicalEncounter ;
+    rdfs:range :Appointment ;
+    rdfs:label "Appointment"@en ,
+        "Agendamento"@pt-br ,
+        "Cita"@es ;
+    skos:definition "Links a clinical encounter to the appointment it fulfills."@en ,
+        "Relaciona um atendimento clínico ao agendamento que ele cumpre."@pt-br ,
+        "Relaciona un encuentro clínico con la cita que cumple."@es .
+
+:clinicalEncounter rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            :ClinicalExam
+            :Prescription
+        )
+    ] ;
+    rdfs:range :ClinicalEncounter ;
+    rdfs:label "Clinical encounter"@en ,
+        "Atendimento clínico"@pt-br ,
+        "Encuentro clínico"@es ;
+    skos:definition "Links a clinical exam or a prescription to the clinical encounter it belongs to."@en ,
+        "Relaciona um exame clínico ou uma prescrição ao atendimento clínico a que pertence."@pt-br ,
+        "Relaciona un examen clínico o una prescripción con el encuentro clínico al que pertenece."@es .
+
+:requestingPractitioner rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :ClinicalExam ;
+    rdfs:range :Practitioner ;
+    rdfs:label "Requesting practitioner"@en ,
+        "Profissional solicitante"@pt-br ,
+        "Profesional solicitante"@es ;
+    skos:definition "Links a clinical exam to the practitioner who requested it."@en ,
+        "Relaciona um exame clínico ao profissional que o solicitou."@pt-br ,
+        "Relaciona un examen clínico con el profesional que lo solicitó."@es .
+
+#################################################################
+# Data Properties
+#################################################################
+
+:sex rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "Sex"@en ,
+        "Sexo"@pt-br ,
+        "Sexo"@es ;
+    skos:definition "The sex of the patient: the dcterms:identifier of a direct subclass of PatientSex."@en ,
+        "O sexo do paciente: o dcterms:identifier de uma subclasse direta de PatientSex."@pt-br ,
+        "El sexo del paciente: el dcterms:identifier de una subclase directa de PatientSex."@es .
+
+:healthId rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "Health ID"@en ,
+        "Identificador de saúde"@pt-br ,
+        "Identificador de salud"@es ;
+    skos:definition "The health identifier or identity document of the patient."@en ,
+        "O identificador de saúde ou o documento de identidade do paciente."@pt-br ,
+        "El identificador de salud o el documento de identidad del paciente."@es .
+
+:healthPlan rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "Health plan"@en ,
+        "Plano de saúde"@pt-br ,
+        "Plan de salud"@es ;
+    skos:definition "The health plan or insurance of the patient."@en ,
+        "O plano de saúde ou o seguro do paciente."@pt-br ,
+        "El plan de salud o el seguro del paciente."@es .
+
+:bloodType rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "Blood type"@en ,
+        "Tipo sanguíneo"@pt-br ,
+        "Tipo de sangre"@es ;
+    skos:definition "The blood type of the patient: the dcterms:identifier of a direct subclass of BloodType."@en ,
+        "O tipo sanguíneo do paciente: o dcterms:identifier de uma subclasse direta de BloodType."@pt-br ,
+        "El tipo de sangre del paciente: el dcterms:identifier de una subclase directa de BloodType."@es .
+
+:allergy rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:string ;
+    rdfs:label "Allergy or alert"@en ,
+        "Alergia ou alerta"@pt-br ,
+        "Alergia o alerta"@es ;
+    skos:definition "An allergy or a clinical alert of the patient."@en ,
+        "Uma alergia ou um alerta clínico do paciente."@pt-br ,
+        "Una alergia o una alerta clínica del paciente."@es .
+
+:specialty rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Practitioner ;
+    rdfs:range xsd:string ;
+    rdfs:label "Specialty"@en ,
+        "Especialidade"@pt-br ,
+        "Especialidad"@es ;
+    skos:definition "The specialty of the practitioner."@en ,
+        "A especialidade do profissional."@pt-br ,
+        "La especialidad del profesional."@es .
+
+:professionalLicense rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Practitioner ;
+    rdfs:range xsd:string ;
+    rdfs:label "Professional license"@en ,
+        "Registro profissional"@pt-br ,
+        "Licencia profesional"@es ;
+    skos:definition "The professional license of the practitioner, such as a CRM or a COREN."@en ,
+        "O registro profissional do profissional, como um CRM ou um COREN."@pt-br ,
+        "La licencia profesional del profesional, como un CRM o un COREN."@es .
+
+:practitionerStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Practitioner ;
+    rdfs:range xsd:string ;
+    rdfs:label "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    skos:definition "The status of the practitioner: the dcterms:identifier of a direct subclass of PractitionerStatus."@en ,
+        "A situação do profissional: o dcterms:identifier de uma subclasse direta de PractitionerStatus."@pt-br ,
+        "El estado del profesional: el dcterms:identifier de una subclase directa de PractitionerStatus."@es .
+
+:scheduledAt rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Appointment ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "Scheduled at"@en ,
+        "Agendado para"@pt-br ,
+        "Programada para"@es ;
+    skos:definition "The date and time at which the appointment is scheduled."@en ,
+        "A data e a hora em que o agendamento está marcado."@pt-br ,
+        "La fecha y la hora en que la cita está programada."@es .
+
+:appointmentDuration rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Appointment ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Duration"@en ,
+        "Duração"@pt-br ,
+        "Duración"@es ;
+    skos:definition "The duration of the appointment, in minutes."@en ,
+        "A duração do agendamento, em minutos."@pt-br ,
+        "La duración de la cita, en minutos."@es .
+
+:location rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Appointment ;
+    rdfs:range xsd:string ;
+    rdfs:label "Location"@en ,
+        "Local"@pt-br ,
+        "Lugar"@es ;
+    skos:definition "The room or the location of the appointment."@en ,
+        "A sala ou o local do agendamento."@pt-br ,
+        "La sala o el lugar de la cita."@es .
+
+:appointmentKind rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Appointment ;
+    rdfs:range xsd:string ;
+    rdfs:label "Kind"@en ,
+        "Tipo"@pt-br ,
+        "Tipo"@es ;
+    skos:definition "The kind of the appointment: the dcterms:identifier of a direct subclass of AppointmentKind."@en ,
+        "O tipo do agendamento: o dcterms:identifier de uma subclasse direta de AppointmentKind."@pt-br ,
+        "El tipo de la cita: el dcterms:identifier de una subclase directa de AppointmentKind."@es .
+
+:appointmentStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Appointment ;
+    rdfs:range xsd:string ;
+    rdfs:label "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    skos:definition "The status of the appointment: the dcterms:identifier of a direct subclass of AppointmentStatus."@en ,
+        "A situação do agendamento: o dcterms:identifier de uma subclasse direta de AppointmentStatus."@pt-br ,
+        "El estado de la cita: el dcterms:identifier de una subclase directa de AppointmentStatus."@es .
+
+:encounterDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalEncounter ;
+    rdfs:range xsd:date ;
+    rdfs:label "Encounter date"@en ,
+        "Data do atendimento"@pt-br ,
+        "Fecha del encuentro"@es ;
+    skos:definition "The date of the clinical encounter."@en ,
+        "A data do atendimento clínico."@pt-br ,
+        "La fecha del encuentro clínico."@es .
+
+:chiefComplaint rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalEncounter ;
+    rdfs:range xsd:string ;
+    rdfs:label "Chief complaint"@en ,
+        "Queixa principal"@pt-br ,
+        "Motivo de consulta"@es ;
+    skos:definition "The chief complaint of the clinical encounter."@en ,
+        "A queixa principal do atendimento clínico."@pt-br ,
+        "El motivo de consulta del encuentro clínico."@es .
+
+:assessment rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalEncounter ;
+    rdfs:range xsd:string ;
+    rdfs:label "Assessment"@en ,
+        "Avaliação"@pt-br ,
+        "Evaluación"@es ;
+    skos:definition "The assessment or the diagnosis of the clinical encounter."@en ,
+        "A avaliação ou o diagnóstico do atendimento clínico."@pt-br ,
+        "La evaluación o el diagnóstico del encuentro clínico."@es .
+
+:icdCode rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalEncounter ;
+    rdfs:range xsd:string ;
+    rdfs:label "ICD code"@en ,
+        "Código CID"@pt-br ,
+        "Código CIE"@es ;
+    skos:definition "The ICD code of the assessment or the diagnosis."@en ,
+        "O código CID da avaliação ou do diagnóstico."@pt-br ,
+        "El código CIE de la evaluación o del diagnóstico."@es .
+
+:clinicalPlan rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalEncounter ;
+    rdfs:range xsd:string ;
+    rdfs:label "Clinical plan"@en ,
+        "Plano clínico"@pt-br ,
+        "Plan clínico"@es ;
+    skos:definition "The clinical plan of the encounter."@en ,
+        "O plano clínico do atendimento."@pt-br ,
+        "El plan clínico del encuentro."@es .
+
+:examKind rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalExam ;
+    rdfs:range xsd:string ;
+    rdfs:label "Exam kind"@en ,
+        "Tipo de exame"@pt-br ,
+        "Tipo de examen"@es ;
+    skos:definition "The kind of the clinical exam: the dcterms:identifier of a direct subclass of ExamKind."@en ,
+        "O tipo do exame clínico: o dcterms:identifier de uma subclasse direta de ExamKind."@pt-br ,
+        "El tipo del examen clínico: el dcterms:identifier de una subclase directa de ExamKind."@es .
+
+:examStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalExam ;
+    rdfs:range xsd:string ;
+    rdfs:label "Exam status"@en ,
+        "Situação do exame"@pt-br ,
+        "Estado del examen"@es ;
+    skos:definition "The status of the clinical exam: the dcterms:identifier of a direct subclass of ExamStatus."@en ,
+        "A situação do exame clínico: o dcterms:identifier de uma subclasse direta de ExamStatus."@pt-br ,
+        "El estado del examen clínico: el dcterms:identifier de una subclase directa de ExamStatus."@es .
+
+:performedDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalExam ;
+    rdfs:range xsd:date ;
+    rdfs:label "Performed date"@en ,
+        "Data de realização"@pt-br ,
+        "Fecha de realización"@es ;
+    skos:definition "The date on which the clinical exam was performed."@en ,
+        "A data em que o exame clínico foi realizado."@pt-br ,
+        "La fecha en que se realizó el examen clínico."@es .
+
+:findings rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalExam ;
+    rdfs:range xsd:string ;
+    rdfs:label "Findings"@en ,
+        "Achados"@pt-br ,
+        "Hallazgos"@es ;
+    skos:definition "The findings or the clinical report of the exam."@en ,
+        "Os achados ou o laudo do exame."@pt-br ,
+        "Los hallazgos o el informe clínico del examen."@es .
+
+:conclusion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ClinicalExam ;
+    rdfs:range xsd:string ;
+    rdfs:label "Conclusion"@en ,
+        "Conclusão"@pt-br ,
+        "Conclusión"@es ;
+    skos:definition "The conclusion of the clinical exam."@en ,
+        "A conclusão do exame clínico."@pt-br ,
+        "La conclusión del examen clínico."@es .
+
+:issuedDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Prescription ;
+    rdfs:range xsd:date ;
+    rdfs:label "Issued date"@en ,
+        "Data de emissão"@pt-br ,
+        "Fecha de emisión"@es ;
+    skos:definition "The date on which the prescription was issued."@en ,
+        "A data em que a prescrição foi emitida."@pt-br ,
+        "La fecha en que se emitió la prescripción."@es .
+
+:medication rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Prescription ;
+    rdfs:range xsd:string ;
+    rdfs:label "Medication or therapy"@en ,
+        "Medicamento ou terapia"@pt-br ,
+        "Medicamento o terapia"@es ;
+    skos:definition "The medication or the therapy prescribed."@en ,
+        "O medicamento ou a terapia prescrita."@pt-br ,
+        "El medicamento o la terapia prescrita."@es .
+
+:dosage rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Prescription ;
+    rdfs:range xsd:string ;
+    rdfs:label "Dosage"@en ,
+        "Dose"@pt-br ,
+        "Dosis"@es ;
+    skos:definition "The dosage of the medication or the therapy."@en ,
+        "A dose do medicamento ou da terapia."@pt-br ,
+        "La dosis del medicamento o de la terapia."@es .
+
+:frequency rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Prescription ;
+    rdfs:range xsd:string ;
+    rdfs:label "Frequency"@en ,
+        "Frequência"@pt-br ,
+        "Frecuencia"@es ;
+    skos:definition "How often the medication or the therapy is taken or done."@en ,
+        "Com que frequência o medicamento ou a terapia é tomado ou feito."@pt-br ,
+        "Con qué frecuencia se toma o se hace el medicamento o la terapia."@es .
+
+:prescriptionDuration rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Prescription ;
+    rdfs:range xsd:string ;
+    rdfs:label "Duration"@en ,
+        "Duração"@pt-br ,
+        "Duración"@es ;
+    skos:definition "How long the medication or the therapy lasts."@en ,
+        "Por quanto tempo dura o medicamento ou a terapia."@pt-br ,
+        "Durante cuánto tiempo dura el medicamento o la terapia."@es .
+
+:prescriptionStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Prescription ;
+    rdfs:range xsd:string ;
+    rdfs:label "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    skos:definition "The status of the prescription: the dcterms:identifier of a direct subclass of PrescriptionStatus."@en ,
+        "A situação da prescrição: o dcterms:identifier de uma subclasse direta de PrescriptionStatus."@pt-br ,
+        "El estado de la prescripción: el dcterms:identifier de una subclase directa de PrescriptionStatus."@es .

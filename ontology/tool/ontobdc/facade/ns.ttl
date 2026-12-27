@@ -96,6 +96,15 @@
         "Uma visualização que mostra as geometrias de uma entidade desenhadas sobre o documento em que a entidade foi feita: um só arquivo, com as geometrias nele. Os valores são well-known text, e não arquivos, e o documento é o que a entidade aponta, por isso não tem perfil de arquivos."@pt-br ,
         "Una visualización que muestra las geometrías de una entidad dibujadas sobre el documento en que se hizo la entidad: un solo archivo, con las geometrías en él. Los valores son well-known text, no archivos, y el documento es el que la entidad señala, por lo que no tiene perfil de archivos."@es .
 
+:SerializedImage rdf:type owl:Class ;
+    rdfs:subClassOf :Visualization ;
+    rdfs:label "Serialized image"@en ,
+        "Imagem serializada"@pt-br ,
+        "Imagen serializada"@es ;
+    skos:definition "A visualization that shows the image a field holds in itself, as a data: URI, and lets it be changed. There is no file, so it has no file profile."@en ,
+        "Uma visualização que mostra a imagem que um campo guarda em si, como URI data:, e permite trocá-la. Não há arquivo, por isso não tem perfil de arquivos."@pt-br ,
+        "Una visualización que muestra la imagen que un campo guarda en sí mismo, como URI data:, y permite cambiarla. No hay archivo, por lo que no tiene perfil de archivos."@es .
+
 :TagList rdf:type owl:Class ;
     rdfs:subClassOf :Visualization ;
     rdfs:label "Tag list"@en ,

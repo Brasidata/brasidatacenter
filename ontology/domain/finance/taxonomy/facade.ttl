@@ -1,0 +1,749 @@
+@prefix : <http://datacenter.app.br/ontology/domain/finance/taxonomy/facade.ttl#> .
+@prefix finance: <http://datacenter.app.br/ontology/domain/finance/taxonomy/type.ttl#> .
+@prefix reference: <http://datacenter.app.br/ontology/tool/ontobdc/facade/reference.ttl#> .
+@prefix facade: <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#> .
+@prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/finance/taxonomy/facade.ttl>
+    rdf:type owl:Ontology ;
+    schema:name "Finance Facade"@en ,
+        "Fachada de Finanças"@pt-br ,
+        "Fachada de Finanzas"@es ;
+    schema:description "The public fields of an account, a cost center, a fixed bill, a payable, a receivable and a transaction."@en ,
+        "Os campos públicos de uma conta, de um centro de custo, de uma conta fixa, de uma conta a pagar, de uma conta a receber e de uma transação."@pt-br ,
+        "Los campos públicos de una cuenta, de un centro de costo, de una factura fija, de una cuenta por pagar, de una cuenta por cobrar y de una transacción."@es .
+
+#################################################################
+# Facades
+#################################################################
+
+:AccountFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "account" ;
+    schema:name "Account"@en ,
+        "Conta"@pt-br ,
+        "Cuenta"@es ;
+    schema:alternateName "Accounts"@en ;
+    schema:alternateName "Contas"@pt-br ;
+    schema:alternateName "Cuentas"@es ;
+    facade:isFacadeOf finance:Account ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :AccountTypeField ,
+        :CurrencyField ,
+        :InitialBalanceField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:CostCenterFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "cost_center" ;
+    schema:name "Cost center"@en ,
+        "Centro de custo"@pt-br ,
+        "Centro de costo"@es ;
+    schema:alternateName "Cost centers"@en ;
+    schema:alternateName "Centros de custo"@pt-br ;
+    schema:alternateName "Centros de costo"@es ;
+    facade:isFacadeOf finance:CostCenter ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:FixedBillFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "fixed_bill" ;
+    schema:name "Fixed bill"@en ,
+        "Conta fixa"@pt-br ,
+        "Factura fija"@es ;
+    schema:alternateName "Fixed bills"@en ;
+    schema:alternateName "Contas fixas"@pt-br ;
+    schema:alternateName "Facturas fijas"@es ;
+    facade:isFacadeOf finance:FixedBill ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :AmountField ,
+        :CurrencyField ,
+        :DueDayField ,
+        :StatusField ,
+        :PaymentMethodField ,
+        :CostCenterField ,
+        :AccountField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:PayableFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "payable" ;
+    schema:name "Payable"@en ,
+        "Conta a pagar"@pt-br ,
+        "Cuenta por pagar"@es ;
+    schema:alternateName "Payables"@en ;
+    schema:alternateName "Contas a pagar"@pt-br ;
+    schema:alternateName "Cuentas por pagar"@es ;
+    facade:isFacadeOf finance:Payable ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :AmountField ,
+        :CurrencyField ,
+        :DueDateField ,
+        :PayableKindField ,
+        :StatusField ,
+        :PaymentMethodField ,
+        :CostCenterField ,
+        :AccountField ,
+        :InstallmentNumberField ,
+        :InstallmentTotalField ,
+        :InstallmentGroupField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ReceivableFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "receivable" ;
+    schema:name "Receivable"@en ,
+        "Conta a receber"@pt-br ,
+        "Cuenta por cobrar"@es ;
+    schema:alternateName "Receivables"@en ;
+    schema:alternateName "Contas a receber"@pt-br ;
+    schema:alternateName "Cuentas por cobrar"@es ;
+    facade:isFacadeOf finance:Receivable ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :AmountField ,
+        :CurrencyField ,
+        :DueDateField ,
+        :ReceivableKindField ,
+        :StatusField ,
+        :PaymentMethodField ,
+        :CostCenterField ,
+        :AccountField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:TransactionFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "transaction" ;
+    schema:name "Transaction"@en ,
+        "Transação"@pt-br ,
+        "Transacción"@es ;
+    schema:alternateName "Transactions"@en ;
+    schema:alternateName "Transações"@pt-br ;
+    schema:alternateName "Transacciones"@es ;
+    facade:isFacadeOf finance:Transaction ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :DirectionField ,
+        :TransactionAmountField ,
+        :TransactionCurrencyField ,
+        :SettledAtField ,
+        :RequiredAccountField ,
+        :TransactionCostCenterField ,
+        :TransactionPaymentMethodField ,
+        :SettledFixedBillField ,
+        :SettledPayableField ,
+        :SettledReceivableField ,
+        :ReferenceMonthField ,
+        :SettlementField ,
+        :ReversesField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:TransactionReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf finance:Transaction ;
+    facade:hasFacadeField :TitleField .
+
+:AccountReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf finance:Account ;
+    facade:hasFacadeField :TitleField .
+
+:CostCenterReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf finance:CostCenter ;
+    facade:hasFacadeField :TitleField .
+
+:FixedBillReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf finance:FixedBill ;
+    facade:hasFacadeField :TitleField .
+
+:PayableReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf finance:Payable ;
+    facade:hasFacadeField :TitleField .
+
+:ReceivableReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf finance:Receivable ;
+    facade:hasFacadeField :TitleField .
+
+#################################################################
+# Fields
+#################################################################
+
+:GlobalIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "global_id" ;
+    schema:name "Global ID"@en ,
+        "Identificador global"@pt-br ,
+        "Identificador global"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 0 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:hasDefault facade:UuidGenerator ;
+    facade:mapsToResource dcterms:identifier .
+
+:TitleField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
+    schema:identifier "title" ;
+    schema:name "Title"@en ,
+        "Título"@pt-br ,
+        "Título"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 1 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:title .
+
+:DescriptionField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
+    schema:identifier "description" ;
+    schema:name "Description"@en ,
+        "Descrição"@pt-br ,
+        "Descripción"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 2 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:description .
+
+:CreatedAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "created_at" ;
+    schema:name "Created at"@en ,
+        "Criado em"@pt-br ,
+        "Creado el"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    facade:fieldOrder 3 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:hasDefault facade:CurrentDateTimeGenerator ;
+    facade:mapsToResource dcterms:created .
+
+:AccountTypeField
+    rdf:type facade:FacadeField ;
+    schema:identifier "account_type" ;
+    schema:name "Account type"@en ,
+        "Tipo de conta"@pt-br ,
+        "Tipo de cuenta"@es ;
+    schema:description "The type of the account (dcterms:identifier of a subclass of AccountType): checking, savings, cash, credit_card, investment or digital_wallet."@en ,
+        "O tipo da conta (dcterms:identifier de uma subclasse de AccountType): checking, savings, cash, credit_card, investment ou digital_wallet."@pt-br ,
+        "El tipo de la cuenta (dcterms:identifier de una subclase de AccountType): checking, savings, cash, credit_card, investment o digital_wallet."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:AccountType ;
+    facade:mapsToResource finance:accountType .
+
+:CurrencyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "currency" ;
+    schema:name "Currency"@en ,
+        "Moeda"@pt-br ,
+        "Moneda"@es ;
+    schema:description "The ISO 4217 code of the currency, such as BRL."@en ,
+        "O código ISO 4217 da moeda, como BRL."@pt-br ,
+        "El código ISO 4217 de la moneda, como BRL."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:pattern "[A-Z]{3}" ;
+    facade:mapsToResource schema:priceCurrency .
+
+:InitialBalanceField
+    rdf:type facade:FacadeField ;
+    schema:identifier "initial_balance" ;
+    schema:name "Initial balance"@en ,
+        "Saldo inicial"@pt-br ,
+        "Saldo inicial"@es ;
+    schema:description "The balance of the account before any settled transaction. The current balance is this value plus the settled transactions of the account."@en ,
+        "O saldo da conta antes de qualquer transação liquidada. O saldo atual é este valor mais as transações liquidadas da conta."@pt-br ,
+        "El saldo de la cuenta antes de cualquier transacción liquidada. El saldo actual es este valor más las transacciones liquidadas de la cuenta."@es ;
+    facade:fieldDatatype xsd:decimal ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource finance:initialBalance .
+
+:AmountField
+    rdf:type facade:FacadeField ;
+    schema:identifier "amount" ;
+    schema:name "Amount"@en ,
+        "Valor"@pt-br ,
+        "Importe"@es ;
+    facade:fieldDatatype xsd:decimal ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:minExclusive 0 ;
+    facade:mapsToResource schema:price .
+
+:DueDayField
+    rdf:type facade:FacadeField ;
+    schema:identifier "due_day" ;
+    schema:name "Due day"@en ,
+        "Dia de vencimento"@pt-br ,
+        "Día de vencimiento"@es ;
+    schema:description "The day of the month, from 1 to 31, on which the fixed bill is due."@en ,
+        "O dia do mês, de 1 a 31, em que a conta fixa vence."@pt-br ,
+        "El día del mes, de 1 a 31, en que vence la factura fija."@es ;
+    facade:fieldDatatype xsd:integer ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:pattern "([1-9]|[12][0-9]|3[01])" ;
+    facade:mapsToResource finance:dueDay .
+
+:DueDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "due_date" ;
+    schema:name "Due date"@en ,
+        "Vencimento"@pt-br ,
+        "Vencimiento"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:paymentDueDate .
+
+:PayableKindField
+    rdf:type facade:FacadeField ;
+    schema:identifier "payable_kind" ;
+    schema:name "Payable kind"@en ,
+        "Tipo de conta a pagar"@pt-br ,
+        "Tipo de cuenta por pagar"@es ;
+    schema:description "The kind of the payable (dcterms:identifier of a subclass of PayableKind): fixed, variable or installment."@en ,
+        "O tipo da conta a pagar (dcterms:identifier de uma subclasse de PayableKind): fixed, variable ou installment."@pt-br ,
+        "El tipo de la cuenta por pagar (dcterms:identifier de una subclase de PayableKind): fixed, variable o installment."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:PayableKind ;
+    facade:mapsToResource finance:payableKind .
+
+:ReceivableKindField
+    rdf:type facade:FacadeField ;
+    schema:identifier "receivable_kind" ;
+    schema:name "Receivable kind"@en ,
+        "Tipo de conta a receber"@pt-br ,
+        "Tipo de cuenta por cobrar"@es ;
+    schema:description "The kind of the receivable (dcterms:identifier of a subclass of ReceivableKind): salary, service, recurring or other."@en ,
+        "O tipo da conta a receber (dcterms:identifier de uma subclasse de ReceivableKind): salary, service, recurring ou other."@pt-br ,
+        "El tipo de la cuenta por cobrar (dcterms:identifier de una subclase de ReceivableKind): salary, service, recurring u other."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:ReceivableKind ;
+    facade:mapsToResource finance:receivableKind .
+
+:StatusField
+    rdf:type facade:FacadeField ;
+    schema:identifier "status" ;
+    schema:name "Status"@en ,
+        "Situação"@pt-br ,
+        "Estado"@es ;
+    schema:description "The status of the entry (dcterms:identifier of a subclass of EntryStatus): pending, settled, overdue or canceled."@en ,
+        "A situação do lançamento (dcterms:identifier de uma subclasse de EntryStatus): pending, settled, overdue ou canceled."@pt-br ,
+        "El estado del asiento (dcterms:identifier de una subclase de EntryStatus): pending, settled, overdue o canceled."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 8 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:EntryStatus ;
+    facade:mapsToResource finance:entryStatus .
+
+:PaymentMethodField
+    rdf:type facade:FacadeField ;
+    schema:identifier "payment_method" ;
+    schema:name "Payment method"@en ,
+        "Forma de pagamento"@pt-br ,
+        "Forma de pago"@es ;
+    schema:description "How the money is paid or received (dcterms:identifier of a subclass of PaymentMethod): pix, credit_card, debit_card, boleto, bank_transfer or cash."@en ,
+        "Como o dinheiro é pago ou recebido (dcterms:identifier de uma subclasse de PaymentMethod): pix, credit_card, debit_card, boleto, bank_transfer ou cash."@pt-br ,
+        "Cómo se paga o se cobra el dinero (dcterms:identifier de una subclase de PaymentMethod): pix, credit_card, debit_card, boleto, bank_transfer o cash."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 9 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:PaymentMethod ;
+    facade:mapsToResource finance:paymentMethod .
+
+:CostCenterField
+    rdf:type facade:FacadeField ;
+    schema:identifier "cost_center" ;
+    schema:name "Cost center"@en ,
+        "Centro de custo"@pt-br ,
+        "Centro de costo"@es ;
+    schema:description "The IRI, in the container graph, of the cost center this entry belongs to."@en ,
+        "O IRI, no grafo do container, do centro de custo a que este lançamento pertence."@pt-br ,
+        "El IRI, en el grafo del contenedor, del centro de costo al que pertenece este asiento."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 10 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :CostCenterReferenceFacade ;
+    sh:class finance:CostCenter ;
+    facade:mapsToResource finance:costCenter .
+
+:AccountField
+    rdf:type facade:FacadeField ;
+    schema:identifier "account" ;
+    schema:name "Account"@en ,
+        "Conta"@pt-br ,
+        "Cuenta"@es ;
+    schema:description "The IRI, in the container graph, of the account the money sits in or flows through."@en ,
+        "O IRI, no grafo do container, da conta em que o dinheiro fica ou por onde circula."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la cuenta en la que está o por la que circula el dinero."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 11 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :AccountReferenceFacade ;
+    sh:class finance:Account ;
+    facade:mapsToResource finance:account .
+
+:RequiredAccountField
+    rdf:type facade:FacadeField ;
+    schema:identifier "account" ;
+    schema:name "Account"@en ,
+        "Conta"@pt-br ,
+        "Cuenta"@es ;
+    schema:description "The IRI, in the container graph, of the account the settled money sits in or flows through."@en ,
+        "O IRI, no grafo do container, da conta em que o dinheiro liquidado fica ou por onde circula."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la cuenta en la que está o por la que circula el dinero liquidado."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 8 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :AccountReferenceFacade ;
+    sh:class finance:Account ;
+    facade:mapsToResource finance:account .
+
+:InstallmentNumberField
+    rdf:type facade:FacadeField ;
+    schema:identifier "installment_number" ;
+    schema:name "Installment number"@en ,
+        "Número da parcela"@pt-br ,
+        "Número de la cuota"@es ;
+    facade:fieldDatatype xsd:integer ;
+    facade:fieldOrder 12 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource finance:installmentNumber .
+
+:InstallmentTotalField
+    rdf:type facade:FacadeField ;
+    schema:identifier "installment_total" ;
+    schema:name "Installment total"@en ,
+        "Total de parcelas"@pt-br ,
+        "Total de cuotas"@es ;
+    facade:fieldDatatype xsd:integer ;
+    facade:fieldOrder 13 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource finance:installmentTotal .
+
+:InstallmentGroupField
+    rdf:type facade:FacadeField ;
+    schema:identifier "installment_group" ;
+    schema:name "Installment group"@en ,
+        "Grupo de parcelas"@pt-br ,
+        "Grupo de cuotas"@es ;
+    schema:description "The identifier that groups the installments of the same payable."@en ,
+        "O identificador que agrupa as parcelas da mesma conta a pagar."@pt-br ,
+        "El identificador que agrupa las cuotas de la misma cuenta por pagar."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 14 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource finance:installmentGroup .
+
+:DirectionField
+    rdf:type facade:FacadeField ;
+    schema:identifier "direction" ;
+    schema:name "Direction"@en ,
+        "Direção"@pt-br ,
+        "Dirección"@es ;
+    schema:description "Whether the transaction brings money in or takes money out (dcterms:identifier of a subclass of TransactionDirection): in or out."@en ,
+        "Se a transação traz dinheiro ou tira dinheiro (dcterms:identifier de uma subclasse de TransactionDirection): in ou out."@pt-br ,
+        "Si la transacción trae dinero o saca dinero (dcterms:identifier de una subclase de TransactionDirection): in u out."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:TransactionDirection ;
+    facade:mapsToResource finance:direction .
+
+:SettledAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "settled_at" ;
+    schema:name "Settled at"@en ,
+        "Liquidada em"@pt-br ,
+        "Liquidada el"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource finance:settledAt .
+
+:SettledFixedBillField
+    rdf:type facade:FacadeField ;
+    schema:identifier "fixed_bill" ;
+    schema:name "Fixed bill"@en ,
+        "Conta fixa"@pt-br ,
+        "Factura fija"@es ;
+    schema:description "The IRI, in the container graph, of the fixed bill this transaction settled."@en ,
+        "O IRI, no grafo do container, da conta fixa que esta transação liquidou."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la factura fija que liquidó esta transacción."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 11 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :FixedBillReferenceFacade ;
+    facade:mapsToResource finance:settledFixedBill .
+
+:SettledPayableField
+    rdf:type facade:FacadeField ;
+    schema:identifier "payable" ;
+    schema:name "Payable"@en ,
+        "Conta a pagar"@pt-br ,
+        "Cuenta por pagar"@es ;
+    schema:description "The IRI, in the container graph, of the payable this transaction settled."@en ,
+        "O IRI, no grafo do container, da conta a pagar que esta transação liquidou."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la cuenta por pagar que liquidó esta transacción."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 12 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :PayableReferenceFacade ;
+    facade:mapsToResource finance:settledPayable .
+
+:SettledReceivableField
+    rdf:type facade:FacadeField ;
+    schema:identifier "receivable" ;
+    schema:name "Receivable"@en ,
+        "Conta a receber"@pt-br ,
+        "Cuenta por cobrar"@es ;
+    schema:description "The IRI, in the container graph, of the receivable this transaction settled."@en ,
+        "O IRI, no grafo do container, da conta a receber que esta transação liquidou."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la cuenta por cobrar que liquidó esta transacción."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 13 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :ReceivableReferenceFacade ;
+    facade:mapsToResource finance:settledReceivable .
+
+:TransactionAmountField
+    rdf:type facade:FacadeField ;
+    schema:identifier "amount" ;
+    schema:name "Amount"@en ,
+        "Valor"@pt-br ,
+        "Importe"@es ;
+    facade:fieldDatatype xsd:decimal ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:minExclusive 0 ;
+    facade:mapsToResource schema:price .
+
+:TransactionCurrencyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "currency" ;
+    schema:name "Currency"@en ,
+        "Moeda"@pt-br ,
+        "Moneda"@es ;
+    schema:description "The ISO 4217 code of the currency, such as BRL."@en ,
+        "O código ISO 4217 da moeda, como BRL."@pt-br ,
+        "El código ISO 4217 de la moneda, como BRL."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:pattern "[A-Z]{3}" ;
+    facade:mapsToResource schema:priceCurrency .
+
+:TransactionCostCenterField
+    rdf:type facade:FacadeField ;
+    schema:identifier "cost_center" ;
+    schema:name "Cost center"@en ,
+        "Centro de custo"@pt-br ,
+        "Centro de costo"@es ;
+    schema:description "The IRI, in the container graph, of the cost center this transaction belongs to."@en ,
+        "O IRI, no grafo do container, do centro de custo a que esta transação pertence."@pt-br ,
+        "El IRI, en el grafo del contenedor, del centro de costo al que pertenece esta transacción."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :CostCenterReferenceFacade ;
+    sh:class finance:CostCenter ;
+    facade:mapsToResource finance:costCenter .
+
+:TransactionPaymentMethodField
+    rdf:type facade:FacadeField ;
+    schema:identifier "payment_method" ;
+    schema:name "Payment method"@en ,
+        "Forma de pagamento"@pt-br ,
+        "Forma de pago"@es ;
+    schema:description "How the money is paid or received (dcterms:identifier of a subclass of PaymentMethod): pix, credit_card, debit_card, boleto, bank_transfer or cash."@en ,
+        "Como o dinheiro é pago ou recebido (dcterms:identifier de uma subclasse de PaymentMethod): pix, credit_card, debit_card, boleto, bank_transfer ou cash."@pt-br ,
+        "Cómo se paga o se cobra el dinero (dcterms:identifier de una subclase de PaymentMethod): pix, credit_card, debit_card, boleto, bank_transfer o cash."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 10 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:PaymentMethod ;
+    facade:mapsToResource finance:paymentMethod .
+
+:ReferenceMonthField
+    rdf:type facade:FacadeField ;
+    schema:identifier "reference_month" ;
+    schema:name "Reference month"@en ,
+        "Mês de referência"@pt-br ,
+        "Mes de referencia"@es ;
+    schema:description "The month, as YYYY-MM, of the fixed bill this transaction paid."@en ,
+        "O mês, como AAAA-MM, da conta fixa que esta transação pagou."@pt-br ,
+        "El mes, como AAAA-MM, de la factura fija que esta transacción pagó."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 14 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    sh:pattern "[0-9]{4}-(0[1-9]|1[0-2])" ;
+    facade:mapsToResource finance:referenceMonth .
+
+:SettlementField
+    rdf:type facade:FacadeField ;
+    schema:identifier "settlement" ;
+    schema:name "Settlement"@en ,
+        "Quitação"@pt-br ,
+        "Liquidación"@es ;
+    schema:description "Whether the payment closes the entry it pays or leaves the rest of it open (dcterms:identifier of a subclass of Settlement): full or partial."@en ,
+        "Se o pagamento encerra o lançamento que paga ou deixa o restante em aberto (dcterms:identifier de uma subclasse de Settlement): full ou partial."@pt-br ,
+        "Si el pago cierra el asiento que paga o deja el resto pendiente (dcterms:identifier de una subclase de Settlement): full o partial."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 15 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasValuesFromSubclassesOf finance:Settlement ;
+    facade:mapsToResource finance:settlement .
+
+:ReversesField
+    rdf:type facade:FacadeField ;
+    schema:identifier "reverses" ;
+    schema:name "Reverses"@en ,
+        "Estorna"@pt-br ,
+        "Revierte"@es ;
+    schema:description "The transaction this one reverses."@en ,
+        "A transação que esta estorna."@pt-br ,
+        "La transacción que esta revierte."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 16 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :TransactionReferenceFacade ;
+    sh:class finance:Transaction ;
+    facade:mapsToResource finance:reverses .

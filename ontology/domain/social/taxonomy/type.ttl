@@ -86,7 +86,7 @@ sioc:Post rdf:type owl:Class .
         "Un ser humano, conocido por su nombre y por los medios de contacto."@es .
 
 :Organization rdf:type owl:Class ;
-    rdfs:subClassOf :SocialAgent, dul:Organization, schema:Organization, prov:Organization ;
+    rdfs:subClassOf obdc:DataEntity, :SocialAgent, dul:Organization, schema:Organization, prov:Organization ;
     dcterms:identifier "organization" ;
     rdfs:label "Organization"@en ,
         "Organização"@pt-br ,
@@ -158,3 +158,47 @@ sioc:Post rdf:type owl:Class .
     skos:definition "A resource of the web that can be read and cited, known by its address and by a title."@en ,
         "Um recurso da web que pode ser lido e citado, conhecido pelo seu endereço e por um título."@pt-br ,
         "Un recurso de la web que puede leerse y citarse, conocido por su dirección y por un título."@es .
+
+#################################################################
+# Business relationship
+#################################################################
+
+:BusinessRelationship rdf:type owl:Class ;
+    rdfs:subClassOf dul:Concept ;
+    dcterms:identifier "business_relationship" ;
+    rdfs:label "Business relationship"@en ,
+        "Relação comercial"@pt-br ,
+        "Relación comercial"@es ;
+    skos:definition "What an organization is to whoever keeps the container. Its direct subclasses are the values the relationship of an organization takes."@en ,
+        "O que uma organização é para quem mantém o container. Suas subclasses diretas são os valores que a relação de uma organização aceita."@pt-br ,
+        "Lo que una organización es para quien mantiene el contenedor. Sus subclases directas son los valores que acepta la relación de una organización."@es .
+
+:ClientRelationship rdf:type owl:Class ;
+    rdfs:subClassOf :BusinessRelationship ;
+    dcterms:identifier "client" ;
+    skos:prefLabel "Client"@en ,
+        "Cliente"@pt-br ,
+        "Cliente"@es ;
+    skos:definition "The organization buys from whoever keeps the container."@en ,
+        "A organização compra de quem mantém o container."@pt-br ,
+        "La organización compra a quien mantiene el contenedor."@es .
+
+:SupplierRelationship rdf:type owl:Class ;
+    rdfs:subClassOf :BusinessRelationship ;
+    dcterms:identifier "supplier" ;
+    skos:prefLabel "Supplier"@en ,
+        "Fornecedor"@pt-br ,
+        "Proveedor"@es ;
+    skos:definition "The organization sells to whoever keeps the container."@en ,
+        "A organização vende para quem mantém o container."@pt-br ,
+        "La organización vende a quien mantiene el contenedor."@es .
+
+:relationship rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Organization ;
+    rdfs:range xsd:string ;
+    rdfs:label "Relationship"@en ,
+        "Relação"@pt-br ,
+        "Relación"@es ;
+    skos:definition "The relationships the organization has with whoever keeps the container: the identifiers of the subclasses of BusinessRelationship."@en ,
+        "As relações que a organização tem com quem mantém o container: os identificadores das subclasses de BusinessRelationship."@pt-br ,
+        "Las relaciones que la organización tiene con quien mantiene el contenedor: los identificadores de las subclases de BusinessRelationship."@es .

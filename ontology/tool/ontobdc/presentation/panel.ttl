@@ -1,0 +1,246 @@
+@prefix : <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+@prefix feat: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
+@prefix event: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/event.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+
+<http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl> rdf:type owl:Ontology ;
+    owl:imports <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> ;
+    owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl/0.2.0> ;
+    rdfs:comment "The core panels of the digital dock (ontobdc-ddock), their areas and groups. An addon catalog imports this file for the dock areas and declares its own panels, menus and groups."@en ,
+                 "Os painéis do núcleo do dock digital (ontobdc-ddock), as suas áreas e grupos. O catálogo de um addon importa este arquivo pelas áreas do dock e declara os seus próprios painéis, menus e grupos."@pt-BR .
+
+# Dock areas
+:LeftPane a owl:NamedIndividual , feat:DockArea ; rdfs:label "Left pane"@en , "Painel esquerdo"@pt-BR .
+:MainSurface a owl:NamedIndividual , feat:DockArea ; rdfs:label "Main surface"@en , "Superfície principal"@pt-BR .
+:BottomArea a owl:NamedIndividual , feat:DockArea ; rdfs:label "Bottom area"@en , "Área inferior"@pt-BR .
+:AssistantPane a owl:NamedIndividual , feat:DockArea ; rdfs:label "Assistant pane"@en , "Painel do assistente"@pt-BR .
+
+# Groups of the explorer
+:ExplorerFilesGroup a owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "files" ;
+    feat:groupOf :ExplorerPanel ;
+    feat:activatedBy event:ExplorerGroupActivatedEvent ;
+    rdfs:label "Files"@en , "Arquivos"@pt-BR .
+
+:ExplorerTagsGroup a owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "tags" ;
+    feat:groupOf :ExplorerPanel ;
+    feat:activatedBy event:ExplorerGroupActivatedEvent ;
+    rdfs:label "Tags"@en , "Etiquetas"@pt-BR .
+
+:ExplorerHistoryGroup a owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "history" ;
+    feat:groupOf :ExplorerPanel ;
+    feat:activatedBy event:ExplorerGroupActivatedEvent ;
+    rdfs:label "History"@en , "Histórico"@pt-BR .
+
+# Dynamic groups of the database: one for each dataset of the open container.
+:DatabaseDatasetsGroup a owl:NamedIndividual , feat:DynamicPanelGroup ;
+    feat:groupOf :DatabasePanel ;
+    feat:activatedBy event:DatabaseGroupActivatedEvent ;
+    rdfs:label "Datasets"@en , "Datasets"@pt-BR ;
+    rdfs:comment "Each dataset of the open container is one group of the database. The identifier of a group at runtime is the path of the dataset in the container."@en ,
+                 "Cada dataset do container aberto é um grupo do banco de dados. O identificador de um grupo em execução é o caminho do dataset no container."@pt-BR .
+
+# Panels
+:HomePanel a owl:NamedIndividual , feat:TabPanel ;
+    feat:componentName "home" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Home"@en , "Início"@pt-BR ;
+    rdfs:comment "The welcome tab."@en ,
+                 "A aba de boas-vindas."@pt-BR .
+
+:ListingPanel a owl:NamedIndividual , feat:ResultPanel ;
+    feat:componentName "listing" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Listing"@en , "Listagem"@pt-BR ;
+    rdfs:comment "The listing of the entities or files a command found."@en ,
+                 "A listagem das entidades ou dos arquivos que um comando encontrou."@pt-BR .
+
+:CommandResultPanel a owl:NamedIndividual , feat:ResultPanel ;
+    feat:componentName "result" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Result"@en , "Resultado"@pt-BR ;
+    rdfs:comment "The large answer of a command, in tabs."@en ,
+                 "A resposta grande de um comando, em abas."@pt-BR .
+
+:LoginPanel a owl:NamedIndividual , feat:TabPanel ;
+    feat:componentName "login" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Login"@en , "Entrar"@pt-BR ;
+    rdfs:comment "The sign in of the user."@en ,
+                 "A entrada do usuário."@pt-BR .
+
+:AssistantPanel a owl:NamedIndividual , feat:DigitalAssistantPanel ;
+    feat:componentName "assistant" ;
+    feat:hostedIn :AssistantPane ;
+    rdfs:label "Assistant"@en , "Assistente"@pt-BR ;
+    rdfs:comment "The conversation with the assistant."@en ,
+                 "A conversa com o assistente."@pt-BR .
+
+:ExplorerPanel a owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "explorer" ;
+    feat:menuIdentifier "explorer" ;
+    feat:hostedIn :LeftPane ;
+    feat:hasGroup :ExplorerFilesGroup , :ExplorerTagsGroup , :ExplorerHistoryGroup ;
+    rdfs:label "Explorer"@en , "Explorador"@pt-BR ;
+    rdfs:comment "The tree of the container, in groups."@en ,
+                 "A árvore do container, em grupos."@pt-BR .
+
+:DatabasePanel a owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "database" ;
+    feat:menuIdentifier "database" ;
+    feat:hostedIn :LeftPane ;
+    feat:hasGroup :DatabaseDatasetsGroup ;
+    rdfs:label "Database"@en , "Banco de dados"@pt-BR ;
+    rdfs:comment "The database view of the container. Its groups are dynamic: one for each dataset."@en ,
+                 "A visão de banco de dados do container. Os seus grupos são dinâmicos: um para cada dataset."@pt-BR .
+
+:TerminalPanel a owl:NamedIndividual , feat:ToolPanel ;
+    feat:componentName "terminal" ;
+    feat:hostedIn :BottomArea ;
+    rdfs:label "Terminal"@en , "Terminal"@pt-BR ;
+    rdfs:comment "The terminal of the dock."@en ,
+                 "O terminal do dock."@pt-BR .
+
+:DebugPanel a owl:NamedIndividual , feat:ToolPanel ;
+    feat:componentName "debug" ;
+    feat:hostedIn :BottomArea ;
+    rdfs:label "Debug"@en , "Depuração"@pt-BR ;
+    rdfs:comment "The debug log."@en ,
+                 "O log de depuração."@pt-BR .
+
+:QueuePanel a owl:NamedIndividual , feat:ToolPanel ;
+    feat:componentName "queue" ;
+    feat:hostedIn :BottomArea ;
+    rdfs:label "Queue"@en , "Fila"@pt-BR ;
+    rdfs:comment "The queue of commands."@en ,
+                 "A fila de comandos."@pt-BR .
+
+:JobsPanel a owl:NamedIndividual , feat:ToolPanel ;
+    feat:componentName "jobs" ;
+    feat:hostedIn :BottomArea ;
+    rdfs:label "Jobs"@en , "Tarefas"@pt-BR ;
+    rdfs:comment "The commands the server is running and has run in the container. It is there only for a container of a server."@en ,
+                 "Os comandos que o servidor está executando e já executou no container. Só existe para um container de um servidor."@pt-BR .
+
+:EntityTabPanel a owl:NamedIndividual , feat:EntityPanel ;
+    feat:componentName "entity" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Entity"@en , "Entidade"@pt-BR ;
+    rdfs:comment "An entity of the container."@en ,
+                 "Uma entidade do container."@pt-BR .
+
+:EntityNewPanel a owl:NamedIndividual , feat:EntityPanel ;
+    feat:componentName "entity_new" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "New entity"@en , "Nova entidade"@pt-BR ;
+    rdfs:comment "The form of a new entity."@en ,
+                 "O formulário de uma nova entidade."@pt-BR .
+
+:TablePanel a owl:NamedIndividual , feat:EntityPanel ;
+    feat:componentName "table" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Table"@en , "Tabela"@pt-BR ;
+    rdfs:comment "A table of entities."@en ,
+                 "Uma tabela de entidades."@pt-BR .
+
+:TagPanel a owl:NamedIndividual , feat:EntityPanel ;
+    feat:componentName "tag" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Tag"@en , "Etiqueta"@pt-BR ;
+    rdfs:comment "The entities that carry a tag."@en ,
+                 "As entidades que têm uma etiqueta."@pt-BR .
+
+:MdPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "md" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "md" ;
+    feat:opensFileExtension "markdown" ;
+    rdfs:label "Markdown"@en , "Markdown"@pt-BR ;
+    rdfs:comment "Markdown files."@en ,
+                 "Arquivos Markdown."@pt-BR .
+
+:TxtPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "txt" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "txt" ;
+    rdfs:label "Text"@en , "Texto"@pt-BR ;
+    rdfs:comment "Text files."@en ,
+                 "Arquivos de texto."@pt-BR .
+
+:HtmlPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "html" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "html" ;
+    feat:opensFileExtension "htm" ;
+    rdfs:label "HTML"@en , "HTML"@pt-BR ;
+    rdfs:comment "HTML files."@en ,
+                 "Arquivos HTML."@pt-BR .
+
+:CsvPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "csv" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "csv" ;
+    rdfs:label "CSV"@en , "CSV"@pt-BR ;
+    rdfs:comment "CSV files."@en ,
+                 "Arquivos CSV."@pt-BR .
+
+:XlsxPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "xlsx" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "xlsx" ;
+    feat:opensFileExtension "xls" ;
+    rdfs:label "Spreadsheet"@en , "Planilha"@pt-BR ;
+    rdfs:comment "Spreadsheets."@en ,
+                 "Planilhas."@pt-BR .
+
+:DocxPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "docx" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "docx" ;
+    rdfs:label "Word document"@en , "Documento Word"@pt-BR ;
+    rdfs:comment "Word documents."@en ,
+                 "Documentos Word."@pt-BR .
+
+:PdfPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "pdf" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "pdf" ;
+    rdfs:label "PDF"@en , "PDF"@pt-BR ;
+    rdfs:comment "PDF files."@en ,
+                 "Arquivos PDF."@pt-BR .
+
+:ImagePanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "image" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "png" ;
+    feat:opensFileExtension "jpg" ;
+    feat:opensFileExtension "jpeg" ;
+    feat:opensFileExtension "gif" ;
+    feat:opensFileExtension "webp" ;
+    feat:opensFileExtension "bmp" ;
+    feat:opensFileExtension "svg" ;
+    rdfs:label "Image"@en , "Imagem"@pt-BR ;
+    rdfs:comment "Images."@en ,
+                 "Imagens."@pt-BR .
+
+:HeicPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "heic" ;
+    feat:hostedIn :MainSurface ;
+    feat:opensFileExtension "heic" ;
+    feat:opensFileExtension "heif" ;
+    rdfs:label "HEIC"@en , "HEIC"@pt-BR ;
+    rdfs:comment "HEIC images."@en ,
+                 "Imagens HEIC."@pt-BR .
+
+:HeicOriginalPanel a owl:NamedIndividual , feat:FileViewerPanel ;
+    feat:componentName "heic-original" ;
+    feat:hostedIn :MainSurface ;
+    rdfs:label "Original HEIC"@en , "HEIC original"@pt-BR ;
+    rdfs:comment "The original file of a HEIC image."@en ,
+                 "O arquivo original de uma imagem HEIC."@pt-BR .
