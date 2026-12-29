@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
-from rdflib import Namespace
+from rdflib import Graph, Namespace
 from rdflib.namespace import DCTERMS, RDF, RDFS
 
 from brasidatacenter.resources import ontology_path
@@ -24,7 +25,7 @@ def _in(tag: str | None, wanted: str) -> bool:
     return tag == wanted or tag.startswith(f"{wanted}-")
 
 
-def interpretation_utterances(language: str) -> list[dict[str, str]]:
+def interpretation_utterances(language: str) -> list[dict[str, object]]:
     """
     Return every way of asking for an interpretation that the usage ontology has in ``language``, as
     ``{"interpretation": str, "label": str, "command_id": str, "command_line": str, "parameters": dict[str, str],
@@ -43,21 +44,67 @@ def interpretation_utterances(language: str) -> list[dict[str, str]]:
             that the code ontology does not register, has not exactly one command line, or asks for a value no parameter
             of ``usage/parameter.ttl`` describes.
     """
+    found = _utterances(
+        parsed(ontology_path(*_USAGE_PATH)),
+        _sources(parsed(ontology_path(*_PARAMETERS_PATH))),
+        language,
+    )
+    return [{**item, "interpretation": str(item["interpretation"]).rsplit("#", 1)[-1]} for item in found]
+
+
+def addon_interpretation_utterances(language: str, usage_folder: Path) -> list[dict[str, object]]:
+    """
+    Return every way of asking for the interpretations an addon brings, as :func:`interpretation_utterances` returns the ones
+    of the usage ontology. ``usage_folder`` is the ``ontology/usage`` folder of the addon: its ``interpretation.ttl`` has the
+    interpretations, in the same vocabulary, and its ``parameter.ttl``, when it has one, the parameters only their command
+    lines ask for; the ones of the usage ontology can be asked for too. ``interpretation`` is the whole IRI of the individual,
+    so that two addons never bring the same name.
+
+    Raises:
+        FileNotFoundError: the folder has no ``interpretation.ttl``.
+        ValueError: what :func:`interpretation_utterances` raises, or a parameter of the addon has the identifier of one of the
+            usage ontology.
+    """
+    interpretations = usage_folder / _USAGE_PATH[-1]
+    if not interpretations.is_file():
+        raise FileNotFoundError(f"The addon has no interpretations: {interpretations} does not exist.")
+
+    sources = _sources(parsed(ontology_path(*_PARAMETERS_PATH)))
+    parameters = usage_folder / _PARAMETERS_PATH[-1]
+    if parameters.is_file():
+        own = _sources(parsed(parameters))
+        repeated = sorted(own.keys() & sources.keys())
+        if repeated:
+            raise ValueError(f"{parameters} describes {repeated}, which the usage ontology already describes.")
+        sources = {**sources, **own}
+
+    return _utterances(parsed(interpretations), sources, language)
+
+
+def _sources(parameters: Graph) -> dict[str, str]:
+    """
+    The identifier of the source of each parameter of the graph, by the identifier of the parameter. The sources are the
+    ones the usage ontology has, whichever graph describes the parameter.
+    """
+    known = parsed(ontology_path(*_PARAMETERS_PATH))
+    sources: dict[str, str] = {}
+    for parameter in parameters.subjects(RDF.type, _USAGE.Parameter):
+        source = parameters.value(parameter, _USAGE.source)
+        source_id = known.value(source, DCTERMS.identifier) if source is not None else None
+        if source_id is None:
+            raise ValueError(f"The parameter {parameter} has no source with an identifier.")
+        sources[str(parameters.value(parameter, DCTERMS.identifier))] = str(source_id)
+    return sources
+
+
+def _utterances(graph: Graph, sources: dict[str, str], language: str) -> list[dict[str, object]]:
+    """The ways of asking for the interpretations of the graph in the language, each with the IRI of its interpretation."""
     if not language:
         raise ValueError("The language of the utterances is empty.")
 
     wanted = language.lower()
-    graph = parsed(ontology_path(*_USAGE_PATH))
     commands = parsed(ontology_path(*_COMMANDS_PATH))
-    parameters = parsed(ontology_path(*_PARAMETERS_PATH))
-    sources: dict[str, str] = {}
-    for parameter in parameters.subjects(RDF.type, _USAGE.Parameter):
-        source = parameters.value(parameter, _USAGE.source)
-        source_id = parameters.value(source, DCTERMS.identifier) if source is not None else None
-        if source_id is None:
-            raise ValueError(f"The parameter {parameter} has no source with an identifier.")
-        sources[str(parameters.value(parameter, DCTERMS.identifier))] = str(source_id)
-    found: list[dict[str, str]] = []
+    found: list[dict[str, object]] = []
     for interpretation in graph.subjects(RDF.type, _USAGE.Interpretation):
         target = graph.value(interpretation, _USAGE.forCommand)
         identifier = commands.value(target, DCTERMS.identifier) if target is not None else None
@@ -79,7 +126,7 @@ def interpretation_utterances(language: str) -> list[dict[str, str]]:
         for utterance in graph.objects(interpretation, _USAGE.utterance):
             if _in(utterance.language, wanted):
                 found.append({
-                    "interpretation": str(interpretation).rsplit("#", 1)[-1],
+                    "interpretation": str(interpretation),
                     "label": labels[0],
                     "command_id": str(identifier),
                     "command_line": line,

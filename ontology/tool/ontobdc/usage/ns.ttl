@@ -16,7 +16,8 @@
 
 # A :utterance is a way of asking for it, written in the words of the person and not in the ones of the CLI, with the tag of
 # its language. The individuals are in command.ttl. A message that is none of the utterances is placed among the commands by
-# how close its meaning is to them, so the more ways of asking for each command, the better.
+# how close its meaning is to them, so the more ways of asking for each command, the better. An addon brings the ones of its own
+# commands in its folder ontology/usage, in the files interpretation.ttl and parameter.ttl, with this vocabulary.
 
 <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl> rdf:type owl:Ontology ;
                                                               owl:versionIRI <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl/0.1.0> .
