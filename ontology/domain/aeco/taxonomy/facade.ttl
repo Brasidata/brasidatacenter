@@ -292,7 +292,8 @@
     facade:isMultivalued true ;
     facade:isEditable true ;
     facade:mapsToResource dcterms:relation ;
-    facade:hasResourceFacade :IfcElementRelatedDocumentFacade .
+    facade:hasResourceFacade :IfcElementRelatedDocumentFacade ;
+    facade:hasAlternativeVisualization facade:ImageCarousel .
 
 # ---------------------------------------------------------------
 # IfcElement, IFC4x3
@@ -431,7 +432,8 @@
     facade:isMultivalued true ;
     facade:isEditable true ;
     facade:mapsToResource dcterms:relation ;
-    facade:hasResourceFacade :IfcElementRelatedDocumentFacade .
+    facade:hasResourceFacade :IfcElementRelatedDocumentFacade ;
+    facade:hasAlternativeVisualization facade:ImageCarousel .
 
 # ---------------------------------------------------------------
 # The documents an IfcElement is related to, as the files of the container they are

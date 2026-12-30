@@ -7,8 +7,8 @@ browser keeps for the Pyodide that runs it.
 
 The dictionary answers the English name for a term it has not translated, so a name equal to the English one is not a
 translation, and ``name`` says there is none. The terms the dictionary does not have (the property sets, some properties and
-attributes) are named by ``ifc_terms.ttl``, written by us (the property sets in each language, the other terms only in
-pt-BR), and it answers first: it names what the dictionary does not, and corrects the English names the dictionary split in the middle of a word
+attributes, the classes of IFC4 that IFC 4.3 dropped), and the classes it does not translate, are named by ``ifc_terms.ttl``, written by us (the property sets and the classes the
+dictionary does not have in each language, the other terms only in pt-BR), and it answers first: it names what the dictionary does not, and corrects the English names the dictionary split in the middle of a word
 (``Has Part Wind Ing``). It is parsed once per process too.
 """
 
@@ -25,7 +25,7 @@ LANGUAGES: dict[str, str] = {"en": "EN", "pt-br": "pt-BR", "es-es": "es-ES"}
 KINDS: dict[str, tuple[str, str]] = {"property": ("Properties", "properties"), "class": ("Classes", "classes")}
 
 #: What ``ifc_terms.ttl`` names, by the kind the callers ask for and its class in that file.
-OWN_KINDS: dict[str, str] = {"property": "Property", "property_set": "PropertySet", "attribute": "Attribute"}
+OWN_KINDS: dict[str, str] = {"property": "Property", "property_set": "PropertySet", "attribute": "Attribute", "class": "Class"}
 _OWN: dict[str, dict[str, dict[str, str]]] = {}
 
 _PAGE = re.compile(r"^(?P<kind>\w+)\.(?P<language>[\w-]+)\.(?P<offset>\d+)\.json$")

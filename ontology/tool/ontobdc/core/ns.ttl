@@ -103,12 +103,13 @@ ontouml:name rdf:type owl:AnnotationProperty .
                  rdfs:comment "Relates a data entity to its document type classification."@en .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#relatedEntity
-:relatedEntity rdf:type owl:ObjectProperty ;
+:relatedEntity rdf:type owl:ObjectProperty ,
+                        owl:SymmetricProperty ;
                rdfs:subPropertyOf dcterms:relation ;
                rdfs:domain :DataEntity ;
                rdfs:range :DataEntity ;
                ontouml:name "Related entity"@en ;
-               rdfs:comment "Relates a data entity to another data entity."@en .
+               rdfs:comment "Relates a data entity to another data entity. The relation holds both ways, whichever of the two states it; a sub-property keeps its own direction."@en .
 
 ###  http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#alternativeOf
 :alternativeOf rdf:type owl:ObjectProperty ;

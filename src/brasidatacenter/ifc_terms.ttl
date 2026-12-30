@@ -2,8 +2,9 @@
 @prefix ifct: <https://brasidata.com/ontology/ifc-terms#> .
 
 # Names of IFC terms that the buildingSMART dictionary (third_party/bsdd_ifc_4_3) does not translate: the property sets in en, pt-BR and es-ES, the other terms in pt-BR.
+# A class the dictionary does not have at all (the ones of IFC4 that IFC 4.3 renamed or dropped) is named in the three languages.
 # Written by us, not by buildingSMART. Every term is ifct:status "draft" until it is reviewed.
-# The names are read by brasidatacenter.tool.adapter.ifc_terms; the buildingSMART dictionary answers first.
+# The names are read by brasidatacenter.tool.adapter.ifc_terms; the ones of this file answer first.
 # This file is outside ontology/ on purpose: every file of that tree is parsed when the facades are looked up.
 
 # --- Property sets and quantity sets ---
@@ -290,7 +291,7 @@ ifct:PropertySet_Pset_ElectricApplianceTypeCommon a ifct:PropertySet ;
 
 ifct:PropertySet_Pset_ElectricDistributionBoardTypeCommon a ifct:PropertySet ;
     ifct:code "Pset_ElectricDistributionBoardTypeCommon" ;
-    rdfs:label "Quadro de Distribuição Elétrica - Propriedades comuns"@pt-BR ;
+    rdfs:label "Quadro de Distribuição - Propriedades comuns"@pt-BR ;
     rdfs:label "Electric Distribution Board - Common Properties"@en ;
     rdfs:label "Cuadro de Distribución Eléctrica - Propiedades comunes"@es-ES ;
     ifct:status "draft" .
@@ -444,7 +445,7 @@ ifct:PropertySet_Pset_InterceptorTypeCommon a ifct:PropertySet ;
 
 ifct:PropertySet_Pset_JunctionBoxTypeCommon a ifct:PropertySet ;
     ifct:code "Pset_JunctionBoxTypeCommon" ;
-    rdfs:label "Caixa de Passagem - Propriedades comuns"@pt-BR ;
+    rdfs:label "Caixa de Junção - Propriedades comuns"@pt-BR ;
     rdfs:label "Junction Box - Common Properties"@en ;
     rdfs:label "Caja de Conexiones - Propiedades comunes"@es-ES ;
     ifct:status "draft" .
@@ -689,7 +690,7 @@ ifct:PropertySet_Pset_StairFlightCommon a ifct:PropertySet ;
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeCommon a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeCommon" ;
-    rdfs:label "Dispositivo de Manobra - Propriedades comuns"@pt-BR ;
+    rdfs:label "Interruptor - Propriedades comuns"@pt-BR ;
     rdfs:label "Switching Device - Common Properties"@en ;
     rdfs:label "Interruptor - Propiedades comunes"@es-ES ;
     ifct:status "draft" .
@@ -1053,7 +1054,7 @@ ifct:PropertySet_Qto_ElectricApplianceBaseQuantities a ifct:PropertySet ;
 
 ifct:PropertySet_Qto_ElectricDistributionBoardBaseQuantities a ifct:PropertySet ;
     ifct:code "Qto_ElectricDistributionBoardBaseQuantities" ;
-    rdfs:label "Quadro de Distribuição Elétrica - Quantidades base"@pt-BR ;
+    rdfs:label "Quadro de Distribuição - Quantidades base"@pt-BR ;
     rdfs:label "Electric Distribution Board - Base Quantities"@en ;
     rdfs:label "Cuadro de Distribución Eléctrica - Cantidades base"@es-ES ;
     ifct:status "draft" .
@@ -1165,7 +1166,7 @@ ifct:PropertySet_Qto_InterceptorBaseQuantities a ifct:PropertySet ;
 
 ifct:PropertySet_Qto_JunctionBoxBaseQuantities a ifct:PropertySet ;
     ifct:code "Qto_JunctionBoxBaseQuantities" ;
-    rdfs:label "Caixa de Passagem - Quantidades base"@pt-BR ;
+    rdfs:label "Caixa de Junção - Quantidades base"@pt-BR ;
     rdfs:label "Junction Box - Base Quantities"@en ;
     rdfs:label "Caja de Conexiones - Cantidades base"@es-ES ;
     ifct:status "draft" .
@@ -1368,7 +1369,7 @@ ifct:PropertySet_Qto_StairFlightBaseQuantities a ifct:PropertySet ;
 
 ifct:PropertySet_Qto_SwitchingDeviceBaseQuantities a ifct:PropertySet ;
     ifct:code "Qto_SwitchingDeviceBaseQuantities" ;
-    rdfs:label "Dispositivo de Manobra - Quantidades base"@pt-BR ;
+    rdfs:label "Interruptor - Quantidades base"@pt-BR ;
     rdfs:label "Switching Device - Base Quantities"@en ;
     rdfs:label "Interruptor - Cantidades base"@es-ES ;
     ifct:status "draft" .
@@ -2161,7 +2162,7 @@ ifct:PropertySet_Pset_ElectricApplianceTypeElectricCooker a ifct:PropertySet ;
 
 ifct:PropertySet_Pset_ElectricDistributionBoardOccurrence a ifct:PropertySet ;
     ifct:code "Pset_ElectricDistributionBoardOccurrence" ;
-    rdfs:label "Quadro de Distribuição Elétrica - Ocorrência"@pt-BR ;
+    rdfs:label "Quadro de Distribuição - Ocorrência"@pt-BR ;
     rdfs:label "Electric Distribution Board - Occurrence"@en ;
     rdfs:label "Cuadro de Distribución Eléctrica - Ocurrencia"@es-ES ;
     ifct:status "draft" .
@@ -3267,70 +3268,70 @@ ifct:PropertySet_Pset_StructuralSurfaceMemberVaryingThickness a ifct:PropertySet
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeContactor a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeContactor" ;
-    rdfs:label "Dispositivo de Manobra - Contator"@pt-BR ;
+    rdfs:label "Interruptor - Contator"@pt-BR ;
     rdfs:label "Switching Device - Contactor"@en ;
     rdfs:label "Interruptor - Contactor"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeDimmerSwitch a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeDimmerSwitch" ;
-    rdfs:label "Dispositivo de Manobra - Dimmer"@pt-BR ;
+    rdfs:label "Interruptor - Dimmer"@pt-BR ;
     rdfs:label "Switching Device - Dimmer Switch"@en ;
     rdfs:label "Interruptor - Regulador de intensidad"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeEmergencyStop a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeEmergencyStop" ;
-    rdfs:label "Dispositivo de Manobra - Parada de emergência"@pt-BR ;
+    rdfs:label "Interruptor - Parada de emergência"@pt-BR ;
     rdfs:label "Switching Device - Emergency Stop"@en ;
     rdfs:label "Interruptor - Parada de emergencia"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeKeypad a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeKeypad" ;
-    rdfs:label "Dispositivo de Manobra - Teclado"@pt-BR ;
+    rdfs:label "Interruptor - Teclado"@pt-BR ;
     rdfs:label "Switching Device - Keypad"@en ;
     rdfs:label "Interruptor - Teclado"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeMomentarySwitch a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeMomentarySwitch" ;
-    rdfs:label "Dispositivo de Manobra - Interruptor momentâneo"@pt-BR ;
+    rdfs:label "Interruptor - Momentâneo"@pt-BR ;
     rdfs:label "Switching Device - Momentary Switch"@en ;
     rdfs:label "Interruptor - Pulsador"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypePHistory a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypePHistory" ;
-    rdfs:label "Dispositivo de Manobra - Histórico de desempenho"@pt-BR ;
+    rdfs:label "Interruptor - Histórico de desempenho"@pt-BR ;
     rdfs:label "Switching Device - Performance History"@en ;
     rdfs:label "Interruptor - Historial de rendimiento"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeSelectorSwitch a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeSelectorSwitch" ;
-    rdfs:label "Dispositivo de Manobra - Chave seletora"@pt-BR ;
+    rdfs:label "Interruptor - Chave seletora"@pt-BR ;
     rdfs:label "Switching Device - Selector Switch"@en ;
     rdfs:label "Interruptor - Selector"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeStarter a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeStarter" ;
-    rdfs:label "Dispositivo de Manobra - Partida"@pt-BR ;
+    rdfs:label "Interruptor - Partida"@pt-BR ;
     rdfs:label "Switching Device - Starter"@en ;
     rdfs:label "Interruptor - Arrancador"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeSwitchDisconnector a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeSwitchDisconnector" ;
-    rdfs:label "Dispositivo de Manobra - Seccionador"@pt-BR ;
+    rdfs:label "Interruptor - Seccionador"@pt-BR ;
     rdfs:label "Switching Device - Switch Disconnector"@en ;
     rdfs:label "Interruptor - Seccionador"@es-ES ;
     ifct:status "draft" .
 
 ifct:PropertySet_Pset_SwitchingDeviceTypeToggleSwitch a ifct:PropertySet ;
     ifct:code "Pset_SwitchingDeviceTypeToggleSwitch" ;
-    rdfs:label "Dispositivo de Manobra - Interruptor de alavanca"@pt-BR ;
+    rdfs:label "Interruptor - Alavanca"@pt-BR ;
     rdfs:label "Switching Device - Toggle Switch"@en ;
     rdfs:label "Interruptor - Interruptor de palanca"@es-ES ;
     ifct:status "draft" .
@@ -3599,6 +3600,1884 @@ ifct:PropertySet_Qto_CurtainWallQuantities a ifct:PropertySet ;
     rdfs:label "Parede Cortina - Quantidades"@pt-BR ;
     rdfs:label "Curtain Wall Quantities"@en ;
     rdfs:label "Pared de cortina - Cantidades"@es-ES ;
+    ifct:status "draft" .
+
+# --- Property sets and quantity sets that only the IFC 4.3 templates have ---
+
+ifct:PropertySet_Pset_Address a ifct:PropertySet ;
+    ifct:code "Pset_Address" ;
+    rdfs:label "Endereço"@pt-BR ;
+    rdfs:label "Address"@en ;
+    rdfs:label "Dirección"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_AlignmentCantSegmentCommon a ifct:PropertySet ;
+    ifct:code "Pset_AlignmentCantSegmentCommon" ;
+    rdfs:label "Segmento de Superelevação do Alinhamento - Propriedades comuns"@pt-BR ;
+    rdfs:label "Alignment Cant Segment - Common Properties"@en ;
+    rdfs:label "Segmento de Peralte del Alineamiento - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_AlignmentVerticalSegmentCommon a ifct:PropertySet ;
+    ifct:code "Pset_AlignmentVerticalSegmentCommon" ;
+    rdfs:label "Segmento Vertical do Alinhamento - Propriedades comuns"@pt-BR ;
+    rdfs:label "Alignment Vertical Segment - Common Properties"@en ;
+    rdfs:label "Segmento Vertical del Alineamiento - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_AudioVisualApplianceTypeRailwayCommunicationTerminal a ifct:PropertySet ;
+    ifct:code "Pset_AudioVisualApplianceTypeRailwayCommunicationTerminal" ;
+    rdfs:label "Equipamento Audiovisual - Terminal de comunicação ferroviária"@pt-BR ;
+    rdfs:label "Audio Visual Appliance - Railway Communication Terminal"@en ;
+    rdfs:label "Dispositivo Audiovisual - Terminal de comunicación ferroviaria"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_AudioVisualApplianceTypeRecordingEquipment a ifct:PropertySet ;
+    ifct:code "Pset_AudioVisualApplianceTypeRecordingEquipment" ;
+    rdfs:label "Equipamento Audiovisual - Equipamento de gravação"@pt-BR ;
+    rdfs:label "Audio Visual Appliance - Recording Equipment"@en ;
+    rdfs:label "Dispositivo Audiovisual - Equipo de grabación"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_AxleCountingEquipment a ifct:PropertySet ;
+    ifct:code "Pset_AxleCountingEquipment" ;
+    rdfs:label "Equipamento de Contagem de Eixos"@pt-BR ;
+    rdfs:label "Axle Counting Equipment"@en ;
+    rdfs:label "Equipo Contador de Ejes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BalanceWeightTensionerDesignCriteria a ifct:PropertySet ;
+    ifct:code "Pset_BalanceWeightTensionerDesignCriteria" ;
+    rdfs:label "Tensionador de Contrapeso - Critérios de projeto"@pt-BR ;
+    rdfs:label "Balance Weight Tensioner - Design Criteria"@en ;
+    rdfs:label "Tensor de Contrapeso - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BearingCommon a ifct:PropertySet ;
+    ifct:code "Pset_BearingCommon" ;
+    rdfs:label "Apoio Estrutural - Propriedades comuns"@pt-BR ;
+    rdfs:label "Bearing - Common Properties"@en ;
+    rdfs:label "Apoyo - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BerthCommon a ifct:PropertySet ;
+    ifct:code "Pset_BerthCommon" ;
+    rdfs:label "Berço de Atracação - Propriedades comuns"@pt-BR ;
+    rdfs:label "Berth - Common Properties"@en ;
+    rdfs:label "Puesto de Atraque - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BoreholeCommon a ifct:PropertySet ;
+    ifct:code "Pset_BoreholeCommon" ;
+    rdfs:label "Furo de Sondagem - Propriedades comuns"@pt-BR ;
+    rdfs:label "Borehole - Common Properties"@en ;
+    rdfs:label "Sondeo - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BoundedCourseCommon a ifct:PropertySet ;
+    ifct:code "Pset_BoundedCourseCommon" ;
+    rdfs:label "Camada com Ligante - Propriedades comuns"@pt-BR ;
+    rdfs:label "Bounded Course - Common Properties"@en ;
+    rdfs:label "Capa Ligada - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BreakwaterCommon a ifct:PropertySet ;
+    ifct:code "Pset_BreakwaterCommon" ;
+    rdfs:label "Quebra-mar - Propriedades comuns"@pt-BR ;
+    rdfs:label "Breakwater - Common Properties"@en ;
+    rdfs:label "Rompeolas - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BridgeCommon a ifct:PropertySet ;
+    ifct:code "Pset_BridgeCommon" ;
+    rdfs:label "Ponte - Propriedades comuns"@pt-BR ;
+    rdfs:label "Bridge - Common Properties"@en ;
+    rdfs:label "Puente - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BuiltSystemRailwayLine a ifct:PropertySet ;
+    ifct:code "Pset_BuiltSystemRailwayLine" ;
+    rdfs:label "Sistema Construído - Linha ferroviária"@pt-BR ;
+    rdfs:label "Built System - Railway Line"@en ;
+    rdfs:label "Sistema Constructivo - Línea ferroviaria"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_BuiltSystemRailwayTrack a ifct:PropertySet ;
+    ifct:code "Pset_BuiltSystemRailwayTrack" ;
+    rdfs:label "Sistema Construído - Via férrea"@pt-BR ;
+    rdfs:label "Built System - Railway Track"@en ;
+    rdfs:label "Sistema Constructivo - Vía férrea"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableCarrierSegmentTypeCatenaryWire a ifct:PropertySet ;
+    ifct:code "Pset_CableCarrierSegmentTypeCatenaryWire" ;
+    rdfs:label "Segmento de Esteira Porta-Cabos - Cabo mensageiro da catenária"@pt-BR ;
+    rdfs:label "Cable Carrier Segment - Catenary Wire"@en ;
+    rdfs:label "Tramo de Soporte de Cables - Cable sustentador de catenaria"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableCarrierSegmentTypeDropper a ifct:PropertySet ;
+    ifct:code "Pset_CableCarrierSegmentTypeDropper" ;
+    rdfs:label "Segmento de Esteira Porta-Cabos - Pendural"@pt-BR ;
+    rdfs:label "Cable Carrier Segment - Dropper"@en ;
+    rdfs:label "Tramo de Soporte de Cables - Péndola"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableFittingTypeExit a ifct:PropertySet ;
+    ifct:code "Pset_CableFittingTypeExit" ;
+    rdfs:label "Acessório de Cabos - Saída"@pt-BR ;
+    rdfs:label "Cable Fitting - Exit"@en ;
+    rdfs:label "Unión de Cable - Salida"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableFittingTypeFanout a ifct:PropertySet ;
+    ifct:code "Pset_CableFittingTypeFanout" ;
+    rdfs:label "Acessório de Cabos - Distribuidor de fibras (fanout)"@pt-BR ;
+    rdfs:label "Cable Fitting - Fanout"@en ;
+    rdfs:label "Unión de Cable - Abanico de fibras (fanout)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentConnector a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentConnector" ;
+    rdfs:label "Segmento de Cabo - Conector"@pt-BR ;
+    rdfs:label "Cable Segment - Connector"@en ;
+    rdfs:label "Tramo de Cable - Conector"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentOccurenceFiberSegment a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentOccurenceFiberSegment" ;
+    rdfs:label "Segmento de Cabo - Segmento de fibra (ocorrência)"@pt-BR ;
+    rdfs:label "Cable Segment - Fiber Segment (Occurrence)"@en ;
+    rdfs:label "Tramo de Cable - Tramo de fibra (ocurrencia)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeContactWire a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeContactWire" ;
+    rdfs:label "Segmento de Cabo - Fio de contato"@pt-BR ;
+    rdfs:label "Cable Segment - Contact Wire"@en ;
+    rdfs:label "Tramo de Cable - Hilo de contacto"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeEarthingConductor a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeEarthingConductor" ;
+    rdfs:label "Segmento de Cabo - Condutor de aterramento"@pt-BR ;
+    rdfs:label "Cable Segment - Earthing Conductor"@en ;
+    rdfs:label "Tramo de Cable - Conductor de puesta a tierra"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeFiberSegment a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeFiberSegment" ;
+    rdfs:label "Segmento de Cabo - Segmento de fibra"@pt-BR ;
+    rdfs:label "Cable Segment - Fiber Segment"@en ;
+    rdfs:label "Tramo de Cable - Tramo de fibra"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeFiberTubeSegment a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeFiberTubeSegment" ;
+    rdfs:label "Segmento de Cabo - Tubo de fibras"@pt-BR ;
+    rdfs:label "Cable Segment - Fiber Tube Segment"@en ;
+    rdfs:label "Tramo de Cable - Tubo de fibras"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeOpticalCableSegment a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeOpticalCableSegment" ;
+    rdfs:label "Segmento de Cabo - Cabo óptico"@pt-BR ;
+    rdfs:label "Cable Segment - Optical Cable Segment"@en ;
+    rdfs:label "Tramo de Cable - Cable óptico"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeStitchWire a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeStitchWire" ;
+    rdfs:label "Segmento de Cabo - Cabo em Y (stitch wire)"@pt-BR ;
+    rdfs:label "Cable Segment - Stitch Wire"@en ;
+    rdfs:label "Tramo de Cable - Cable en Y (stitch wire)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CableSegmentTypeWirePairSegment a ifct:PropertySet ;
+    ifct:code "Pset_CableSegmentTypeWirePairSegment" ;
+    rdfs:label "Segmento de Cabo - Par de fios"@pt-BR ;
+    rdfs:label "Cable Segment - Wire Pair Segment"@en ;
+    rdfs:label "Tramo de Cable - Par de hilos"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CargoCommon a ifct:PropertySet ;
+    ifct:code "Pset_CargoCommon" ;
+    rdfs:label "Carga - Propriedades comuns"@pt-BR ;
+    rdfs:label "Cargo - Common Properties"@en ;
+    rdfs:label "Carga - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CessBetweenRails a ifct:PropertySet ;
+    ifct:code "Pset_CessBetweenRails" ;
+    rdfs:label "Passagem Entre Trilhos"@pt-BR ;
+    rdfs:label "Cess Between Rails"@en ;
+    rdfs:label "Paso Entre Carriles"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CoaxialCable a ifct:PropertySet ;
+    ifct:code "Pset_CoaxialCable" ;
+    rdfs:label "Cabo Coaxial"@pt-BR ;
+    rdfs:label "Coaxial Cable"@en ;
+    rdfs:label "Cable Coaxial"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeAntenna a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeAntenna" ;
+    rdfs:label "Aparelho de Comunicações - Antena"@pt-BR ;
+    rdfs:label "Communications Appliance - Antenna"@en ;
+    rdfs:label "Dispositivo de Comunicación - Antena"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeAutomaton a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeAutomaton" ;
+    rdfs:label "Aparelho de Comunicações - Autômato"@pt-BR ;
+    rdfs:label "Communications Appliance - Automaton"@en ;
+    rdfs:label "Dispositivo de Comunicación - Autómata"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeComputer a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeComputer" ;
+    rdfs:label "Aparelho de Comunicações - Computador"@pt-BR ;
+    rdfs:label "Communications Appliance - Computer"@en ;
+    rdfs:label "Dispositivo de Comunicación - Ordenador"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeGateway a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeGateway" ;
+    rdfs:label "Aparelho de Comunicações - Gateway"@pt-BR ;
+    rdfs:label "Communications Appliance - Gateway"@en ;
+    rdfs:label "Dispositivo de Comunicación - Pasarela"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeIntelligentPeripheral a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeIntelligentPeripheral" ;
+    rdfs:label "Aparelho de Comunicações - Periférico inteligente"@pt-BR ;
+    rdfs:label "Communications Appliance - Intelligent Peripheral"@en ;
+    rdfs:label "Dispositivo de Comunicación - Periférico inteligente"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeIpNetworkEquipment a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeIpNetworkEquipment" ;
+    rdfs:label "Aparelho de Comunicações - Equipamento de rede IP"@pt-BR ;
+    rdfs:label "Communications Appliance - IP Network Equipment"@en ;
+    rdfs:label "Dispositivo de Comunicación - Equipo de red IP"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeModem a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeModem" ;
+    rdfs:label "Aparelho de Comunicações - Modem"@pt-BR ;
+    rdfs:label "Communications Appliance - Modem"@en ;
+    rdfs:label "Dispositivo de Comunicación - Módem"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeOpticalLineTerminal a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeOpticalLineTerminal" ;
+    rdfs:label "Aparelho de Comunicações - Terminal de linha óptica (OLT)"@pt-BR ;
+    rdfs:label "Communications Appliance - Optical Line Terminal"@en ;
+    rdfs:label "Dispositivo de Comunicación - Terminal de línea óptica (OLT)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeOpticalNetworkUnit a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeOpticalNetworkUnit" ;
+    rdfs:label "Aparelho de Comunicações - Unidade de rede óptica (ONU)"@pt-BR ;
+    rdfs:label "Communications Appliance - Optical Network Unit"@en ;
+    rdfs:label "Dispositivo de Comunicación - Unidad de red óptica (ONU)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeTelecommand a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeTelecommand" ;
+    rdfs:label "Aparelho de Comunicações - Telecomando"@pt-BR ;
+    rdfs:label "Communications Appliance - Telecommand"@en ;
+    rdfs:label "Dispositivo de Comunicación - Telemando"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeTelephonyExchange a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeTelephonyExchange" ;
+    rdfs:label "Aparelho de Comunicações - Central telefônica"@pt-BR ;
+    rdfs:label "Communications Appliance - Telephony Exchange"@en ;
+    rdfs:label "Dispositivo de Comunicación - Central telefónica"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CommunicationsApplianceTypeTransportEquipment a ifct:PropertySet ;
+    ifct:code "Pset_CommunicationsApplianceTypeTransportEquipment" ;
+    rdfs:label "Aparelho de Comunicações - Equipamento de transporte de dados"@pt-BR ;
+    rdfs:label "Communications Appliance - Transport Equipment"@en ;
+    rdfs:label "Dispositivo de Comunicación - Equipo de transporte de datos"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ConstructionAdministration a ifct:PropertySet ;
+    ifct:code "Pset_ConstructionAdministration" ;
+    rdfs:label "Administração da Construção"@pt-BR ;
+    rdfs:label "Construction Administration"@en ;
+    rdfs:label "Administración de la Construcción"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ConstructionOccurence a ifct:PropertySet ;
+    ifct:code "Pset_ConstructionOccurence" ;
+    rdfs:label "Construção - Ocorrência"@pt-BR ;
+    rdfs:label "Construction - Occurrence"@en ;
+    rdfs:label "Construcción - Ocurrencia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CourseApplicationConditions a ifct:PropertySet ;
+    ifct:code "Pset_CourseApplicationConditions" ;
+    rdfs:label "Camada - Condições de aplicação"@pt-BR ;
+    rdfs:label "Course - Application Conditions"@en ;
+    rdfs:label "Capa - Condiciones de aplicación"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CourseCommon a ifct:PropertySet ;
+    ifct:code "Pset_CourseCommon" ;
+    rdfs:label "Camada - Propriedades comuns"@pt-BR ;
+    rdfs:label "Course - Common Properties"@en ;
+    rdfs:label "Capa - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CoveringTypeMembrane a ifct:PropertySet ;
+    ifct:code "Pset_CoveringTypeMembrane" ;
+    rdfs:label "Revestimento - Membrana"@pt-BR ;
+    rdfs:label "Covering - Membrane"@en ;
+    rdfs:label "Revestimiento - Membrana"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_CurrentInstrumentTransformer a ifct:PropertySet ;
+    ifct:code "Pset_CurrentInstrumentTransformer" ;
+    rdfs:label "Transformador de Corrente"@pt-BR ;
+    rdfs:label "Current Instrument Transformer"@en ;
+    rdfs:label "Transformador de Corriente"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DataTransmissionUnit a ifct:PropertySet ;
+    ifct:code "Pset_DataTransmissionUnit" ;
+    rdfs:label "Unidade de Transmissão de Dados"@pt-BR ;
+    rdfs:label "Data Transmission Unit"@en ;
+    rdfs:label "Unidad de Transmisión de Datos"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeBracket a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeBracket" ;
+    rdfs:label "Acessórios - Suporte"@pt-BR ;
+    rdfs:label "Discrete Accessory - Bracket"@en ;
+    rdfs:label "Accesorio - Ménsula"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeCableArranger a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeCableArranger" ;
+    rdfs:label "Acessórios - Organizador de cabos"@pt-BR ;
+    rdfs:label "Discrete Accessory - Cable Arranger"@en ;
+    rdfs:label "Accesorio - Organizador de cables"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeInsulator a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeInsulator" ;
+    rdfs:label "Acessórios - Isolador"@pt-BR ;
+    rdfs:label "Discrete Accessory - Insulator"@en ;
+    rdfs:label "Accesorio - Aislador"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeLock a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeLock" ;
+    rdfs:label "Acessórios - Fechadura"@pt-BR ;
+    rdfs:label "Discrete Accessory - Lock"@en ;
+    rdfs:label "Accesorio - Cerradura"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeRailBrace a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeRailBrace" ;
+    rdfs:label "Acessórios - Escora de trilho"@pt-BR ;
+    rdfs:label "Discrete Accessory - Rail Brace"@en ;
+    rdfs:label "Accesorio - Tornapunta de carril"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeRailLubrication a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeRailLubrication" ;
+    rdfs:label "Acessórios - Lubrificação de trilho"@pt-BR ;
+    rdfs:label "Discrete Accessory - Rail Lubrication"@en ;
+    rdfs:label "Accesorio - Lubricación de carril"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeRailPad a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeRailPad" ;
+    rdfs:label "Acessórios - Palmilha de trilho"@pt-BR ;
+    rdfs:label "Discrete Accessory - Rail Pad"@en ;
+    rdfs:label "Accesorio - Placa de asiento elástica"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeSlidingChair a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeSlidingChair" ;
+    rdfs:label "Acessórios - Placa de deslizamento"@pt-BR ;
+    rdfs:label "Discrete Accessory - Sliding Chair"@en ;
+    rdfs:label "Accesorio - Cojinete de resbalamiento"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeSoundAbsorption a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeSoundAbsorption" ;
+    rdfs:label "Acessórios - Absorção sonora"@pt-BR ;
+    rdfs:label "Discrete Accessory - Sound Absorption"@en ;
+    rdfs:label "Accesorio - Absorción acústica"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DiscreteAccessoryTypeTensioningEquipment a ifct:PropertySet ;
+    ifct:code "Pset_DiscreteAccessoryTypeTensioningEquipment" ;
+    rdfs:label "Acessórios - Equipamento de tensionamento"@pt-BR ;
+    rdfs:label "Discrete Accessory - Tensioning Equipment"@en ;
+    rdfs:label "Accesorio - Equipo de tensado"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DistributionBoardOccurrence a ifct:PropertySet ;
+    ifct:code "Pset_DistributionBoardOccurrence" ;
+    rdfs:label "Quadro de Distribuição - Ocorrência"@pt-BR ;
+    rdfs:label "Distribution Board - Occurrence"@en ;
+    rdfs:label "Cuadro de Distribución - Ocurrencia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DistributionBoardTypeCommon a ifct:PropertySet ;
+    ifct:code "Pset_DistributionBoardTypeCommon" ;
+    rdfs:label "Quadro de Distribuição - Propriedades comuns"@pt-BR ;
+    rdfs:label "Distribution Board - Common Properties"@en ;
+    rdfs:label "Cuadro de Distribución - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DistributionBoardTypeDispatchingBoard a ifct:PropertySet ;
+    ifct:code "Pset_DistributionBoardTypeDispatchingBoard" ;
+    rdfs:label "Quadro de Distribuição - Quadro de despacho"@pt-BR ;
+    rdfs:label "Distribution Board - Dispatching Board"@en ;
+    rdfs:label "Cuadro de Distribución - Cuadro de despacho"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DistributionBoardTypeDistributionFrame a ifct:PropertySet ;
+    ifct:code "Pset_DistributionBoardTypeDistributionFrame" ;
+    rdfs:label "Quadro de Distribuição - Bastidor de distribuição"@pt-BR ;
+    rdfs:label "Distribution Board - Distribution Frame"@en ;
+    rdfs:label "Cuadro de Distribución - Repartidor"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DistributionSystemTypeOverheadContactlineSystem a ifct:PropertySet ;
+    ifct:code "Pset_DistributionSystemTypeOverheadContactlineSystem" ;
+    rdfs:label "Sistema de Distribuição - Rede aérea de contato"@pt-BR ;
+    rdfs:label "Distribution System - Overhead Contact Line System"@en ;
+    rdfs:label "Sistema de Distribución - Línea aérea de contacto"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DoorLiningProperties a ifct:PropertySet ;
+    ifct:code "Pset_DoorLiningProperties" ;
+    rdfs:label "Porta - Propriedades do batente"@pt-BR ;
+    rdfs:label "Door - Lining Properties"@en ;
+    rdfs:label "Puerta - Propiedades del marco"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DoorPanelProperties a ifct:PropertySet ;
+    ifct:code "Pset_DoorPanelProperties" ;
+    rdfs:label "Porta - Propriedades da folha"@pt-BR ;
+    rdfs:label "Door - Panel Properties"@en ;
+    rdfs:label "Puerta - Propiedades de la hoja"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_DoorTypeTurnstile a ifct:PropertySet ;
+    ifct:code "Pset_DoorTypeTurnstile" ;
+    rdfs:label "Porta - Catraca"@pt-BR ;
+    rdfs:label "Door - Turnstile"@en ;
+    rdfs:label "Puerta - Torniquete"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricFlowStorageDeviceTypeBattery a ifct:PropertySet ;
+    ifct:code "Pset_ElectricFlowStorageDeviceTypeBattery" ;
+    rdfs:label "Dispositivo de Armazenamento de Fluxos Elétricos - Bateria"@pt-BR ;
+    rdfs:label "Electric Flow Storage Device - Battery"@en ;
+    rdfs:label "Batería Eléctrica - Batería"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricFlowStorageDeviceTypeCapacitor a ifct:PropertySet ;
+    ifct:code "Pset_ElectricFlowStorageDeviceTypeCapacitor" ;
+    rdfs:label "Dispositivo de Armazenamento de Fluxos Elétricos - Capacitor"@pt-BR ;
+    rdfs:label "Electric Flow Storage Device - Capacitor"@en ;
+    rdfs:label "Batería Eléctrica - Condensador"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricFlowStorageDeviceTypeInductor a ifct:PropertySet ;
+    ifct:code "Pset_ElectricFlowStorageDeviceTypeInductor" ;
+    rdfs:label "Dispositivo de Armazenamento de Fluxos Elétricos - Indutor"@pt-BR ;
+    rdfs:label "Electric Flow Storage Device - Inductor"@en ;
+    rdfs:label "Batería Eléctrica - Inductor"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricFlowStorageDeviceTypeRecharger a ifct:PropertySet ;
+    ifct:code "Pset_ElectricFlowStorageDeviceTypeRecharger" ;
+    rdfs:label "Dispositivo de Armazenamento de Fluxos Elétricos - Carregador"@pt-BR ;
+    rdfs:label "Electric Flow Storage Device - Recharger"@en ;
+    rdfs:label "Batería Eléctrica - Cargador"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricFlowStorageDeviceTypeUPS a ifct:PropertySet ;
+    ifct:code "Pset_ElectricFlowStorageDeviceTypeUPS" ;
+    rdfs:label "Dispositivo de Armazenamento de Fluxos Elétricos - Nobreak (UPS)"@pt-BR ;
+    rdfs:label "Electric Flow Storage Device - UPS"@en ;
+    rdfs:label "Batería Eléctrica - SAI (UPS)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricFlowTreatmentDeviceTypeElectronicFilter a ifct:PropertySet ;
+    ifct:code "Pset_ElectricFlowTreatmentDeviceTypeElectronicFilter" ;
+    rdfs:label "Dispositivo de Tratamento de Fluxo Elétrico - Filtro eletrônico"@pt-BR ;
+    rdfs:label "Electric Flow Treatment Device - Electronic Filter"@en ;
+    rdfs:label "Dispositivo de Tratamiento de Flujo Eléctrico - Filtro electrónico"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricalDeviceCompliance a ifct:PropertySet ;
+    ifct:code "Pset_ElectricalDeviceCompliance" ;
+    rdfs:label "Dispositivo Elétrico - Conformidade"@pt-BR ;
+    rdfs:label "Electrical Device - Compliance"@en ;
+    rdfs:label "Dispositivo Eléctrico - Conformidad"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElectricalFeederLine a ifct:PropertySet ;
+    ifct:code "Pset_ElectricalFeederLine" ;
+    rdfs:label "Alimentador Elétrico"@pt-BR ;
+    rdfs:label "Electrical Feeder Line"@en ;
+    rdfs:label "Línea de Alimentación Eléctrica"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeCantilever a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeCantilever" ;
+    rdfs:label "Montagem do Elemento - Braço em balanço"@pt-BR ;
+    rdfs:label "Element Assembly - Cantilever"@en ;
+    rdfs:label "Conjunto de Elementos - Ménsula"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeDilatationPanel a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeDilatationPanel" ;
+    rdfs:label "Montagem do Elemento - Painel de dilatação"@pt-BR ;
+    rdfs:label "Element Assembly - Dilatation Panel"@en ;
+    rdfs:label "Conjunto de Elementos - Panel de dilatación"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeHeadSpan a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeHeadSpan" ;
+    rdfs:label "Montagem do Elemento - Suspensão transversal"@pt-BR ;
+    rdfs:label "Element Assembly - Head Span"@en ;
+    rdfs:label "Conjunto de Elementos - Pórtico funicular"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeMast a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeMast" ;
+    rdfs:label "Montagem do Elemento - Mastro"@pt-BR ;
+    rdfs:label "Element Assembly - Mast"@en ;
+    rdfs:label "Conjunto de Elementos - Mástil"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeOCSSuspension a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeOCSSuspension" ;
+    rdfs:label "Montagem do Elemento - Suspensão da rede aérea"@pt-BR ;
+    rdfs:label "Element Assembly - OCS Suspension"@en ;
+    rdfs:label "Conjunto de Elementos - Suspensión de la línea aérea"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeRigidFrame a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeRigidFrame" ;
+    rdfs:label "Montagem do Elemento - Pórtico rígido"@pt-BR ;
+    rdfs:label "Element Assembly - Rigid Frame"@en ;
+    rdfs:label "Conjunto de Elementos - Pórtico rígido"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeSteadyDevice a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeSteadyDevice" ;
+    rdfs:label "Montagem do Elemento - Braço de posicionamento"@pt-BR ;
+    rdfs:label "Element Assembly - Steady Device"@en ;
+    rdfs:label "Conjunto de Elementos - Brazo de atirantado"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeSupportingAssembly a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeSupportingAssembly" ;
+    rdfs:label "Montagem do Elemento - Conjunto de sustentação"@pt-BR ;
+    rdfs:label "Element Assembly - Supporting Assembly"@en ;
+    rdfs:label "Conjunto de Elementos - Conjunto de soporte"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeTrackPanel a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeTrackPanel" ;
+    rdfs:label "Montagem do Elemento - Grade de via"@pt-BR ;
+    rdfs:label "Element Assembly - Track Panel"@en ;
+    rdfs:label "Conjunto de Elementos - Panel de vía"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeTractionSwitchingAssembly a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeTractionSwitchingAssembly" ;
+    rdfs:label "Montagem do Elemento - Conjunto de manobra de tração"@pt-BR ;
+    rdfs:label "Element Assembly - Traction Switching Assembly"@en ;
+    rdfs:label "Conjunto de Elementos - Conjunto de maniobra de tracción"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementAssemblyTypeTurnoutPanel a ifct:PropertySet ;
+    ifct:code "Pset_ElementAssemblyTypeTurnoutPanel" ;
+    rdfs:label "Montagem do Elemento - Painel de aparelho de mudança de via"@pt-BR ;
+    rdfs:label "Element Assembly - Turnout Panel"@en ;
+    rdfs:label "Conjunto de Elementos - Panel de desvío"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementKinematics a ifct:PropertySet ;
+    ifct:code "Pset_ElementKinematics" ;
+    rdfs:label "Elemento - Cinemática"@pt-BR ;
+    rdfs:label "Element - Kinematics"@en ;
+    rdfs:label "Elemento - Cinemática"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ElementSize a ifct:PropertySet ;
+    ifct:code "Pset_ElementSize" ;
+    rdfs:label "Elemento - Dimensões"@pt-BR ;
+    rdfs:label "Element - Size"@en ;
+    rdfs:label "Elemento - Dimensiones"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_EmbeddedTrack a ifct:PropertySet ;
+    ifct:code "Pset_EmbeddedTrack" ;
+    rdfs:label "Via Embutida"@pt-BR ;
+    rdfs:label "Embedded Track"@en ;
+    rdfs:label "Vía Embebida"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_EnergyRequirements a ifct:PropertySet ;
+    ifct:code "Pset_EnergyRequirements" ;
+    rdfs:label "Requisitos de Energia"@pt-BR ;
+    rdfs:label "Energy Requirements"@en ;
+    rdfs:label "Requisitos de Energía"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_EnvironmentalCondition a ifct:PropertySet ;
+    ifct:code "Pset_EnvironmentalCondition" ;
+    rdfs:label "Condições Ambientais"@pt-BR ;
+    rdfs:label "Environmental Condition"@en ;
+    rdfs:label "Condiciones Ambientales"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_EnvironmentalEmissions a ifct:PropertySet ;
+    ifct:code "Pset_EnvironmentalEmissions" ;
+    rdfs:label "Emissões Ambientais"@pt-BR ;
+    rdfs:label "Environmental Emissions"@en ;
+    rdfs:label "Emisiones Ambientales"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FastenerRailWeld a ifct:PropertySet ;
+    ifct:code "Pset_FastenerRailWeld" ;
+    rdfs:label "Fixador - Solda de trilho"@pt-BR ;
+    rdfs:label "Fastener - Rail Weld"@en ;
+    rdfs:label "Fijación - Soldadura de carril"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FenderCommon a ifct:PropertySet ;
+    ifct:code "Pset_FenderCommon" ;
+    rdfs:label "Defensa Marítima - Propriedades comuns"@pt-BR ;
+    rdfs:label "Fender - Common Properties"@en ;
+    rdfs:label "Defensa Marítima - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FenderDesignCriteria a ifct:PropertySet ;
+    ifct:code "Pset_FenderDesignCriteria" ;
+    rdfs:label "Defensa Marítima - Critérios de projeto"@pt-BR ;
+    rdfs:label "Fender - Design Criteria"@en ;
+    rdfs:label "Defensa Marítima - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FittingBend a ifct:PropertySet ;
+    ifct:code "Pset_FittingBend" ;
+    rdfs:label "Conexão - Curva"@pt-BR ;
+    rdfs:label "Fitting - Bend"@en ;
+    rdfs:label "Unión - Curva"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FittingJunction a ifct:PropertySet ;
+    ifct:code "Pset_FittingJunction" ;
+    rdfs:label "Conexão - Junção"@pt-BR ;
+    rdfs:label "Fitting - Junction"@en ;
+    rdfs:label "Unión - Derivación"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FittingTransition a ifct:PropertySet ;
+    ifct:code "Pset_FittingTransition" ;
+    rdfs:label "Conexão - Transição"@pt-BR ;
+    rdfs:label "Fitting - Transition"@en ;
+    rdfs:label "Unión - Transición"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_FootingTypePadFooting a ifct:PropertySet ;
+    ifct:code "Pset_FootingTypePadFooting" ;
+    rdfs:label "Sapata - Sapata isolada"@pt-BR ;
+    rdfs:label "Footing - Pad Footing"@en ;
+    rdfs:label "Zapata - Zapata aislada"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_GateHeadCommon a ifct:PropertySet ;
+    ifct:code "Pset_GateHeadCommon" ;
+    rdfs:label "Cabeça de Eclusa - Propriedades comuns"@pt-BR ;
+    rdfs:label "Gate Head - Common Properties"@en ;
+    rdfs:label "Cabeza de Esclusa - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_GeotechnicalAssemblyCommon a ifct:PropertySet ;
+    ifct:code "Pset_GeotechnicalAssemblyCommon" ;
+    rdfs:label "Montagem Geotécnica - Propriedades comuns"@pt-BR ;
+    rdfs:label "Geotechnical Assembly - Common Properties"@en ;
+    rdfs:label "Conjunto Geotécnico - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_GeotechnicalStratumCommon a ifct:PropertySet ;
+    ifct:code "Pset_GeotechnicalStratumCommon" ;
+    rdfs:label "Estrato Geotécnico - Propriedades comuns"@pt-BR ;
+    rdfs:label "Geotechnical Stratum - Common Properties"@en ;
+    rdfs:label "Estrato Geotécnico - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ImpactProtectionDeviceOccurrenceBumper a ifct:PropertySet ;
+    ifct:code "Pset_ImpactProtectionDeviceOccurrenceBumper" ;
+    rdfs:label "Dispositivo de Proteção de Impacto - Para-choque (ocorrência)"@pt-BR ;
+    rdfs:label "Impact Protection Device - Bumper (Occurrence)"@en ;
+    rdfs:label "Protector contra Impacto - Tope (ocurrencia)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ImpactProtectionDeviceTypeBumper a ifct:PropertySet ;
+    ifct:code "Pset_ImpactProtectionDeviceTypeBumper" ;
+    rdfs:label "Dispositivo de Proteção de Impacto - Para-choque"@pt-BR ;
+    rdfs:label "Impact Protection Device - Bumper"@en ;
+    rdfs:label "Protector contra Impacto - Tope"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_InstallationOccurrence a ifct:PropertySet ;
+    ifct:code "Pset_InstallationOccurrence" ;
+    rdfs:label "Instalação - Ocorrência"@pt-BR ;
+    rdfs:label "Installation - Occurrence"@en ;
+    rdfs:label "Instalación - Ocurrencia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_IpNetworkEquipmentPHistory a ifct:PropertySet ;
+    ifct:code "Pset_IpNetworkEquipmentPHistory" ;
+    rdfs:label "Equipamento de Rede IP - Histórico de desempenho"@pt-BR ;
+    rdfs:label "IP Network Equipment - Performance History"@en ;
+    rdfs:label "Equipo de Red IP - Historial de rendimiento"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_JettyCommon a ifct:PropertySet ;
+    ifct:code "Pset_JettyCommon" ;
+    rdfs:label "Píer - Propriedades comuns"@pt-BR ;
+    rdfs:label "Jetty - Common Properties"@en ;
+    rdfs:label "Pantalán - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_JettyDesignCriteria a ifct:PropertySet ;
+    ifct:code "Pset_JettyDesignCriteria" ;
+    rdfs:label "Píer - Critérios de projeto"@pt-BR ;
+    rdfs:label "Jetty - Design Criteria"@en ;
+    rdfs:label "Pantalán - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_JunctionBoxTypeData a ifct:PropertySet ;
+    ifct:code "Pset_JunctionBoxTypeData" ;
+    rdfs:label "Caixa de Junção - Dados"@pt-BR ;
+    rdfs:label "Junction Box - Data"@en ;
+    rdfs:label "Caja de Conexiones - Datos"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_KerbCommon a ifct:PropertySet ;
+    ifct:code "Pset_KerbCommon" ;
+    rdfs:label "Meio-fio ou Guia - Propriedades comuns"@pt-BR ;
+    rdfs:label "Kerb - Common Properties"@en ;
+    rdfs:label "Bordillo - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_KerbStone a ifct:PropertySet ;
+    ifct:code "Pset_KerbStone" ;
+    rdfs:label "Meio-fio ou Guia - Pedra"@pt-BR ;
+    rdfs:label "Kerb - Kerb Stone"@en ;
+    rdfs:label "Bordillo - Piedra"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_LinearReferencingMethod a ifct:PropertySet ;
+    ifct:code "Pset_LinearReferencingMethod" ;
+    rdfs:label "Método de Referência Linear"@pt-BR ;
+    rdfs:label "Linear Referencing Method"@en ;
+    rdfs:label "Método de Referencia Lineal"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MaintenanceStrategy a ifct:PropertySet ;
+    ifct:code "Pset_MaintenanceStrategy" ;
+    rdfs:label "Manutenção - Estratégia"@pt-BR ;
+    rdfs:label "Maintenance - Strategy"@en ;
+    rdfs:label "Mantenimiento - Estrategia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MaintenanceTriggerCondition a ifct:PropertySet ;
+    ifct:code "Pset_MaintenanceTriggerCondition" ;
+    rdfs:label "Manutenção - Acionamento por condição"@pt-BR ;
+    rdfs:label "Maintenance - Condition Trigger"@en ;
+    rdfs:label "Mantenimiento - Activación por condición"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MaintenanceTriggerDuration a ifct:PropertySet ;
+    ifct:code "Pset_MaintenanceTriggerDuration" ;
+    rdfs:label "Manutenção - Acionamento por duração"@pt-BR ;
+    rdfs:label "Maintenance - Duration Trigger"@en ;
+    rdfs:label "Mantenimiento - Activación por duración"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MaintenanceTriggerPerformance a ifct:PropertySet ;
+    ifct:code "Pset_MaintenanceTriggerPerformance" ;
+    rdfs:label "Manutenção - Acionamento por desempenho"@pt-BR ;
+    rdfs:label "Maintenance - Performance Trigger"@en ;
+    rdfs:label "Mantenimiento - Activación por rendimiento"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MarineFacilityTransportation a ifct:PropertySet ;
+    ifct:code "Pset_MarineFacilityTransportation" ;
+    rdfs:label "Instalação Marítima - Transporte"@pt-BR ;
+    rdfs:label "Marine Facility - Transportation"@en ;
+    rdfs:label "Instalación Marítima - Transporte"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MarinePartChamberCommon a ifct:PropertySet ;
+    ifct:code "Pset_MarinePartChamberCommon" ;
+    rdfs:label "Parte Marítima - Câmara"@pt-BR ;
+    rdfs:label "Marine Part - Chamber"@en ;
+    rdfs:label "Parte Marítima - Cámara"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MarineVehicleCommon a ifct:PropertySet ;
+    ifct:code "Pset_MarineVehicleCommon" ;
+    rdfs:label "Embarcação - Propriedades comuns"@pt-BR ;
+    rdfs:label "Marine Vehicle - Common Properties"@en ;
+    rdfs:label "Embarcación - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MarineVehicleDesignCriteria a ifct:PropertySet ;
+    ifct:code "Pset_MarineVehicleDesignCriteria" ;
+    rdfs:label "Embarcação - Critérios de projeto"@pt-BR ;
+    rdfs:label "Marine Vehicle - Design Criteria"@en ;
+    rdfs:label "Embarcación - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MarkerGeneral a ifct:PropertySet ;
+    ifct:code "Pset_MarkerGeneral" ;
+    rdfs:label "Marcador - Propriedades gerais"@pt-BR ;
+    rdfs:label "Marker - General Properties"@en ;
+    rdfs:label "Marcador - Propiedades generales"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MarkingLinesCommon a ifct:PropertySet ;
+    ifct:code "Pset_MarkingLinesCommon" ;
+    rdfs:label "Linhas de Demarcação - Propriedades comuns"@pt-BR ;
+    rdfs:label "Marking Lines - Common Properties"@en ;
+    rdfs:label "Líneas de Marcado - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MaterialWoodBasedStructure a ifct:PropertySet ;
+    ifct:code "Pset_MaterialWoodBasedStructure" ;
+    rdfs:label "Material - Estrutura à base de madeira"@pt-BR ;
+    rdfs:label "Material - Wood-Based Structure"@en ;
+    rdfs:label "Material - Estructura a base de madera"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalBeamInPlane a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalBeamInPlane" ;
+    rdfs:label "Viga - Propriedades mecânicas no plano"@pt-BR ;
+    rdfs:label "Beam - In-Plane Mechanical Properties"@en ;
+    rdfs:label "Viga - Propiedades mecánicas en el plano"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalBeamInPlaneNegative a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalBeamInPlaneNegative" ;
+    rdfs:label "Viga - Propriedades mecânicas no plano (negativo)"@pt-BR ;
+    rdfs:label "Beam - In-Plane Mechanical Properties (Negative)"@en ;
+    rdfs:label "Viga - Propiedades mecánicas en el plano (negativo)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalBeamOutOfPlane a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalBeamOutOfPlane" ;
+    rdfs:label "Viga - Propriedades mecânicas fora do plano"@pt-BR ;
+    rdfs:label "Beam - Out-of-Plane Mechanical Properties"@en ;
+    rdfs:label "Viga - Propiedades mecánicas fuera del plano"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalFastenerOCSFitting a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalFastenerOCSFitting" ;
+    rdfs:label "Fixador Mecânico - Ferragem da rede aérea"@pt-BR ;
+    rdfs:label "Mechanical Fastener - OCS Fitting"@en ;
+    rdfs:label "Fijación Mecánica - Herraje de la línea aérea"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalFastenerTypeRailFastening a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalFastenerTypeRailFastening" ;
+    rdfs:label "Fixador Mecânico - Fixação de trilho"@pt-BR ;
+    rdfs:label "Mechanical Fastener - Rail Fastening"@en ;
+    rdfs:label "Fijación Mecánica - Sujeción de carril"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalFastenerTypeRailJoint a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalFastenerTypeRailJoint" ;
+    rdfs:label "Fixador Mecânico - Junta de trilho"@pt-BR ;
+    rdfs:label "Mechanical Fastener - Rail Joint"@en ;
+    rdfs:label "Fijación Mecánica - Junta de carril"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalPanelInPlane a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalPanelInPlane" ;
+    rdfs:label "Painel - Propriedades mecânicas no plano"@pt-BR ;
+    rdfs:label "Panel - In-Plane Mechanical Properties"@en ;
+    rdfs:label "Panel - Propiedades mecánicas en el plano"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalPanelOutOfPlane a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalPanelOutOfPlane" ;
+    rdfs:label "Painel - Propriedades mecânicas fora do plano"@pt-BR ;
+    rdfs:label "Panel - Out-of-Plane Mechanical Properties"@en ;
+    rdfs:label "Panel - Propiedades mecánicas fuera del plano"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MechanicalPanelOutOfPlaneNegative a ifct:PropertySet ;
+    ifct:code "Pset_MechanicalPanelOutOfPlaneNegative" ;
+    rdfs:label "Painel - Propriedades mecânicas fora do plano (negativo)"@pt-BR ;
+    rdfs:label "Panel - Out-of-Plane Mechanical Properties (Negative)"@en ;
+    rdfs:label "Panel - Propiedades mecánicas fuera del plano (negativo)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MemberTypeAnchoringBar a ifct:PropertySet ;
+    ifct:code "Pset_MemberTypeAnchoringBar" ;
+    rdfs:label "Membro - Barra de ancoragem"@pt-BR ;
+    rdfs:label "Member - Anchoring Bar"@en ;
+    rdfs:label "Elemento de Estructura - Barra de anclaje"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MemberTypeCatenaryStay a ifct:PropertySet ;
+    ifct:code "Pset_MemberTypeCatenaryStay" ;
+    rdfs:label "Membro - Estai da catenária"@pt-BR ;
+    rdfs:label "Member - Catenary Stay"@en ;
+    rdfs:label "Elemento de Estructura - Tirante de catenaria"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MemberTypeOCSRigidSupport a ifct:PropertySet ;
+    ifct:code "Pset_MemberTypeOCSRigidSupport" ;
+    rdfs:label "Membro - Suporte rígido da rede aérea"@pt-BR ;
+    rdfs:label "Member - OCS Rigid Support"@en ;
+    rdfs:label "Elemento de Estructura - Soporte rígido de la línea aérea"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MemberTypePost a ifct:PropertySet ;
+    ifct:code "Pset_MemberTypePost" ;
+    rdfs:label "Membro - Poste"@pt-BR ;
+    rdfs:label "Member - Post"@en ;
+    rdfs:label "Elemento de Estructura - Poste"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MemberTypeTieBar a ifct:PropertySet ;
+    ifct:code "Pset_MemberTypeTieBar" ;
+    rdfs:label "Membro - Tirante"@pt-BR ;
+    rdfs:label "Member - Tie Bar"@en ;
+    rdfs:label "Elemento de Estructura - Tirante"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTeleCommunicationsApplianceTypeRemoteRadioUnit a ifct:PropertySet ;
+    ifct:code "Pset_MobileTeleCommunicationsApplianceTypeRemoteRadioUnit" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Unidade de rádio remota"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Remote Radio Unit"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Unidad de radio remota"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeAccessPoint a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeAccessPoint" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Ponto de acesso"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Access Point"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Punto de acceso"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeBaseTransceiverStation a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeBaseTransceiverStation" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Estação rádio base (BTS)"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Base Transceiver Station"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Estación base transceptora (BTS)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeBasebandUnit a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeBasebandUnit" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Unidade de banda base"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Baseband Unit"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Unidad de banda base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeCommon a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeCommon" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Propriedades comuns"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Common Properties"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeEUtranNodeB a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeEUtranNodeB" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - E-UTRAN Node B (eNodeB)"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - E-UTRAN Node B"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - E-UTRAN Node B (eNodeB)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeMSCServer a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeMSCServer" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Servidor MSC"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - MSC Server"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Servidor MSC"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeMasterUnit a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeMasterUnit" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Unidade mestre"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Master Unit"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Unidad maestra"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeMobileSwitchingCenter a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeMobileSwitchingCenter" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Central de comutação móvel (MSC)"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Mobile Switching Center"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Centro de conmutación móvil (MSC)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MobileTelecommunicationsApplianceTypeRemoteUnit a ifct:PropertySet ;
+    ifct:code "Pset_MobileTelecommunicationsApplianceTypeRemoteUnit" ;
+    rdfs:label "Dispositivo Móvel de Telecomunicações - Unidade remota"@pt-BR ;
+    rdfs:label "Mobile Telecommunications Appliance - Remote Unit"@en ;
+    rdfs:label "Equipo de Telecomunicaciones - Unidad remota"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_MooringDeviceCommon a ifct:PropertySet ;
+    ifct:code "Pset_MooringDeviceCommon" ;
+    rdfs:label "Dispositivo de Amarração - Propriedades comuns"@pt-BR ;
+    rdfs:label "Mooring Device - Common Properties"@en ;
+    rdfs:label "Dispositivo de Amarre - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_OnSiteCastKerb a ifct:PropertySet ;
+    ifct:code "Pset_OnSiteCastKerb" ;
+    rdfs:label "Meio-fio ou Guia - Moldado no local"@pt-BR ;
+    rdfs:label "Kerb - Cast on Site"@en ;
+    rdfs:label "Bordillo - Hormigonado in situ"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_OnSiteTelecomControlUnit a ifct:PropertySet ;
+    ifct:code "Pset_OnSiteTelecomControlUnit" ;
+    rdfs:label "Unidade Local de Controle de Telecomunicações"@pt-BR ;
+    rdfs:label "On-Site Telecom Control Unit"@en ;
+    rdfs:label "Unidad Local de Control de Telecomunicaciones"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_OpticalAdapter a ifct:PropertySet ;
+    ifct:code "Pset_OpticalAdapter" ;
+    rdfs:label "Adaptador Óptico"@pt-BR ;
+    rdfs:label "Optical Adapter"@en ;
+    rdfs:label "Adaptador Óptico"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_OpticalPigtail a ifct:PropertySet ;
+    ifct:code "Pset_OpticalPigtail" ;
+    rdfs:label "Pigtail Óptico"@pt-BR ;
+    rdfs:label "Optical Pigtail"@en ;
+    rdfs:label "Pigtail Óptico"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_OpticalSplitter a ifct:PropertySet ;
+    ifct:code "Pset_OpticalSplitter" ;
+    rdfs:label "Divisor Óptico"@pt-BR ;
+    rdfs:label "Optical Splitter"@en ;
+    rdfs:label "Divisor Óptico"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PatchCordCable a ifct:PropertySet ;
+    ifct:code "Pset_PatchCordCable" ;
+    rdfs:label "Cabo Patch Cord"@pt-BR ;
+    rdfs:label "Patch Cord Cable"@en ;
+    rdfs:label "Latiguillo"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PavementCommon a ifct:PropertySet ;
+    ifct:code "Pset_PavementCommon" ;
+    rdfs:label "Pavimento - Propriedades comuns"@pt-BR ;
+    rdfs:label "Pavement - Common Properties"@en ;
+    rdfs:label "Pavimento - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PavementMillingCommon a ifct:PropertySet ;
+    ifct:code "Pset_PavementMillingCommon" ;
+    rdfs:label "Fresagem de Pavimento - Propriedades comuns"@pt-BR ;
+    rdfs:label "Pavement Milling - Common Properties"@en ;
+    rdfs:label "Fresado de Pavimento - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PavementSurfaceCommon a ifct:PropertySet ;
+    ifct:code "Pset_PavementSurfaceCommon" ;
+    rdfs:label "Superfície do Pavimento - Propriedades comuns"@pt-BR ;
+    rdfs:label "Pavement Surface - Common Properties"@en ;
+    rdfs:label "Superficie del Pavimento - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PermeableCoveringProperties a ifct:PropertySet ;
+    ifct:code "Pset_PermeableCoveringProperties" ;
+    rdfs:label "Propriedades do Fechamento Permeável"@pt-BR ;
+    rdfs:label "Permeable Covering Properties"@en ;
+    rdfs:label "Propiedades del Cerramiento Permeable"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PointMachine a ifct:PropertySet ;
+    ifct:code "Pset_PointMachine" ;
+    rdfs:label "Máquina de Chave"@pt-BR ;
+    rdfs:label "Point Machine"@en ;
+    rdfs:label "Motor de Aguja"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PowerControlSystem a ifct:PropertySet ;
+    ifct:code "Pset_PowerControlSystem" ;
+    rdfs:label "Sistema de Controle de Energia"@pt-BR ;
+    rdfs:label "Power Control System"@en ;
+    rdfs:label "Sistema de Control de Energía"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_PrecastKerbStone a ifct:PropertySet ;
+    ifct:code "Pset_PrecastKerbStone" ;
+    rdfs:label "Meio-fio ou Guia - Pré-moldado"@pt-BR ;
+    rdfs:label "Kerb - Precast"@en ;
+    rdfs:label "Bordillo - Prefabricado"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ProcessCapacity a ifct:PropertySet ;
+    ifct:code "Pset_ProcessCapacity" ;
+    rdfs:label "Capacidade do Processo"@pt-BR ;
+    rdfs:label "Process Capacity"@en ;
+    rdfs:label "Capacidad del Proceso"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ProjectCommon a ifct:PropertySet ;
+    ifct:code "Pset_ProjectCommon" ;
+    rdfs:label "Projeto - Propriedades comuns"@pt-BR ;
+    rdfs:label "Project - Common Properties"@en ;
+    rdfs:label "Proyecto - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ProtectiveDeviceTypeAntiArcingDevice a ifct:PropertySet ;
+    ifct:code "Pset_ProtectiveDeviceTypeAntiArcingDevice" ;
+    rdfs:label "Dispositivo de Proteção - Dispositivo antiarco"@pt-BR ;
+    rdfs:label "Protective Device - Anti-Arcing Device"@en ;
+    rdfs:label "Protector Eléctrico - Dispositivo antiarco"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ProtectiveDeviceTypeSparkGap a ifct:PropertySet ;
+    ifct:code "Pset_ProtectiveDeviceTypeSparkGap" ;
+    rdfs:label "Dispositivo de Proteção - Centelhador"@pt-BR ;
+    rdfs:label "Protective Device - Spark Gap"@en ;
+    rdfs:label "Protector Eléctrico - Explosor"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ProvisionForVoid a ifct:PropertySet ;
+    ifct:code "Pset_ProvisionForVoid" ;
+    rdfs:label "Previsão de Abertura"@pt-BR ;
+    rdfs:label "Provision for Void"@en ;
+    rdfs:label "Previsión de Hueco"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_QuayCommon a ifct:PropertySet ;
+    ifct:code "Pset_QuayCommon" ;
+    rdfs:label "Cais - Propriedades comuns"@pt-BR ;
+    rdfs:label "Quay - Common Properties"@en ;
+    rdfs:label "Muelle - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_QuayDesignCriteria a ifct:PropertySet ;
+    ifct:code "Pset_QuayDesignCriteria" ;
+    rdfs:label "Cais - Critérios de projeto"@pt-BR ;
+    rdfs:label "Quay - Design Criteria"@en ;
+    rdfs:label "Muelle - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RadiiKerbStone a ifct:PropertySet ;
+    ifct:code "Pset_RadiiKerbStone" ;
+    rdfs:label "Meio-fio ou Guia - Peça curva"@pt-BR ;
+    rdfs:label "Kerb - Curved Stone"@en ;
+    rdfs:label "Bordillo - Pieza curva"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailTypeBlade a ifct:PropertySet ;
+    ifct:code "Pset_RailTypeBlade" ;
+    rdfs:label "Trilho - Agulha"@pt-BR ;
+    rdfs:label "Rail - Blade"@en ;
+    rdfs:label "Carril - Aguja"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailTypeCheckRail a ifct:PropertySet ;
+    ifct:code "Pset_RailTypeCheckRail" ;
+    rdfs:label "Trilho - Contratrilho"@pt-BR ;
+    rdfs:label "Rail - Check Rail"@en ;
+    rdfs:label "Carril - Contracarril"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailTypeGuardRail a ifct:PropertySet ;
+    ifct:code "Pset_RailTypeGuardRail" ;
+    rdfs:label "Trilho - Trilho de guarda"@pt-BR ;
+    rdfs:label "Rail - Guard Rail"@en ;
+    rdfs:label "Carril - Carril de guarda"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailTypeRail a ifct:PropertySet ;
+    ifct:code "Pset_RailTypeRail" ;
+    rdfs:label "Trilho - Trilho de rolamento"@pt-BR ;
+    rdfs:label "Rail - Running Rail"@en ;
+    rdfs:label "Carril - Carril de rodadura"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailTypeStockRail a ifct:PropertySet ;
+    ifct:code "Pset_RailTypeStockRail" ;
+    rdfs:label "Trilho - Trilho de encosto"@pt-BR ;
+    rdfs:label "Rail - Stock Rail"@en ;
+    rdfs:label "Carril - Contraaguja"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwayBalise a ifct:PropertySet ;
+    ifct:code "Pset_RailwayBalise" ;
+    rdfs:label "Baliza Ferroviária"@pt-BR ;
+    rdfs:label "Railway Balise"@en ;
+    rdfs:label "Baliza Ferroviaria"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwayCableCarrier a ifct:PropertySet ;
+    ifct:code "Pset_RailwayCableCarrier" ;
+    rdfs:label "Suporte de Cabos Ferroviário"@pt-BR ;
+    rdfs:label "Railway Cable Carrier"@en ;
+    rdfs:label "Soporte de Cables Ferroviario"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwayLevelCrossing a ifct:PropertySet ;
+    ifct:code "Pset_RailwayLevelCrossing" ;
+    rdfs:label "Passagem de Nível"@pt-BR ;
+    rdfs:label "Railway Level Crossing"@en ;
+    rdfs:label "Paso a Nivel"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwaySignalAspect a ifct:PropertySet ;
+    ifct:code "Pset_RailwaySignalAspect" ;
+    rdfs:label "Sinal Ferroviário - Aspecto"@pt-BR ;
+    rdfs:label "Railway Signal - Aspect"@en ;
+    rdfs:label "Señal Ferroviaria - Aspecto"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwaySignalOccurrence a ifct:PropertySet ;
+    ifct:code "Pset_RailwaySignalOccurrence" ;
+    rdfs:label "Sinal Ferroviário - Ocorrência"@pt-BR ;
+    rdfs:label "Railway Signal - Occurrence"@en ;
+    rdfs:label "Señal Ferroviaria - Ocurrencia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwaySignalSighting a ifct:PropertySet ;
+    ifct:code "Pset_RailwaySignalSighting" ;
+    rdfs:label "Sinal Ferroviário - Visibilidade"@pt-BR ;
+    rdfs:label "Railway Signal - Sighting"@en ;
+    rdfs:label "Señal Ferroviaria - Visibilidad"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwaySignalType a ifct:PropertySet ;
+    ifct:code "Pset_RailwaySignalType" ;
+    rdfs:label "Sinal Ferroviário - Tipo"@pt-BR ;
+    rdfs:label "Railway Signal - Type"@en ;
+    rdfs:label "Señal Ferroviaria - Tipo"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RailwayTrackStructurePart a ifct:PropertySet ;
+    ifct:code "Pset_RailwayTrackStructurePart" ;
+    rdfs:label "Parte da Estrutura da Via Férrea"@pt-BR ;
+    rdfs:label "Railway Track Structure Part"@en ;
+    rdfs:label "Parte de la Estructura de la Vía Férrea"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ReferentCommon a ifct:PropertySet ;
+    ifct:code "Pset_ReferentCommon" ;
+    rdfs:label "Referente - Propriedades comuns"@pt-BR ;
+    rdfs:label "Referent - Common Properties"@en ;
+    rdfs:label "Referencia - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RepairOccurrence a ifct:PropertySet ;
+    ifct:code "Pset_RepairOccurrence" ;
+    rdfs:label "Reparo - Ocorrência"@pt-BR ;
+    rdfs:label "Repair - Occurrence"@en ;
+    rdfs:label "Reparación - Ocurrencia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RevetmentCommon a ifct:PropertySet ;
+    ifct:code "Pset_RevetmentCommon" ;
+    rdfs:label "Revestimento de Margem - Propriedades comuns"@pt-BR ;
+    rdfs:label "Revetment - Common Properties"@en ;
+    rdfs:label "Revestimiento de Talud - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RoadDesignCriteriaCommon a ifct:PropertySet ;
+    ifct:code "Pset_RoadDesignCriteriaCommon" ;
+    rdfs:label "Rodovia - Critérios de projeto"@pt-BR ;
+    rdfs:label "Road - Design Criteria"@en ;
+    rdfs:label "Carretera - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RoadGuardElement a ifct:PropertySet ;
+    ifct:code "Pset_RoadGuardElement" ;
+    rdfs:label "Elemento de Contenção Viária"@pt-BR ;
+    rdfs:label "Road Guard Element"@en ;
+    rdfs:label "Elemento de Contención Vial"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RoadMarkingCommon a ifct:PropertySet ;
+    ifct:code "Pset_RoadMarkingCommon" ;
+    rdfs:label "Sinalização Horizontal - Propriedades comuns"@pt-BR ;
+    rdfs:label "Road Marking - Common Properties"@en ;
+    rdfs:label "Señalización Horizontal - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_RoadSymbolsCommon a ifct:PropertySet ;
+    ifct:code "Pset_RoadSymbolsCommon" ;
+    rdfs:label "Símbolos Viários - Propriedades comuns"@pt-BR ;
+    rdfs:label "Road Symbols - Common Properties"@en ;
+    rdfs:label "Símbolos Viales - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SectionInsulator a ifct:PropertySet ;
+    ifct:code "Pset_SectionInsulator" ;
+    rdfs:label "Isolador de Seção"@pt-BR ;
+    rdfs:label "Section Insulator"@en ;
+    rdfs:label "Aislador de Sección"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SectioningDevice a ifct:PropertySet ;
+    ifct:code "Pset_SectioningDevice" ;
+    rdfs:label "Dispositivo de Seccionamento"@pt-BR ;
+    rdfs:label "Sectioning Device"@en ;
+    rdfs:label "Dispositivo de Seccionamiento"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SensorTypeEarthquakeSensor a ifct:PropertySet ;
+    ifct:code "Pset_SensorTypeEarthquakeSensor" ;
+    rdfs:label "Sensor - Terremoto"@pt-BR ;
+    rdfs:label "Sensor - Earthquake"@en ;
+    rdfs:label "Sensor - Terremoto"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SensorTypeForeignObjectDetectionSensor a ifct:PropertySet ;
+    ifct:code "Pset_SensorTypeForeignObjectDetectionSensor" ;
+    rdfs:label "Sensor - Detecção de objeto estranho"@pt-BR ;
+    rdfs:label "Sensor - Foreign Object Detection"@en ;
+    rdfs:label "Sensor - Detección de objetos extraños"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SensorTypeRainSensor a ifct:PropertySet ;
+    ifct:code "Pset_SensorTypeRainSensor" ;
+    rdfs:label "Sensor - Chuva"@pt-BR ;
+    rdfs:label "Sensor - Rain"@en ;
+    rdfs:label "Sensor - Lluvia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SensorTypeSnowSensor a ifct:PropertySet ;
+    ifct:code "Pset_SensorTypeSnowSensor" ;
+    rdfs:label "Sensor - Neve"@pt-BR ;
+    rdfs:label "Sensor - Snow"@en ;
+    rdfs:label "Sensor - Nieve"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SensorTypeTurnoutClosureSensor a ifct:PropertySet ;
+    ifct:code "Pset_SensorTypeTurnoutClosureSensor" ;
+    rdfs:label "Sensor - Fechamento de aparelho de mudança de via"@pt-BR ;
+    rdfs:label "Sensor - Turnout Closure"@en ;
+    rdfs:label "Sensor - Cierre de desvío"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ShipLockCommon a ifct:PropertySet ;
+    ifct:code "Pset_ShipLockCommon" ;
+    rdfs:label "Eclusa - Propriedades comuns"@pt-BR ;
+    rdfs:label "Ship Lock - Common Properties"@en ;
+    rdfs:label "Esclusa - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ShiplockComplex a ifct:PropertySet ;
+    ifct:code "Pset_ShiplockComplex" ;
+    rdfs:label "Eclusa - Complexo"@pt-BR ;
+    rdfs:label "Ship Lock - Complex"@en ;
+    rdfs:label "Esclusa - Complejo"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ShiplockDesignCriteria a ifct:PropertySet ;
+    ifct:code "Pset_ShiplockDesignCriteria" ;
+    rdfs:label "Eclusa - Critérios de projeto"@pt-BR ;
+    rdfs:label "Ship Lock - Design Criteria"@en ;
+    rdfs:label "Esclusa - Criterios de diseño"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ShipyardCommon a ifct:PropertySet ;
+    ifct:code "Pset_ShipyardCommon" ;
+    rdfs:label "Estaleiro - Propriedades comuns"@pt-BR ;
+    rdfs:label "Shipyard - Common Properties"@en ;
+    rdfs:label "Astillero - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SignCommon a ifct:PropertySet ;
+    ifct:code "Pset_SignCommon" ;
+    rdfs:label "Placa de Sinalização - Propriedades comuns"@pt-BR ;
+    rdfs:label "Sign - Common Properties"@en ;
+    rdfs:label "Señal - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SignalFrame a ifct:PropertySet ;
+    ifct:code "Pset_SignalFrame" ;
+    rdfs:label "Sinal - Quadro"@pt-BR ;
+    rdfs:label "Signal - Frame"@en ;
+    rdfs:label "Señal - Marco"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SiteWeather a ifct:PropertySet ;
+    ifct:code "Pset_SiteWeather" ;
+    rdfs:label "Terreno - Clima"@pt-BR ;
+    rdfs:label "Site - Weather"@en ;
+    rdfs:label "Emplazamiento - Clima"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SlabTypeTrackSlab a ifct:PropertySet ;
+    ifct:code "Pset_SlabTypeTrackSlab" ;
+    rdfs:label "Laje - Laje de via"@pt-BR ;
+    rdfs:label "Slab - Track Slab"@en ;
+    rdfs:label "Losa - Losa de vía"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SolidStratumCapacity a ifct:PropertySet ;
+    ifct:code "Pset_SolidStratumCapacity" ;
+    rdfs:label "Estrato Sólido - Capacidade"@pt-BR ;
+    rdfs:label "Solid Stratum - Capacity"@en ;
+    rdfs:label "Estrato Sólido - Capacidad"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SolidStratumComposition a ifct:PropertySet ;
+    ifct:code "Pset_SolidStratumComposition" ;
+    rdfs:label "Estrato Sólido - Composição"@pt-BR ;
+    rdfs:label "Solid Stratum - Composition"@en ;
+    rdfs:label "Estrato Sólido - Composición"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SpaceAirHandlingDimensioning a ifct:PropertySet ;
+    ifct:code "Pset_SpaceAirHandlingDimensioning" ;
+    rdfs:label "Espaço - Dimensionamento do tratamento de ar"@pt-BR ;
+    rdfs:label "Space - Air Handling Dimensioning"@en ;
+    rdfs:label "Espacio - Dimensionamiento del tratamiento de aire"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SpaceHVACDesign a ifct:PropertySet ;
+    ifct:code "Pset_SpaceHVACDesign" ;
+    rdfs:label "Espaço - Projeto de climatização (HVAC)"@pt-BR ;
+    rdfs:label "Space - HVAC Design"@en ;
+    rdfs:label "Espacio - Diseño de climatización (HVAC)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SpaceLightingDesign a ifct:PropertySet ;
+    ifct:code "Pset_SpaceLightingDesign" ;
+    rdfs:label "Espaço - Projeto de iluminação"@pt-BR ;
+    rdfs:label "Space - Lighting Design"@en ;
+    rdfs:label "Espacio - Diseño de iluminación"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SpringTensioner a ifct:PropertySet ;
+    ifct:code "Pset_SpringTensioner" ;
+    rdfs:label "Tensionador de Mola"@pt-BR ;
+    rdfs:label "Spring Tensioner"@en ;
+    rdfs:label "Tensor de Muelle"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_Stationing a ifct:PropertySet ;
+    ifct:code "Pset_Stationing" ;
+    rdfs:label "Estaqueamento"@pt-BR ;
+    rdfs:label "Stationing"@en ;
+    rdfs:label "Progresiva"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SumpBusterCommon a ifct:PropertySet ;
+    ifct:code "Pset_SumpBusterCommon" ;
+    rdfs:label "Barreira contra Veículos Baixos (Sump Buster) - Propriedades comuns"@pt-BR ;
+    rdfs:label "Sump Buster - Common Properties"@en ;
+    rdfs:label "Barrera contra Vehículos Bajos (Sump Buster) - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_Superelevation a ifct:PropertySet ;
+    ifct:code "Pset_Superelevation" ;
+    rdfs:label "Superelevação"@pt-BR ;
+    rdfs:label "Superelevation"@en ;
+    rdfs:label "Peralte"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SwitchingDeviceTypeRelay a ifct:PropertySet ;
+    ifct:code "Pset_SwitchingDeviceTypeRelay" ;
+    rdfs:label "Interruptor - Relé"@pt-BR ;
+    rdfs:label "Switching Device - Relay"@en ;
+    rdfs:label "Interruptor - Relé"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SymmetricPairCable a ifct:PropertySet ;
+    ifct:code "Pset_SymmetricPairCable" ;
+    rdfs:label "Cabo de Pares Simétricos"@pt-BR ;
+    rdfs:label "Symmetric Pair Cable"@en ;
+    rdfs:label "Cable de Pares Simétricos"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_SystemFurnitureElementTypeSubrack a ifct:PropertySet ;
+    ifct:code "Pset_SystemFurnitureElementTypeSubrack" ;
+    rdfs:label "Elemento do Sistema de Mobiliário - Sub-bastidor"@pt-BR ;
+    rdfs:label "System Furniture Element - Subrack"@en ;
+    rdfs:label "Elemento del Sistema de Mobiliario - Subbastidor"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TelecomCableGeneral a ifct:PropertySet ;
+    ifct:code "Pset_TelecomCableGeneral" ;
+    rdfs:label "Cabo de Telecomunicações - Propriedades gerais"@pt-BR ;
+    rdfs:label "Telecom Cable - General Properties"@en ;
+    rdfs:label "Cable de Telecomunicaciones - Propiedades generales"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_ThermalLoad a ifct:PropertySet ;
+    ifct:code "Pset_ThermalLoad" ;
+    rdfs:label "Carga Térmica"@pt-BR ;
+    rdfs:label "Thermal Load"@en ;
+    rdfs:label "Carga Térmica"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TicketProcessing a ifct:PropertySet ;
+    ifct:code "Pset_TicketProcessing" ;
+    rdfs:label "Processamento de Bilhetes"@pt-BR ;
+    rdfs:label "Ticket Processing"@en ;
+    rdfs:label "Procesamiento de Billetes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TicketVendingMachine a ifct:PropertySet ;
+    ifct:code "Pset_TicketVendingMachine" ;
+    rdfs:label "Máquina de Venda de Bilhetes"@pt-BR ;
+    rdfs:label "Ticket Vending Machine"@en ;
+    rdfs:label "Máquina Expendedora de Billetes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_Tiling a ifct:PropertySet ;
+    ifct:code "Pset_Tiling" ;
+    rdfs:label "Ladrilhamento"@pt-BR ;
+    rdfs:label "Tiling"@en ;
+    rdfs:label "Embaldosado"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_Tolerance a ifct:PropertySet ;
+    ifct:code "Pset_Tolerance" ;
+    rdfs:label "Tolerância"@pt-BR ;
+    rdfs:label "Tolerance"@en ;
+    rdfs:label "Tolerancia"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrackBase a ifct:PropertySet ;
+    ifct:code "Pset_TrackBase" ;
+    rdfs:label "Base da Via"@pt-BR ;
+    rdfs:label "Track Base"@en ;
+    rdfs:label "Base de la Vía"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrackElementOccurrenceSleeper a ifct:PropertySet ;
+    ifct:code "Pset_TrackElementOccurrenceSleeper" ;
+    rdfs:label "Elemento de Via Férrea - Dormente (ocorrência)"@pt-BR ;
+    rdfs:label "Track Element - Sleeper (Occurrence)"@en ;
+    rdfs:label "Elemento de Vía - Traviesa (ocurrencia)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrackElementPHistoryDerailer a ifct:PropertySet ;
+    ifct:code "Pset_TrackElementPHistoryDerailer" ;
+    rdfs:label "Elemento de Via Férrea - Histórico de desempenho (descarrilador)"@pt-BR ;
+    rdfs:label "Track Element - Performance History (Derailer)"@en ;
+    rdfs:label "Elemento de Vía - Historial de rendimiento (descarrilador)"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrackElementTypeDerailer a ifct:PropertySet ;
+    ifct:code "Pset_TrackElementTypeDerailer" ;
+    rdfs:label "Elemento de Via Férrea - Descarrilador"@pt-BR ;
+    rdfs:label "Track Element - Derailer"@en ;
+    rdfs:label "Elemento de Vía - Descarrilador"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrackElementTypeSleeper a ifct:PropertySet ;
+    ifct:code "Pset_TrackElementTypeSleeper" ;
+    rdfs:label "Elemento de Via Férrea - Dormente"@pt-BR ;
+    rdfs:label "Track Element - Sleeper"@en ;
+    rdfs:label "Elemento de Vía - Traviesa"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TractionPowerSystem a ifct:PropertySet ;
+    ifct:code "Pset_TractionPowerSystem" ;
+    rdfs:label "Sistema de Energia de Tração"@pt-BR ;
+    rdfs:label "Traction Power System"@en ;
+    rdfs:label "Sistema de Energía de Tracción"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrafficCalmingDeviceCommon a ifct:PropertySet ;
+    ifct:code "Pset_TrafficCalmingDeviceCommon" ;
+    rdfs:label "Dispositivo de Moderação de Tráfego - Propriedades comuns"@pt-BR ;
+    rdfs:label "Traffic Calming Device - Common Properties"@en ;
+    rdfs:label "Dispositivo de Calmado de Tráfico - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TransitionSectionCommon a ifct:PropertySet ;
+    ifct:code "Pset_TransitionSectionCommon" ;
+    rdfs:label "Seção de Transição - Propriedades comuns"@pt-BR ;
+    rdfs:label "Transition Section - Common Properties"@en ;
+    rdfs:label "Sección de Transición - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TransportEquipmentOTN a ifct:PropertySet ;
+    ifct:code "Pset_TransportEquipmentOTN" ;
+    rdfs:label "Equipamento de Transporte de Dados - OTN"@pt-BR ;
+    rdfs:label "Transport Equipment - OTN"@en ;
+    rdfs:label "Equipo de Transporte de Datos - OTN"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_TrenchExcavationCommon a ifct:PropertySet ;
+    ifct:code "Pset_TrenchExcavationCommon" ;
+    rdfs:label "Escavação de Vala - Propriedades comuns"@pt-BR ;
+    rdfs:label "Trench Excavation - Common Properties"@en ;
+    rdfs:label "Excavación de Zanja - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_Uncertainty a ifct:PropertySet ;
+    ifct:code "Pset_Uncertainty" ;
+    rdfs:label "Incerteza"@pt-BR ;
+    rdfs:label "Uncertainty"@en ;
+    rdfs:label "Incertidumbre"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_UnitaryControlElementBaseStationController a ifct:PropertySet ;
+    ifct:code "Pset_UnitaryControlElementBaseStationController" ;
+    rdfs:label "Elemento de Controle Unitário - Controlador de estação base"@pt-BR ;
+    rdfs:label "Unitary Control Element - Base Station Controller"@en ;
+    rdfs:label "Elemento de Control Unitario - Controlador de estación base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_UnitaryControlElementTypeControlPanel a ifct:PropertySet ;
+    ifct:code "Pset_UnitaryControlElementTypeControlPanel" ;
+    rdfs:label "Elemento de Controle Unitário - Painel de controle"@pt-BR ;
+    rdfs:label "Unitary Control Element - Control Panel"@en ;
+    rdfs:label "Elemento de Control Unitario - Panel de control"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_VegetationCommon a ifct:PropertySet ;
+    ifct:code "Pset_VegetationCommon" ;
+    rdfs:label "Vegetação - Propriedades comuns"@pt-BR ;
+    rdfs:label "Vegetation - Common Properties"@en ;
+    rdfs:label "Vegetación - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_VehicleAvailability a ifct:PropertySet ;
+    ifct:code "Pset_VehicleAvailability" ;
+    rdfs:label "Veículos - Disponibilidade"@pt-BR ;
+    rdfs:label "Vehicle - Availability"@en ;
+    rdfs:label "Vehículo - Disponibilidad"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_VesselLineCommon a ifct:PropertySet ;
+    ifct:code "Pset_VesselLineCommon" ;
+    rdfs:label "Cabo de Amarração - Propriedades comuns"@pt-BR ;
+    rdfs:label "Vessel Line - Common Properties"@en ;
+    rdfs:label "Cabo de Amarre - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_VoltageInstrumentTransformer a ifct:PropertySet ;
+    ifct:code "Pset_VoltageInstrumentTransformer" ;
+    rdfs:label "Transformador de Potencial"@pt-BR ;
+    rdfs:label "Voltage Instrument Transformer"@en ;
+    rdfs:label "Transformador de Tensión"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_WaterStratumCommon a ifct:PropertySet ;
+    ifct:code "Pset_WaterStratumCommon" ;
+    rdfs:label "Estrato de Água - Propriedades comuns"@pt-BR ;
+    rdfs:label "Water Stratum - Common Properties"@en ;
+    rdfs:label "Estrato de Agua - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_Width a ifct:PropertySet ;
+    ifct:code "Pset_Width" ;
+    rdfs:label "Largura"@pt-BR ;
+    rdfs:label "Width"@en ;
+    rdfs:label "Anchura"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_WindowLiningProperties a ifct:PropertySet ;
+    ifct:code "Pset_WindowLiningProperties" ;
+    rdfs:label "Janela - Propriedades do marco"@pt-BR ;
+    rdfs:label "Window - Lining Properties"@en ;
+    rdfs:label "Ventana - Propiedades del marco"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_WindowPanelProperties a ifct:PropertySet ;
+    ifct:code "Pset_WindowPanelProperties" ;
+    rdfs:label "Janela - Propriedades da folha"@pt-BR ;
+    rdfs:label "Window - Panel Properties"@en ;
+    rdfs:label "Ventana - Propiedades de la hoja"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Pset_WiredCommunicationPortCommon a ifct:PropertySet ;
+    ifct:code "Pset_WiredCommunicationPortCommon" ;
+    rdfs:label "Porta de Comunicação com Fio - Propriedades comuns"@pt-BR ;
+    rdfs:label "Wired Communication Port - Common Properties"@en ;
+    rdfs:label "Puerto de Comunicación por Cable - Propiedades comunes"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_ArealStratumBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_ArealStratumBaseQuantities" ;
+    rdfs:label "Estrato em Área - Quantidades base"@pt-BR ;
+    rdfs:label "Areal Stratum - Base Quantities"@en ;
+    rdfs:label "Estrato Areal - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_BodyGeometryValidation a ifct:PropertySet ;
+    ifct:code "Qto_BodyGeometryValidation" ;
+    rdfs:label "Validação da Geometria do Corpo"@pt-BR ;
+    rdfs:label "Body Geometry Validation"@en ;
+    rdfs:label "Validación de la Geometría del Cuerpo"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_ConduitSegmentBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_ConduitSegmentBaseQuantities" ;
+    rdfs:label "Segmento de Eletroduto - Quantidades base"@pt-BR ;
+    rdfs:label "Conduit Segment - Base Quantities"@en ;
+    rdfs:label "Tramo de Conducto Eléctrico - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_CourseBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_CourseBaseQuantities" ;
+    rdfs:label "Camada - Quantidades base"@pt-BR ;
+    rdfs:label "Course - Base Quantities"@en ;
+    rdfs:label "Capa - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_DistributionBoardBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_DistributionBoardBaseQuantities" ;
+    rdfs:label "Quadro de Distribuição - Quantidades base"@pt-BR ;
+    rdfs:label "Distribution Board - Base Quantities"@en ;
+    rdfs:label "Cuadro de Distribución - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_EarthworksCutBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_EarthworksCutBaseQuantities" ;
+    rdfs:label "Corte de Terra - Quantidades base"@pt-BR ;
+    rdfs:label "Earthworks Cut - Base Quantities"@en ;
+    rdfs:label "Desmonte - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_EarthworksFillBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_EarthworksFillBaseQuantities" ;
+    rdfs:label "Aterro de Terraplenagem - Quantidades base"@pt-BR ;
+    rdfs:label "Earthworks Fill - Base Quantities"@en ;
+    rdfs:label "Terraplén - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_FacilityPartBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_FacilityPartBaseQuantities" ;
+    rdfs:label "Parte do Ativo - Quantidades base"@pt-BR ;
+    rdfs:label "Facility Part - Base Quantities"@en ;
+    rdfs:label "Parte de Instalación - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_ImpactProtectionDeviceBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_ImpactProtectionDeviceBaseQuantities" ;
+    rdfs:label "Dispositivo de Proteção de Impacto - Quantidades base"@pt-BR ;
+    rdfs:label "Impact Protection Device - Base Quantities"@en ;
+    rdfs:label "Protector contra Impacto - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_KerbBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_KerbBaseQuantities" ;
+    rdfs:label "Meio-fio ou Guia - Quantidades base"@pt-BR ;
+    rdfs:label "Kerb - Base Quantities"@en ;
+    rdfs:label "Bordillo - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_LinearStratumBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_LinearStratumBaseQuantities" ;
+    rdfs:label "Estrato Linear - Quantidades base"@pt-BR ;
+    rdfs:label "Linear Stratum - Base Quantities"@en ;
+    rdfs:label "Estrato Lineal - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_MarineFacilityBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_MarineFacilityBaseQuantities" ;
+    rdfs:label "Instalação Marítima - Quantidades base"@pt-BR ;
+    rdfs:label "Marine Facility - Base Quantities"@en ;
+    rdfs:label "Instalación Marítima - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_PavementBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_PavementBaseQuantities" ;
+    rdfs:label "Pavimento - Quantidades base"@pt-BR ;
+    rdfs:label "Pavement - Base Quantities"@en ;
+    rdfs:label "Pavimento - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_PictorialSignQuantities a ifct:PropertySet ;
+    ifct:code "Qto_PictorialSignQuantities" ;
+    rdfs:label "Placa de Sinalização Pictórica - Quantidades"@pt-BR ;
+    rdfs:label "Pictorial Sign - Quantities"@en ;
+    rdfs:label "Señal Pictórica - Cantidades"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_RailBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_RailBaseQuantities" ;
+    rdfs:label "Trilho - Quantidades base"@pt-BR ;
+    rdfs:label "Rail - Base Quantities"@en ;
+    rdfs:label "Carril - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_ReinforcedSoilBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_ReinforcedSoilBaseQuantities" ;
+    rdfs:label "Solo Reforçado - Quantidades base"@pt-BR ;
+    rdfs:label "Reinforced Soil - Base Quantities"@en ;
+    rdfs:label "Suelo Reforzado - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_SignBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_SignBaseQuantities" ;
+    rdfs:label "Placa de Sinalização - Quantidades base"@pt-BR ;
+    rdfs:label "Sign - Base Quantities"@en ;
+    rdfs:label "Señal - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_SignalBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_SignalBaseQuantities" ;
+    rdfs:label "Sinal - Quantidades base"@pt-BR ;
+    rdfs:label "Signal - Base Quantities"@en ;
+    rdfs:label "Señal Luminosa - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_SleeperBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_SleeperBaseQuantities" ;
+    rdfs:label "Dormente - Quantidades base"@pt-BR ;
+    rdfs:label "Sleeper - Base Quantities"@en ;
+    rdfs:label "Traviesa - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_SpatialZoneBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_SpatialZoneBaseQuantities" ;
+    rdfs:label "Zona Espacial - Quantidades base"@pt-BR ;
+    rdfs:label "Spatial Zone - Base Quantities"@en ;
+    rdfs:label "Zona Espacial - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_SurfaceFeatureBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_SurfaceFeatureBaseQuantities" ;
+    rdfs:label "Característica de Superfície - Quantidades base"@pt-BR ;
+    rdfs:label "Surface Feature - Base Quantities"@en ;
+    rdfs:label "Característica de Superficie - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_VehicleBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_VehicleBaseQuantities" ;
+    rdfs:label "Veículos - Quantidades base"@pt-BR ;
+    rdfs:label "Vehicle - Base Quantities"@en ;
+    rdfs:label "Vehículo - Cantidades base"@es-ES ;
+    ifct:status "draft" .
+
+ifct:PropertySet_Qto_VolumetricStratumBaseQuantities a ifct:PropertySet ;
+    ifct:code "Qto_VolumetricStratumBaseQuantities" ;
+    rdfs:label "Estrato Volumétrico - Quantidades base"@pt-BR ;
+    rdfs:label "Volumetric Stratum - Base Quantities"@en ;
+    rdfs:label "Estrato Volumétrico - Cantidades base"@es-ES ;
     ifct:status "draft" .
 
 # --- Properties ---
@@ -5122,4 +7001,187 @@ ifct:Attribute_Representation a ifct:Attribute ;
     ifct:code "Representation" ;
     rdfs:label "Representação"@pt-BR ;
     rdfs:label "Representación"@es-ES ;
+    ifct:status "draft" .
+
+# --- Classes ---
+
+ifct:Class_IfcBeamStandardCase a ifct:Class ;
+    ifct:code "IfcBeamStandardCase" ;
+    rdfs:label "Viga Padrão"@pt-BR ;
+    rdfs:label "Beam Standard Case"@en ;
+    rdfs:label "Viga Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcCivilElement a ifct:Class ;
+    ifct:code "IfcCivilElement" ;
+    rdfs:label "Elemento Civil"@pt-BR ;
+    rdfs:label "Civil Element"@en ;
+    rdfs:label "Elemento Civil"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcColumnStandardCase a ifct:Class ;
+    ifct:code "IfcColumnStandardCase" ;
+    rdfs:label "Coluna Padrão"@pt-BR ;
+    rdfs:label "Column Standard Case"@en ;
+    rdfs:label "Pilar Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcCompressor a ifct:Class ;
+    ifct:code "IfcCompressor" ;
+    rdfs:label "Compressor"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcConveyorSegment a ifct:Class ;
+    ifct:code "IfcConveyorSegment" ;
+    rdfs:label "Segmento de Transportador"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcDamper a ifct:Class ;
+    ifct:code "IfcDamper" ;
+    rdfs:label "Registro de Ar"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcDoorStandardCase a ifct:Class ;
+    ifct:code "IfcDoorStandardCase" ;
+    rdfs:label "Porta Padrão"@pt-BR ;
+    rdfs:label "Door Standard Case"@en ;
+    rdfs:label "Puerta Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcElectricDistributionBoard a ifct:Class ;
+    ifct:code "IfcElectricDistributionBoard" ;
+    rdfs:label "Quadro de Distribuição"@pt-BR ;
+    rdfs:label "Electric Distribution Board"@en ;
+    rdfs:label "Cuadro de Distribución Eléctrica"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcElectricFlowTreatmentDevice a ifct:Class ;
+    ifct:code "IfcElectricFlowTreatmentDevice" ;
+    rdfs:label "Dispositivo de Tratamento de Fluxo Elétrico"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcElectricTimeControl a ifct:Class ;
+    ifct:code "IfcElectricTimeControl" ;
+    rdfs:label "Controle Elétrico de Tempo"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcJunctionBox a ifct:Class ;
+    ifct:code "IfcJunctionBox" ;
+    rdfs:label "Caixa de Junção"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcLiquidTerminal a ifct:Class ;
+    ifct:code "IfcLiquidTerminal" ;
+    rdfs:label "Terminal de Líquido"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcMemberStandardCase a ifct:Class ;
+    ifct:code "IfcMemberStandardCase" ;
+    rdfs:label "Membro Padrão"@pt-BR ;
+    rdfs:label "Member Standard Case"@en ;
+    rdfs:label "Miembro Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcMooringDevice a ifct:Class ;
+    ifct:code "IfcMooringDevice" ;
+    rdfs:label "Dispositivo de Amarração"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcMotorConnection a ifct:Class ;
+    ifct:code "IfcMotorConnection" ;
+    rdfs:label "Conexão de Motor"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcOpeningStandardCase a ifct:Class ;
+    ifct:code "IfcOpeningStandardCase" ;
+    rdfs:label "Abertura Padrão"@pt-BR ;
+    rdfs:label "Opening Standard Case"@en ;
+    rdfs:label "Abertura Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcPlateStandardCase a ifct:Class ;
+    ifct:code "IfcPlateStandardCase" ;
+    rdfs:label "Placa Padrão"@pt-BR ;
+    rdfs:label "Plate Standard Case"@en ;
+    rdfs:label "Placa Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcProtectiveDeviceTrippingUnit a ifct:Class ;
+    ifct:code "IfcProtectiveDeviceTrippingUnit" ;
+    rdfs:label "Unidade de Disparo do Dispositivo de Proteção"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcSensor a ifct:Class ;
+    ifct:code "IfcSensor" ;
+    rdfs:label "Sensor"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcSlabElementedCase a ifct:Class ;
+    ifct:code "IfcSlabElementedCase" ;
+    rdfs:label "Laje Composta"@pt-BR ;
+    rdfs:label "Slab Elemented Case"@en ;
+    rdfs:label "Losa Compuesta"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcSlabStandardCase a ifct:Class ;
+    ifct:code "IfcSlabStandardCase" ;
+    rdfs:label "Laje Padrão"@pt-BR ;
+    rdfs:label "Slab Standard Case"@en ;
+    rdfs:label "Losa Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcSurfaceFeature a ifct:Class ;
+    ifct:code "IfcSurfaceFeature" ;
+    rdfs:label "Característica de Superfície"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcSwitchingDevice a ifct:Class ;
+    ifct:code "IfcSwitchingDevice" ;
+    rdfs:label "Interruptor"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcTendonAnchor a ifct:Class ;
+    ifct:code "IfcTendonAnchor" ;
+    rdfs:label "Ancoragem de Cordoalha"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcTendonConduit a ifct:Class ;
+    ifct:code "IfcTendonConduit" ;
+    rdfs:label "Bainha de Cordoalha"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcTrackElement a ifct:Class ;
+    ifct:code "IfcTrackElement" ;
+    rdfs:label "Elemento de Via Férrea"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcVibrationIsolator a ifct:Class ;
+    ifct:code "IfcVibrationIsolator" ;
+    rdfs:label "Isolador de Vibração"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcVoidingFeature a ifct:Class ;
+    ifct:code "IfcVoidingFeature" ;
+    rdfs:label "Elemento de Recorte"@pt-BR ;
+    ifct:status "draft" .
+
+ifct:Class_IfcWallElementedCase a ifct:Class ;
+    ifct:code "IfcWallElementedCase" ;
+    rdfs:label "Parede Composta"@pt-BR ;
+    rdfs:label "Wall Elemented Case"@en ;
+    rdfs:label "Muro Compuesto"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcWallStandardCase a ifct:Class ;
+    ifct:code "IfcWallStandardCase" ;
+    rdfs:label "Parede Padrão"@pt-BR ;
+    rdfs:label "Wall Standard Case"@en ;
+    rdfs:label "Muro Estándar"@es-ES ;
+    ifct:status "draft" .
+
+ifct:Class_IfcWindowStandardCase a ifct:Class ;
+    ifct:code "IfcWindowStandardCase" ;
+    rdfs:label "Janela Padrão"@pt-BR ;
+    rdfs:label "Window Standard Case"@en ;
+    rdfs:label "Ventana Estándar"@es-ES ;
     ifct:status "draft" .
