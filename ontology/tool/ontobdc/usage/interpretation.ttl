@@ -595,7 +595,7 @@
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ProjectKindListNamed
 :ProjectKindListNamed rdf:type usage:Interpretation ;
     usage:forCommand cmd:ProjectKindList ;
-    usage:commandLine "ontobdc container --kind {listedKind} --list" ;
+    usage:commandLine "infobim project --kind {listedKind} --list" ;
     rdfs:label "List the elements of a kind"@en ,
                "Listar os elementos de um tipo de coisa"@pt-BR ,
                "Listar los elementos de un tipo de cosa"@es-ES ;
@@ -616,7 +616,7 @@
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ProjectKindDescribe
 :ProjectKindDescribe rdf:type usage:Interpretation ;
     usage:forCommand cmd:ContextEntityDescribe ;
-    usage:commandLine "ontobdc context --entity {describedKind} --describe" ;
+    usage:commandLine "infobim context --entity {describedKind} --describe" ;
     rdfs:label "Describe the modelling of a kind of thing"@en ,
                "Descrever a modelagem de um tipo de coisa"@pt-BR ,
                "Describir el modelado de un tipo de cosa"@es-ES ;
@@ -865,7 +865,7 @@
 ###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ContainerRemote
 :ContainerRemote rdf:type usage:Interpretation ;
     usage:forCommand cmd:ContainerRemote ;
-    usage:commandLine "ontobdc container --remote {url}" ;
+    usage:commandLine "infobim project --remote {url}" ;
     rdfs:label "Connect to a remote {kind}"@en ,
                "Conectar a {a_kind} remot{o}"@pt-BR ,
                "Conectar a {a_kind} remot{o}"@es-ES ;
@@ -881,25 +881,3 @@
                     "conectar a {a_kind} remot{o} por la dirección"@es-ES ,
                     "conectar a un contenedor por la url"@es-ES ,
                     "acceder a {a_kind} que está en internet"@es-ES .
-
-
-###  http://datacenter.app.br/ontology/tool/ontobdc/usage/interpretation.ttl#ContextSuggestion
-:ContextSuggestion rdf:type usage:Interpretation ;
-    usage:forCommand cmd:ContextSuggestion ;
-    usage:commandLine "ontobdc context --suggestion" ;
-    rdfs:label "Suggest the meaning of the files"@en ,
-               "Sugerir o significado dos arquivos"@pt-BR ,
-               "Sugerir el significado de los archivos"@es-ES ;
-    usage:utterance "sugerir o que cada arquivo significa"@pt-BR ,
-                    "adivinhar o significado dos arquivos {of_the_kind}"@pt-BR ,
-                    "o que são esses arquivos"@pt-BR ,
-                    "interpretar os arquivos pelos caminhos"@pt-BR ,
-                    "suggest what each file means"@en ,
-                    "guess the meaning of the files {of_the_kind}"@en ,
-                    "what are these files"@en ,
-                    "interpret the files by their paths"@en ,
-                    "sugerir qué significa cada archivo"@es-ES ,
-                    "adivinar el significado de los archivos {of_the_kind}"@es-ES ,
-                    "qué son estos archivos"@es-ES ,
-                    "interpretar los archivos por sus rutas"@es-ES .
-
